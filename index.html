@@ -85,7 +85,8 @@ button{cursor:pointer}
 .ph svg{width:44%;opacity:.55}
 .num{position:absolute;left:10px;top:10px;background:var(--r);color:#fff;font:600 15px Fredoka,sans-serif;padding:3px 10px;border-radius:8px}
 .dest{position:absolute;right:10px;top:10px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px;background:var(--b);color:#fff}
-.dest.v{background:var(--g)}
+.dest.v{background:var(--g)}.dest.s{background:#3b3b3b}
+.stat .ln.sub i,.stat .ln.sub b{color:#8a857c;font-size:13px}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cb h3{font-size:18px}
 .meta{font-size:14px;color:var(--mute);font-weight:700}
@@ -175,7 +176,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .clist{display:flex;flex-direction:column;gap:6px}.clist button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:2px solid var(--line);background:var(--field);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}.clist button:hover{border-color:var(--b)}.clist .me{border-color:var(--b);cursor:default}
 .chip.n{background:var(--b);color:#fff;border-color:var(--b)}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab[data-t=figs]{grid-column:1/-1}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -198,6 +199,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <button class="tab" data-t="all" aria-pressed="false">Todos <small id="cAll"></small></button>
   <button class="tab" data-t="col" aria-pressed="false">Coleção particular <small id="cCol"></small></button>
   <button class="tab" data-t="ven" aria-pressed="false">Para venda <small id="cVen"></small></button>
+  <button class="tab" data-t="vend" aria-pressed="false">Vendidos <small id="cVend"></small></button>
   <button class="tab" data-t="figs" aria-pressed="false">Minifiguras <small id="cFigs"></small></button>
  </div>
  <div class="tools hide" id="tools">
@@ -257,7 +259,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <div class="acts" style="margin-top:8px"><button type="button" class="btn" id="btnParts">Ver peças do set</button></div></div>
 
   <div class="sec"><h4>O meu exemplar</h4>
-   <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-k="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button></div></fieldset>
+   <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-k="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button><button type="button" data-v="vend">Vendido</button></div></fieldset>
    <fieldset><legend>Estado</legend><div class="seg" data-k="estado"><button type="button" data-v="expo">Exposição</button><button type="button" data-v="novo">Novo (selado)</button><button type="button" data-v="usado">Usado</button></div></fieldset>
    <label class="f usedOnly" style="margin-top:10px"><span>Número interno<span id="intReq"> *</span></span><input id="iInt" type="number" inputmode="numeric" min="1"></label>
    <div class="msg err usedOnly" id="intMsg"></div>
@@ -281,7 +283,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    </div>
    <div class="row" style="margin-top:10px">
     <label class="f">Data do valor atual<input id="iValDate" type="date"></label>
-    <label class="f saleOnly">Preço de venda<input id="iSale" type="number" step="0.01" inputmode="decimal"></label>
+    <label class="f saleOnly">Vendido por<input id="iSale" type="number" step="0.01" inputmode="decimal"></label>
    </div>
    <label class="f" style="margin-top:10px">Notas<textarea id="iNotes" rows="2"></textarea></label>
   </div>
@@ -397,7 +399,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V3.1';
+const VERSION='V3.4';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -421,31 +423,35 @@ const save=()=>{if(!store.set(KS,sets))toast('Não foi possível guardar neste n
 const toast=t=>{$('#bkMsg').textContent=t};
 const EST={expo:'Exposição',novo:'Novo',usado:'Usado'};
 const estOf=s=>EST[s.estado]?s.estado:'novo';
-const isSale=s=>s.estado==='usado'||s.dest==='ven';
+const isSale=s=>s.estado==='usado'||s.dest==='ven'||s.dest==='vend';
+const DEST={col:'Coleção',ven:'Venda',vend:'Vendido'};const destTxt=s=>DEST[s.dest]||'Coleção';const owned=s=>s.dest!=='vend';
 
 function stats(list){
- const n=list.length,parts=list.reduce((a,s)=>a+(+s.parts||0),0);
- const paid=list.reduce((a,s)=>a+(+s.paid||0),0),val=list.reduce((a,s)=>a+(+(s.val??s.paid)||0),0);
- const sale=list.filter(s=>s.dest==='ven').reduce((a,s)=>a+(+s.sale||0),0);
- const d=val-paid;
- $('#stats').innerHTML=[
-  ['Investido',eur(paid)],['Valor atual',eur(val)],
-  ['Valorização',`<span class="${d>=0?'up':'down'}">${d>=0?'+':''}${eur(d)}</span>`],
-  ['Para venda',eur(sale)]
- ].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+ const sum=(l,k)=>l.reduce((a,s)=>a+(+s[k]||0),0),sgn=d=>`<span class="${d>=0?'up':'down'}">${d>=0?'+':''}${eur(d)}</span>`;
+ let tiles;
+ if(tab==='vend'){
+  const paid=sum(list,'paid'),sold=sum(list,'sale');
+  tiles=[['Investido',eur(paid)],['Vendido por',eur(sold)],['Lucro',sgn(sold-paid)],['Sets vendidos',list.length.toLocaleString('pt-PT')]];
+ }else{
+  const own=list.filter(owned);
+  const paid=sum(own,'paid'),val=own.reduce((a,s)=>a+(+(s.val??s.paid)||0),0);
+  const forSale=own.filter(s=>s.dest==='ven').reduce((a,s)=>a+(+(s.val??s.paid)||0),0);
+  tiles=[['Investido',eur(paid)],['Valor atual',eur(val)],['Valorização',sgn(val-paid)],['Valor para venda',eur(forSale)]];
+ }
+ $('#stats').innerHTML=tiles.map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
  const nf=x=>x.toLocaleString('pt-PT'),pc=l=>l.reduce((a,s)=>a+(+s.parts||0),0),fg=l=>l.reduce((a,s)=>a+figsOwned(s),0);
- const C=sets.filter(s=>s.dest!=='ven'),V=sets.filter(s=>s.dest==='ven');
- const lines=(t,rows)=>`<div class="stat multi"><h3 class="st-t">${t}</h3>${rows.map(([k,v,tot])=>`<div class="ln${tot?' tot':''}"><i>${k}</i><b>${v}</b></div>`).join('')}</div>`;
+ const C=sets.filter(s=>s.dest==='col'||!s.dest),V=sets.filter(s=>s.dest==='ven'),O=[...C,...V],S=sets.filter(s=>s.dest==='vend');
+ const lines=(t,rows)=>`<div class="stat multi"><h3 class="st-t">${t}</h3>${rows.map(([k,v,tot])=>`<div class="ln${tot===1?' tot':tot===2?' sub':''}"><i>${k}</i><b>${v}</b></div>`).join('')}</div>`;
  $('#statsC').innerHTML=(
-  lines('Sets',[['Coleção particular',nf(C.length)],['Para venda',nf(V.length)],['Total',nf(sets.length),1]])+
-  lines('Peças',[['Coleção particular',nf(pc(C))],['Para venda',nf(pc(V))],['Total',nf(pc(sets)),1]])+
-  lines('Minifiguras',[['Coleção particular',nf(fg(C))],['Para venda',nf(fg(V))],['Total',nf(fg(sets)),1]]));
+  lines('Sets',[['Coleção particular',nf(C.length)],['Para venda',nf(V.length)],['Total',nf(O.length),1],...(S.length?[['Vendidos',nf(S.length),2]]:[])])+
+  lines('Peças',[['Coleção particular',nf(pc(C))],['Para venda',nf(pc(V))],['Total',nf(pc(O)),1]])+
+  lines('Minifiguras',[['Coleção particular',nf(fg(C))],['Para venda',nf(fg(V))],['Total',nf(fg(O)),1]]));
 }
 
 function render(){
  const c=t=>sets.filter(s=>t==='all'||s.dest===t).length;
- $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');
- $('#cFigs').textContent=sets.reduce((a,s)=>a+figsOwned(s),0);
+ $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');$('#cVend').textContent=c('vend');
+ $('#cFigs').textContent=sets.filter(owned).reduce((a,s)=>a+figsOwned(s),0);
  const themes=[...new Set(sets.map(s=>s.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  const ft=$('#fTheme'),cur=ft.value;
  ft.innerHTML='<option value="">Todos os temas</option>'+themes.map(t=>`<option>${esc(t)}</option>`).join('');
@@ -480,7 +486,7 @@ function figImg(src){return src?`<img src="${esc(src)}" alt="" loading="lazy">`:
 function renderFigs(){
  const q=$('#qf').value.trim().toLowerCase(),dest=$('#figDest').value,so=$('#figSort').value;
  const map=new Map();
- sets.filter(s=>Array.isArray(s.minifigs)&&(!dest||s.dest===dest)).forEach(s=>s.minifigs.forEach(m=>{
+ sets.filter(s=>owned(s)&&Array.isArray(s.minifigs)&&(!dest||s.dest===dest)).forEach(s=>s.minifigs.forEach(m=>{
   let f=map.get(m.id);if(!f){f={id:m.id,name:m.name,img:m.img,have:0,miss:0,from:[]};map.set(m.id,f)}
   if(!f.img&&m.img)f.img=m.img;
   const qn=+m.qty||1,mi=Math.min(qn,+m.missing||0);f.have+=qn-mi;f.miss+=mi;
@@ -490,7 +496,7 @@ function renderFigs(){
  if(q)list=list.filter(f=>(f.name+' '+f.id).toLowerCase().includes(q));
  const nn=v=>parseInt(String(v).replace(/\D/g,''))||0;
  list.sort({name:(a,b)=>(a.name||'').localeCompare(b.name||'','pt'),qty:(a,b)=>b.have-a.have||(a.name||'').localeCompare(b.name||'','pt'),code:(a,b)=>nn(a.id)-nn(b.id)}[so]);
- const pend=sets.filter(s=>!Array.isArray(s.minifigs)&&normNum(s.num)).length;
+ const pend=sets.filter(s=>owned(s)&&!Array.isArray(s.minifigs)&&normNum(s.num)).length;
  const bar=$('#figBar');bar.classList.toggle('hide',!pend);
  if(pend)$('#figBarT').textContent=`${pend} set${pend>1?'s':''} ainda sem lista de minifiguras.`+(key?'':' Primeiro põe a chave do Rebrickable nas Definições.');
  $('#grid').innerHTML=list.map(f=>`<div class="fcard"><div class="fph">${figImg(f.img)}</div><div style="flex:1;min-width:0">
@@ -521,16 +527,16 @@ async function openFigSets(id){
  else{try{if(!key)throw new Error('key');const r=await rbAll(`/lego/minifigs/${encodeURIComponent(id)}/sets/?page_size=100`);list=r.map(x=>({num:x.set_num,name:x.name,img:x.set_img_url||'',parts:x.num_parts}));figSetsCache[id]={t:Date.now(),list};store.set(KF,figSetsCache)}
   catch(e){m.className='msg err';m.textContent=(RB_ERR[e.message]||RB_ERR.net)+' Mostro só os teus sets que a têm.'}}
  // junta os meus sets que têm a minifigura (mesmo que o Rebrickable não responda)
- const mine=sets.filter(s=>(s.minifigs||[]).some(x=>x.id===id));
+ const mine=sets.filter(s=>owned(s)&&(s.minifigs||[]).some(x=>x.id===id));
  const byNum=new Map();(list||[]).forEach(x=>byNum.set(normNum(x.num),{...x,num:normNum(x.num)}));
  mine.forEach(s=>{const n=normNum(s.num);if(!byNum.has(n))byNum.set(n,{num:n,name:s.name,img:s.img,parts:s.parts})});
- const rows=[...byNum.values()].map(x=>({...x,own:sets.filter(s=>normNum(s.num)===x.num)}));
+ const rows=[...byNum.values()].map(x=>({...x,own:sets.filter(s=>owned(s)&&normNum(s.num)===x.num)}));
  rows.sort((a,b)=>(b.own.length>0)-(a.own.length>0)||String(a.num).localeCompare(String(b.num),'pt',{numeric:true}));
  const ownN=rows.filter(r=>r.own.length).length;
  if(list)m.textContent=`Aparece em ${rows.length} set${rows.length!==1?'s':''}. Tens ${ownN===0?'nenhum':ownN===1?'um':ownN}${ownN?' deles':''}.`;
  $('#figSets').innerHTML=rows.map(r=>`<div class="frow srow${r.own.length?' own':''}"><div class="fph">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy">`:BRICK}</div><div>
   <b>${esc(String(r.num).replace(/-1$/,''))} · ${esc(r.name||'')}</b>
-  <div class="fsets" style="margin-top:4px">${r.own.length?'<span class="chip own">Tenho</span>'+r.own.map(s=>`<button type="button" class="fset${s.dest==='ven'?' v':''}" data-id="${esc(s.id)}">${s.dest==='ven'?'Venda':'Coleção'}${s.int?' · nº '+esc(s.int):''}</button>`).join(''):`<a class="fset" href="https://rebrickable.com/sets/${encodeURIComponent(r.num)}/" target="_blank" rel="noopener" style="text-decoration:none">Ver no Rebrickable</a>`}</div>
+  <div class="fsets" style="margin-top:4px">${r.own.length?'<span class="chip own">Tenho</span>'+r.own.map(s=>`<button type="button" class="fset${s.dest==='ven'?' v':''}" data-id="${esc(s.id)}">${destTxt(s)}${s.int?' · nº '+esc(s.int):''}</button>`).join(''):`<a class="fset" href="https://rebrickable.com/sets/${encodeURIComponent(r.num)}/" target="_blank" rel="noopener" style="text-decoration:none">Ver no Rebrickable</a>`}</div>
  </div></div>`).join('');
  $$('#figSets .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=BRICK});
 }
@@ -567,7 +573,7 @@ async function updateAllFigs(){
  const msgs=[$('#figUpdMsg'),$('#figBarT')];const say=(t,c)=>msgs.forEach(m=>{m.textContent=t;if(m.id==='figUpdMsg')m.className='msg'+(c?' '+c:'')});
  if(figBusy)return;
  if(!key){say('Falta a chave da API do Rebrickable. Vai às Definições (roda dentada).','err');return}
- const nums=[...new Set(sets.filter(s=>!Array.isArray(s.minifigs)).map(s=>normNum(s.num)).filter(Boolean))];
+ const nums=[...new Set(sets.filter(s=>owned(s)&&!Array.isArray(s.minifigs)).map(s=>normNum(s.num)).filter(Boolean))];
  if(!nums.length){say('Todos os sets já têm a lista de minifiguras.','ok');return}
  figBusy=true;$('#btnFigUpd').disabled=$('#btnFigUpd2').disabled=true;
  let ok=0,nf=0,fail=0;
@@ -593,12 +599,12 @@ function card(s){
  const img=s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:BRICK;
  const used=s.estado==='usado',cnt=sets.filter(x=>x.num===s.num).length;
  return `<button class="card" data-id="${esc(s.id)}">
-  <div class="ph">${img}<span class="num">${esc(s.num)}</span><span class="dest${s.dest==='ven'?' v':''}">${s.dest==='ven'?'Venda':'Coleção'}</span></div>
+  <div class="ph">${img}<span class="num">${esc(s.num)}</span><span class="dest${s.dest==='ven'?' v':s.dest==='vend'?' s':''}">${destTxt(s)}</span></div>
   <div class="cb"><h3>${esc(s.name||'Sem nome')}</h3>
    <div class="meta">${[s.theme,s.year,s.parts?(+s.parts).toLocaleString('pt-PT')+' peças':''].filter(Boolean).map(esc).join(' · ')}</div>
    <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${yn(s.completo,'Completo')}</div>
    ${s.loc?`<div class="meta">Local: ${esc(s.loc)}</div>`:''}
-   <div class="prices"><span>Pago<br><b>${eur(s.paid)}</b></span><span>Valor<br><b>${eur(s.val)}</b></span>${isSale(s)&&s.sale?`<span>Venda<br><b>${eur(s.sale)}</b></span>`:''}</div>
+   <div class="prices"><span>Preço<br><b>${eur(s.rrp)}</b></span><span>Valor venda<br><b>${eur(s.val)}</b></span>${s.dest==='vend'&&s.sale!=null?`<span>Vendido por<br><b>${eur(s.sale)}</b></span>`:''}</div>
   </div></button>`;
 }
 
@@ -611,10 +617,10 @@ const CONS=['','Mau','Razoável','Bom','Muito bom','Como novo'];
 function renderStars(){const n=+form.cons||0;$$('#stars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n));$('#starsT').textContent=n?`${n}/5 · ${CONS[n]}`:'Toca para classificar'}
 $('#stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||locked)return;const n=+b.dataset.n;form.cons=(+form.cons===n)?null:n;renderStars()});
 function vis(){
- const used=form.estado==='usado',need=used||form.dest==='ven';
+ const used=form.estado==='usado',need=used||form.dest==='ven'||form.dest==='vend';
  $$('.usedOnly').forEach(e=>e.classList.toggle('hide',!need));
  $$('.saleOnly').forEach(e=>e.classList.toggle('hide',!need));
- $$('.venOnly').forEach(e=>e.classList.toggle('hide',form.dest!=='ven'));
+ $$('.venOnly').forEach(e=>e.classList.toggle('hide',form.dest!=='ven'&&form.dest!=='vend'));
  $('#iInt').placeholder='Próximo livre: '+nextInt();
  $('#intReq').classList.toggle('hide',!used);
  if(!used)$('#intMsg').textContent='';
@@ -663,19 +669,21 @@ $('#iNum').addEventListener('change',()=>{clearTimeout(numT);numChanged()});
 function numChanged(){const n=normNum($('#iNum').value);const d=n?copiesOf(n,editId).length:0;$('#dupMsg').textContent=d&&!editId?`Já tens ${d} ficha${d>1?'s':''} deste set. Esta fica como mais um exemplar, com o seu preço e características.`:'';copiesBox();renderInfo();renderMissParts()}
 $('#iNum').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!locked)lookup()}});
 $('#iVal').addEventListener('input',()=>{$('#iValDate').value=today()});
+$('#iSale').addEventListener('input',()=>{const v=$('#iSale').value.trim();if(v!==''&&+v>0){if(form.dest!=='vend')setSeg('dest','vend')}else if(form.dest==='vend')setSeg('dest','ven')});
 function saveForm(){
  const o={...form};if(Array.isArray(form.minifigs))o.minifigs=form.minifigs.map(m=>({...m}));o.missParts=(form.missParts||[]).map(p=>({...p}));
  for(const[k,sel]of Object.entries(F)){let v=$(sel).value.trim();o[k]=NUMS.includes(k)?(v===''?null:+v):v}
  o.num=normNum(o.num);
  if(!o.num){$('#iNum').focus();return null}
- if(!(o.estado==='usado'||o.dest==='ven'))o.int='';
+ if(o.sale!=null&&o.sale!==''&&+o.sale>0)o.dest='vend';else if(o.dest==='vend'&&(o.sale==null||o.sale===''))o.dest='ven';
+ if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.int='';
  o.int=o.int?String(parseInt(o.int)||''):'';
  const im=$('#intMsg');im.textContent='';
  if(o.estado==='usado'&&!o.int){im.textContent='Um set usado tem de ter número interno.';$('#iInt').focus();return null}
  const dupI=o.int&&sets.find(s=>s.id!==editId&&String(s.int)===o.int);
  if(dupI){im.textContent=`O número ${o.int} já está atribuído ao set ${dupI.num}${dupI.name?' ('+dupI.name+')':''}.`;$('#iInt').focus();return null}
- if(!(o.estado==='usado'||o.dest==='ven'))o.sale=null;
- if(o.dest!=='ven')o.cons=null;
+ if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.sale=null;
+ if(o.dest!=='ven'&&o.dest!=='vend')o.cons=null;
  o.updated=Date.now();
  if(editId){sets=sets.map(s=>s.id===editId?o:s)}else{o.id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.created=Date.now();sets.push(o)}
  save();render();return o;
@@ -701,6 +709,9 @@ function sentence(others,saved){
   if(ns.length)t+=(ns.length>1?' nos números ':' com o número ')+joinPt(ns);
   parts.push(t);
  });
+ const sold=others.filter(x=>x.dest==='vend');
+ if(sold.length){const n=sold.length,ns=nums(sold),first=!parts.length;let t=nw(n)+(first?(n>1?' sets ':' set '):' ')+(n>1?'vendidos':'vendido');if(ns.length)t+=(ns.length>1?' nos números ':' com o número ')+joinPt(ns);parts.push(t)}
+ if(!parts.length)return '';
  return (saved?'Tenho mais ':'Já tenho ')+joinPt(parts)+'.';
 }
 function copiesBox(){
@@ -709,12 +720,12 @@ function copiesBox(){
  const box=$('#copies');
  if(!n||all.length+(me?0:1)<2){box.classList.add('hide');return}
  box.classList.remove('hide');
- const col=all.filter(s=>s.dest==='col').length,ven=all.length-col;
+ const col=all.filter(s=>s.dest==='col'||!s.dest).length,ven=all.filter(s=>s.dest==='ven').length,vd=all.filter(s=>s.dest==='vend').length;
  const tot=all.length+(me?0:1);
- $('#copiesT').textContent=`Exemplares deste set: ${tot}`+(me?` (${col} na coleção, ${ven} para venda)`:'');
+ $('#copiesT').textContent=`Exemplares deste set: ${tot}`+(me?` (${col} na coleção, ${ven} para venda${vd?`, ${vd} vendido${vd>1?'s':''}`:''})`:'');
  const others=all.filter(s=>s.id!==me);
  $('#copiesS').textContent=sentence(others,!!me);
- $('#copiesL').innerHTML=list.map(s=>`<button type="button" data-id="${esc(s.id)}" class="${s.id===me?'me':''}"><span>${s.dest==='ven'?'Venda':'Coleção'} · ${EST[estOf(s)]}${s.int?' · nº '+esc(s.int):''}${s.id===me?' (esta ficha)':''}</span><b>${eur(isSale(s)?s.sale??s.val:s.val)}</b></button>`).join('');
+ $('#copiesL').innerHTML=list.map(s=>`<button type="button" data-id="${esc(s.id)}" class="${s.id===me?'me':''}"><span>${destTxt(s)} · ${EST[estOf(s)]}${s.int?' · nº '+esc(s.int):''}${s.id===me?' (esta ficha)':''}</span><b>${eur(s.dest==='vend'?s.sale:s.val)}</b></button>`).join('');
 }
 $('#copiesL').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||b.dataset.id===editId)return;if(locked){openSet(b.dataset.id);return}const o=saveForm();if(o)openSet(b.dataset.id)});
 $('#btnCopy2').onclick=()=>{
@@ -1024,8 +1035,8 @@ const backup=()=>JSON.stringify({app:'OFFsets',version:VERSION,exported:new Date
 $('#btnExp').onclick=()=>download(`offsets-${today()}.json`,backup(),'application/json');
 $('#btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText(backup());toast('Dados copiados.')}catch(e){toast('O navegador não deixou copiar.')}};
 $('#btnCsv').onclick=()=>{
- const cols=[['num','Número'],['name','Nome'],['theme','Tema'],['sub','Subtema'],['year','Ano'],['parts','Peças'],['figs','Minifiguras'],['dest','Destino'],['estado','Estado'],['int','Nº interno'],['caixa','Caixa'],['instr','Instruções'],['completo','Completo'],['cons','Conservação (1-5)'],['loc','Localização'],['date','Data aquisição'],['paid','Preço aquisição'],['rrp','Preço no lançamento'],['val','Valor atual'],['valDate','Data valor'],['sale','Preço venda'],['notes','Notas'],['missFigs','Minifiguras em falta'],['missParts','Peças em falta'],['bsFirst','À venda desde'],['bsLast','À venda até'],['bsAge','Idade'],['bsDim','Caixa (cm)'],['bsKg','Peso (kg)'],['bsEan','EAN'],['url','Link Rebrickable']];
- const f=(k,v,s)=>{if(k==='missParts')return (s.missParts||[]).map(p=>`${p.part} ${p.color}${+p.missing>1?' ×'+p.missing:''}`).join('; ');const B=s.bsi||{};if(k==='bsFirst')return dPT(B.first);if(k==='bsLast')return dPT(B.last);if(k==='bsAge')return ageTxt(B);if(k==='bsDim')return dimTxt(B).replace(' cm','');if(k==='bsKg')return B.kg?String(B.kg).replace('.',','):'';if(k==='bsEan')return B.ean||'';if(k==='missFigs')return (s.minifigs||[]).filter(m=>+m.missing).map(m=>`${m.name} (${m.id})${+m.missing>1?' ×'+m.missing:''}`).join('; ');if(k==='url')return v||(s.num?`https://rebrickable.com/sets/${s.num}/`:'');if(['caixa','instr','completo'].includes(k))return v==null?'':v?'Sim':'Não';if(k==='estado')return EST[v]||'Novo';if(k==='dest')return v==='ven'?'Venda':'Coleção';if(typeof v==='number')return String(v).replace('.',',');return v??''};
+ const cols=[['num','Número'],['name','Nome'],['theme','Tema'],['sub','Subtema'],['year','Ano'],['parts','Peças'],['figs','Minifiguras'],['dest','Destino'],['estado','Estado'],['int','Nº interno'],['caixa','Caixa'],['instr','Instruções'],['completo','Completo'],['cons','Conservação (1-5)'],['loc','Localização'],['date','Data aquisição'],['paid','Preço aquisição'],['rrp','Preço no lançamento'],['val','Valor atual'],['valDate','Data valor'],['sale','Vendido por'],['notes','Notas'],['missFigs','Minifiguras em falta'],['missParts','Peças em falta'],['bsFirst','À venda desde'],['bsLast','À venda até'],['bsAge','Idade'],['bsDim','Caixa (cm)'],['bsKg','Peso (kg)'],['bsEan','EAN'],['url','Link Rebrickable']];
+ const f=(k,v,s)=>{if(k==='missParts')return (s.missParts||[]).map(p=>`${p.part} ${p.color}${+p.missing>1?' ×'+p.missing:''}`).join('; ');const B=s.bsi||{};if(k==='bsFirst')return dPT(B.first);if(k==='bsLast')return dPT(B.last);if(k==='bsAge')return ageTxt(B);if(k==='bsDim')return dimTxt(B).replace(' cm','');if(k==='bsKg')return B.kg?String(B.kg).replace('.',','):'';if(k==='bsEan')return B.ean||'';if(k==='missFigs')return (s.minifigs||[]).filter(m=>+m.missing).map(m=>`${m.name} (${m.id})${+m.missing>1?' ×'+m.missing:''}`).join('; ');if(k==='url')return v||(s.num?`https://rebrickable.com/sets/${s.num}/`:'');if(['caixa','instr','completo'].includes(k))return v==null?'':v?'Sim':'Não';if(k==='estado')return EST[v]||'Novo';if(k==='dest')return DEST[v]||'Coleção';if(typeof v==='number')return String(v).replace('.',',');return v??''};
  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
  const csv='﻿'+[cols.map(c=>q(c[1])).join(';'),...sets.map(s=>cols.map(([k])=>q(f(k,s[k],s))).join(';'))].join('\r\n');
  download(`offsets-${today()}.csv`,csv,'text/csv');
