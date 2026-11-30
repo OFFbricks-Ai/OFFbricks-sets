@@ -277,8 +277,8 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="acts" style="margin-top:8px"><button class="btn p" id="btnKey">Guardar e testar</button></div>
   <div class="msg" id="keyMsg"></div>
   <div class="sec"><h4>Preço oficial (Brickset)</h4>
-   <label class="f">Chave da API do Brickset<input id="iBsKey" type="password" placeholder="opcional"></label>
-   <p class="hint">Serve para preencher o preço no lançamento da LEGO (preço alemão, em euros). Pede-se em brickset.com → Tools → Web services, depois de iniciar sessão. Fica guardada só neste dispositivo.</p>
+   <label class="f">Endereço do intermediário (Cloudflare)<input id="iBsKey" type="url" inputmode="url" placeholder="https://offsets-brickset.….workers.dev"></label>
+   <p class="hint">Serve para preencher o preço no lançamento da LEGO (preço alemão, em euros). A chave do Brickset fica guardada na Cloudflare, não aqui. Ver o README para criar o intermediário.</p>
    <div class="acts" style="margin-top:8px"><button class="btn p" id="btnBsKey">Guardar e testar</button></div>
    <div class="msg" id="bsKeyMsg"></div>
   </div>
@@ -317,8 +317,8 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V2.2';
-const KS='offsets.sets',KK='offsets.key',KB='offsets.bskey';
+const VERSION='V2.3';
+const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -327,7 +327,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let sets=store.get(KS,[]);
 let key=store.get(KK,'');
-let bskey=store.get(KB,'');
+let bsurl=store.get(KB,'');
 let tab=null,editId=null,form={};
 const FIG='<svg viewBox="0 0 40 60"><circle cx="20" cy="9" r="8" fill="#FFCF00"/><rect x="8" y="18" width="24" height="18" rx="3" fill="#D01012"/><rect x="9" y="36" width="10" height="20" rx="2" fill="#0055BF"/><rect x="21" y="36" width="10" height="20" rx="2" fill="#0055BF"/></svg>';
 const figsOwned=s=>Array.isArray(s.minifigs)&&s.minifigs.length?s.minifigs.reduce((a,m)=>a+Math.max(0,(+m.qty||1)-(+m.missing||0)),0):(+s.figs||0);
@@ -628,9 +628,9 @@ async function lookup(){
  const m=$('#lookMsg');m.className='msg';
  const n=normNum($('#iNum').value);if(!n){m.textContent='Escreve o número do set.';m.className='msg err';return}
  const bm=$('#bsMsg');bm.textContent='';bm.className='msg';
- if(!key&&!bskey){m.innerHTML='Falta a chave da API do Rebrickable. Vai às Definições (roda dentada).';m.className='msg err';return}
+ if(!key&&!bsurl){m.innerHTML='Falta a chave da API do Rebrickable. Vai às Definições (roda dentada).';m.className='msg err';return}
  $('#iNum').value=n;
- if(bskey)lookupPrice(n);
+ if(bsurl)lookupPrice(n);
  if(!key){m.textContent='Sem chave do Rebrickable: só foi procurado o preço oficial.';return}
  m.textContent='A procurar…';
  try{
@@ -651,14 +651,15 @@ $('#btnLook').onclick=lookup;
 
 /* ---------- Brickset: preço oficial ---------- */
 async function bs(method,params){
- let u=`https://brickset.com/api/v3.asmx/${method}?apiKey=${encodeURIComponent(bskey)}`;
- if(params)u+='&userHash=&params='+encodeURIComponent(JSON.stringify(params));
+ let u=`${bsurl.replace(/\/+$/,'')}/?method=${method}`;
+ if(params)u+='&params='+encodeURIComponent(JSON.stringify(params));
  let r;try{r=await fetch(u)}catch(e){throw new Error('net')}
- if(!r.ok)throw new Error('http');
- const d=await r.json();
- if(d.status!=='success')throw new Error(/key/i.test(d.message||'')?'key':/limit|exceed/i.test(d.message||'')?'rate':'api');
+ let d=null;try{d=await r.json()}catch(e){}
+ const msg=(d&&d.message)||'';
+ if(!d||d.status!=='success')throw new Error(/origem/i.test(msg)?'origin':/BRICKSET_KEY/.test(msg)?'secret':/key/i.test(msg)?'key':/limit|exceed/i.test(msg)?'rate':r.ok?'api':'http');
  return d;
 }
+const BS_ERR={net:'Não foi possível ligar ao intermediário. Verifica a internet e o endereço nas Definições.',origin:'O intermediário recusou o pedido (origem não autorizada). Confirma o endereço do GitHub Pages no programa da Cloudflare.',secret:'Falta guardar a chave do Brickset na Cloudflare (segredo BRICKSET_KEY).',key:'O Brickset não aceitou a chave guardada na Cloudflare.',rate:'Chegaste ao limite diário de pesquisas do Brickset. Tenta amanhã.',http:'O intermediário respondeu com um erro. Confirma o endereço nas Definições.',api:'O Brickset respondeu com um erro.'};
 async function lookupPrice(n){
  const bm=$('#bsMsg');bm.className='msg';bm.textContent='A procurar o preço oficial…';
  try{
@@ -671,19 +672,22 @@ async function lookupPrice(n){
   else{bm.textContent=`Preço oficial no Brickset: ${txt} (LEGO Alemanha). Mantive o valor que já estava escrito.`;bm.className='msg ok'}
  }catch(e){
   bm.className='msg err';
-  bm.textContent={key:'A chave do Brickset não foi aceite. Verifica-a nas Definições.',rate:'Chegaste ao limite diário de pesquisas do Brickset. Tenta amanhã.'}[e.message]||'Não foi possível obter o preço no Brickset. Pode ser falta de internet, ou o Brickset não aceitar pedidos diretos da app.';
+  bm.textContent=BS_ERR[e.message]||BS_ERR.api;
  }
 }
 $('#btnBsKey').onclick=async()=>{
- bskey=$('#iBsKey').value.trim();store.set(KB,bskey);const m=$('#bsKeyMsg');m.className='msg';
- if(!bskey){m.textContent='Chave do Brickset removida.';return}
+ let v=$('#iBsKey').value.trim();const m=$('#bsKeyMsg');m.className='msg';
+ if(v&&!/^https?:\/\//i.test(v))v='https://'+v;
+ if(v&&!/^(https:\/\/[^\s/]+|http:\/\/localhost)/i.test(v)){m.textContent='O endereço tem de começar por https://';m.className='msg err';return}
+ bsurl=v;store.set(KB,bsurl);$('#iBsKey').value=bsurl;
+ if(!bsurl){m.textContent='Intermediário removido.';return}
  m.textContent='A testar…';
- try{await bs('checkKey');m.textContent='Chave guardada e a funcionar.';m.className='msg ok'}
- catch(e){m.className='msg err';m.textContent=e.message==='key'?'Chave guardada, mas o Brickset não a aceitou.':'Chave guardada. Não foi possível testar agora (sem ligação, ou o Brickset não aceita pedidos diretos da app).'}
+ try{await bs('checkKey');m.textContent='Guardado. O intermediário e a chave do Brickset estão a funcionar.';m.className='msg ok'}
+ catch(e){m.className='msg err';m.textContent='Guardado, mas o teste falhou: '+(BS_ERR[e.message]||BS_ERR.api)}
 };
 
 /* ---------- definições ---------- */
-$('#btnCfg').onclick=()=>{$('#iKey').value=key;$('#iBsKey').value=bskey;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
+$('#btnCfg').onclick=()=>{$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
 
 /* ---------- temas e subtemas (sugestões) ---------- */
 const KT='offsets.themes';
