@@ -136,6 +136,31 @@ legend{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:4px;paddin
 .msg{font-size:14px;font-weight:700;margin-top:6px;min-height:1em}
 .msg.err{color:var(--r)}.msg.ok{color:var(--g)}
 .hide{display:none!important}
+#lookMsg,#bsMsg{display:none!important}
+.toasts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 28px));pointer-events:none}
+.toast{background:#1f232b;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);border-left:6px solid #888;opacity:1;transition:opacity .3s,transform .3s}
+.toast.ok{border-left-color:#3fbf68}.toast.err{border-left-color:#ff5a5c}.toast.out{opacity:0;transform:translateY(8px)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:10px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--b)}
+.lrow{display:flex;gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:700;min-height:44px}
+.lrow input{width:22px;height:22px;accent-color:var(--b)}.lrow small{color:var(--mute);margin-left:auto;white-space:nowrap}
+.srow{grid-template-columns:64px minmax(0,1fr)}.srow .fph{width:64px;height:48px;background:#fff}
+.srow.own{border-color:#9fd3ae;background:#eef8f1}
+.chip.own{background:var(--g);color:#fff;border-color:var(--g)}
+.fother{margin-top:8px;min-height:36px;padding:6px 12px;font-size:13px}
+.figbtn{border:2px solid var(--line);background:var(--card);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800;min-height:36px;color:var(--ink)}
+.frow.fx{grid-template-columns:48px minmax(0,1fr) auto auto}
+.prow{grid-template-columns:48px minmax(0,1fr) auto}
+.prow .fph{height:48px;background:#fff}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid rgba(0,0,0,.25);vertical-align:-1px;margin-right:3px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:18px;line-height:1;color:var(--ink)}
+.step span{min-width:26px;text-align:center;font-weight:800}
+.pmiss{font-weight:800;color:var(--r);white-space:nowrap}
+.ibox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
+.ibox dt{color:var(--mute);font-weight:800}.ibox dd{margin:0;font-weight:700}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.chip.ret{background:#3b3b3b;color:#fff;border-color:#3b3b3b}.chip.sale{background:#e3f4e8;color:#1d5e33;border-color:#9fd3ae}
 .locked input,.locked textarea{background:transparent!important;border-style:dashed!important;cursor:default}
 .locked .seg button:disabled{cursor:default;color:var(--ink);opacity:1}
 .locked .seg button:disabled:not([aria-pressed=true]){opacity:.45}
@@ -206,9 +231,9 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <h2><span id="setTitle">Novo set</span><span style="flex:1"></span><button type="button" class="btn p hide" id="btnEdit2">Editar</button><button type="button" class="ibtn" data-close aria-label="Fechar" style="margin-left:8px">✕</button></h2>
   <div class="look">
    <label class="f">Número do set *<input id="iNum" required placeholder="ex.: 75313 ou 10305-1" inputmode="text"></label>
-   <button type="button" class="btn y" id="btnLook">Procurar no Rebrickable</button>
+   <button type="button" class="btn y" id="btnLook">Procurar na NET</button>
   </div>
-  <div class="msg" id="lookMsg"></div><div class="msg" id="bsMsg"></div>
+  <div class="msg hide" id="lookMsg"></div><div class="msg hide" id="bsMsg"></div>
   <div class="prev hide" id="prev"><div class="ph" id="prevImg"></div><div><b id="prevName"></b><br><a id="prevLink" target="_blank" rel="noopener">Ver no Rebrickable</a></div></div>
 
   <div class="sec hide" id="copies"><h4 id="copiesT"></h4><p class="copiesS" id="copiesS"></p><div id="copiesL" class="clist"></div></div>
@@ -225,7 +250,11 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    </div>
   </div>
 
+  <div class="sec hide" id="infoSec"><h4>Informação do set <small id="infoSrc"></small></h4><div id="infoBox" class="ibox"></div>
+   <div class="acts" style="margin-top:8px"><a class="btn" id="btnInstr" target="_blank" rel="noopener">Ver instruções (LEGO)</a></div></div>
   <div class="sec hide" id="figSec"><h4>Minifiguras <small id="figSecN"></small></h4><div id="figList" class="flist"></div></div>
+  <div class="sec hide" id="partSec"><h4>Peças em falta <small id="partSecN"></small></h4><div id="partMiss" class="flist"></div>
+   <div class="acts" style="margin-top:8px"><button type="button" class="btn" id="btnParts">Ver peças do set</button></div></div>
 
   <div class="sec"><h4>O meu exemplar</h4>
    <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-k="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button></div></fieldset>
@@ -293,6 +322,10 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    </div>
    <div class="msg" id="bkMsg"></div>
   </div>
+  <div class="sec"><h4>Importar do Rebrickable</h4>
+   <p class="hint" style="margin-top:0">Traz os sets que tens registados na tua conta do Rebrickable, e as peças perdidas que lá marcaste. O utilizador e a palavra-passe só servem para entrar e não ficam guardados.</p>
+   <div class="acts" style="margin-top:8px"><button class="btn" id="btnImpRb">Importar coleção…</button></div>
+  </div>
   <div class="sec"><h4>Minifiguras</h4>
    <p class="hint" style="margin-top:0">Vai buscar ao Rebrickable a lista de minifiguras dos sets que ainda não a têm (um pedido por set, com uma pequena pausa entre cada).</p>
    <div class="acts" style="margin-top:8px"><button class="btn" id="btnFigUpd2">Ir buscar minifiguras</button></div>
@@ -304,6 +337,53 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   </div>
  </div>
 </div>
+
+<!-- Peças do set -->
+<div class="ov" id="ovParts" role="dialog" aria-modal="true" aria-labelledby="partsTitle">
+ <div class="dlg">
+  <h2><span id="partsTitle">Peças do set</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <div class="tools" style="margin-top:0"><input id="qp" type="search" placeholder="Procurar peça, cor ou número…" aria-label="Procurar peça"><select id="pFilter" aria-label="Filtro"><option value="">Todas</option><option value="miss">Só as em falta</option></select></div>
+  <div class="msg" id="partsMsg"></div>
+  <div id="partsList" class="flist" style="margin-top:10px"></div>
+  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close id="partsCancel">Cancelar</button><button type="button" class="btn p" id="partsDone">Concluído</button></div>
+ </div>
+</div>
+
+<!-- Minifigura: em que sets aparece -->
+<div class="ov" id="ovFig" role="dialog" aria-modal="true" aria-labelledby="figTitle">
+ <div class="dlg">
+  <h2><span id="figTitle">Também aparece em…</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <div id="figHead"></div>
+  <div class="msg" id="figMsg"></div>
+  <div id="figSets" class="flist" style="margin-top:10px"></div>
+ </div>
+</div>
+
+<!-- Importar do Rebrickable -->
+<div class="ov" id="ovImp" role="dialog" aria-modal="true" aria-labelledby="impTitle">
+ <div class="dlg">
+  <h2><span id="impTitle">Importar do Rebrickable</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <form id="impLogin" autocomplete="on">
+   <label class="f">Utilizador ou email<input id="iRbUser" autocomplete="username" autocapitalize="off"></label>
+   <label class="f" style="margin-top:10px">Palavra-passe<input id="iRbPass" type="password" autocomplete="current-password"></label>
+   <div class="acts"><span class="sp"></span><button type="submit" class="btn p" id="btnRbLogin">Entrar</button></div>
+  </form>
+  <div id="impStep2" class="hide">
+   <p id="impSum" style="margin:0 0 8px;font-weight:700"></p>
+   <fieldset style="margin:0"><legend>Listas a importar</legend><div id="impLists" class="flist"></div></fieldset>
+   <div class="row" style="margin-top:12px;grid-template-columns:minmax(0,1fr)">
+    <label class="f">Destino<select id="impDest"><option value="col">Coleção particular</option><option value="ven">Para venda</option></select></label>
+    <label class="f">Estado<select id="impEst"><option value="novo">Novo (selado)</option><option value="expo">Exposição</option><option value="usado">Usado</option></select></label>
+   </div>
+   <p class="hint" id="impUsedHint">Os usados recebem números internos seguidos, a partir do próximo livre.</p>
+   <label class="chk"><input type="checkbox" id="impLost" checked> Importar também as peças perdidas</label>
+   <div class="acts"><span class="sp"></span><button type="button" class="btn p" id="btnImpGo">Importar</button></div>
+  </div>
+  <div class="msg" id="impMsg"></div>
+ </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <!-- Confirmação -->
 <div class="ov" id="ovAsk" role="alertdialog" aria-modal="true">
@@ -317,7 +397,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V2.3';
+const VERSION='V3.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -418,6 +498,7 @@ function renderFigs(){
   <div class="meta">${esc(f.id)}</div>
   ${f.miss?`<div class="chips" style="margin-top:4px"><span class="chip miss">${f.miss} em falta</span></div>`:''}
   <div class="fsets">${f.from.map(x=>`<button type="button" class="fset${x.dest==='ven'?' v':''}${x.mi?' miss':''}" data-id="${esc(x.id)}">${esc(String(x.num).replace(/-1$/,''))}${x.int?' · nº '+esc(x.int):''}${x.q>1?' ×'+x.q:''}${x.mi?' (falta'+(x.mi>1?'m '+x.mi:'')+')':''}</button>`).join('')}</div>
+  <button type="button" class="btn fother" data-fig="${esc(f.id)}">Também aparece em…</button>
  </div></div>`).join('');
  const e=$('#empty');
  if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?'Nenhuma minifigura corresponde à procura.':'Ainda não há minifiguras. Procura os sets no Rebrickable ou usa <b>Ir buscar minifiguras</b>.')+'</p>'}
@@ -426,11 +507,43 @@ function renderFigs(){
 }
 ['#qf','#figDest','#figSort'].forEach(s=>$(s).addEventListener('input',render));
 
+/* ---------- minifiguras: em que sets aparece ---------- */
+const KF='offsets.figsets';let figSetsCache=store.get(KF,{});
+function figInfo(id){for(const s of sets)for(const m of (s.minifigs||[]))if(m.id===id)return m;for(const m of (form.minifigs||[]))if(m.id===id)return m;return {id,name:id,img:''}}
+async function openFigSets(id){
+ const f=figInfo(id);
+ $('#figHead').innerHTML=`<div class="frow"><div class="fph">${figImg(f.img)}</div><div><b>${esc(f.name||id)}</b><small>${esc(id)}</small></div><span></span></div>`;
+ $$('#figHead .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=FIG});
+ const m=$('#figMsg');m.className='msg';m.textContent='A procurar os sets…';$('#figSets').innerHTML='';show('#ovFig');
+ let list=null;const c=figSetsCache[id];
+ if(c&&Date.now()-c.t<30*864e5)list=c.list;
+ else if(TEST&&typeof DEMO_FIGSETS!=='undefined'&&DEMO_FIGSETS[id])list=DEMO_FIGSETS[id];
+ else{try{if(!key)throw new Error('key');const r=await rbAll(`/lego/minifigs/${encodeURIComponent(id)}/sets/?page_size=100`);list=r.map(x=>({num:x.set_num,name:x.name,img:x.set_img_url||'',parts:x.num_parts}));figSetsCache[id]={t:Date.now(),list};store.set(KF,figSetsCache)}
+  catch(e){m.className='msg err';m.textContent=(RB_ERR[e.message]||RB_ERR.net)+' Mostro só os teus sets que a têm.'}}
+ // junta os meus sets que têm a minifigura (mesmo que o Rebrickable não responda)
+ const mine=sets.filter(s=>(s.minifigs||[]).some(x=>x.id===id));
+ const byNum=new Map();(list||[]).forEach(x=>byNum.set(normNum(x.num),{...x,num:normNum(x.num)}));
+ mine.forEach(s=>{const n=normNum(s.num);if(!byNum.has(n))byNum.set(n,{num:n,name:s.name,img:s.img,parts:s.parts})});
+ const rows=[...byNum.values()].map(x=>({...x,own:sets.filter(s=>normNum(s.num)===x.num)}));
+ rows.sort((a,b)=>(b.own.length>0)-(a.own.length>0)||String(a.num).localeCompare(String(b.num),'pt',{numeric:true}));
+ const ownN=rows.filter(r=>r.own.length).length;
+ if(list)m.textContent=`Aparece em ${rows.length} set${rows.length!==1?'s':''}. Tens ${ownN===0?'nenhum':ownN===1?'um':ownN}${ownN?' deles':''}.`;
+ $('#figSets').innerHTML=rows.map(r=>`<div class="frow srow${r.own.length?' own':''}"><div class="fph">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy">`:BRICK}</div><div>
+  <b>${esc(String(r.num).replace(/-1$/,''))} · ${esc(r.name||'')}</b>
+  <div class="fsets" style="margin-top:4px">${r.own.length?'<span class="chip own">Tenho</span>'+r.own.map(s=>`<button type="button" class="fset${s.dest==='ven'?' v':''}" data-id="${esc(s.id)}">${s.dest==='ven'?'Venda':'Coleção'}${s.int?' · nº '+esc(s.int):''}</button>`).join(''):`<a class="fset" href="https://rebrickable.com/sets/${encodeURIComponent(r.num)}/" target="_blank" rel="noopener" style="text-decoration:none">Ver no Rebrickable</a>`}</div>
+ </div></div>`).join('');
+ $$('#figSets .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=BRICK});
+}
+$('#figSets').addEventListener('click',e=>{const b=e.target.closest('.fset[data-id]');if(!b)return;
+ if($('#ovSet').classList.contains('on')&&!locked){if(!saveForm())return}
+ hide('#ovFig');openSet(b.dataset.id)});
+$('#figList').addEventListener('click',e=>{const b=e.target.closest('[data-fig]');if(b)openFigSets(b.dataset.fig)});
+
 /* ---------- minifiguras: na ficha ---------- */
 function renderFigList(){
  const sec=$('#figSec'),L=form.minifigs;
  if(!Array.isArray(L)){
-  if(editId&&(+form.figs>0)){sec.classList.remove('hide');$('#figSecN').textContent='';$('#figList').innerHTML='<p class="hint" style="margin:0">A lista ainda não foi carregada. Em <b>Editar</b>, toca em <b>Procurar no Rebrickable</b>, ou usa <b>Ir buscar minifiguras</b>.</p>'}
+  if(editId&&(+form.figs>0)){sec.classList.remove('hide');$('#figSecN').textContent='';$('#figList').innerHTML='<p class="hint" style="margin:0">A lista ainda não foi carregada. Em <b>Editar</b>, toca em <b>Procurar na NET</b>, ou usa <b>Ir buscar minifiguras</b>.</p>'}
   else sec.classList.add('hide');
   return}
  if(!L.length){sec.classList.add('hide');return}
@@ -439,7 +552,8 @@ function renderFigList(){
  $('#figSecN').textContent=`(${tot}${mi?` · ${mi} em falta`:''})`;
  $('#figList').innerHTML=L.map((m,i)=>{const q=+m.qty||1,ms=+m.missing||0;
   const opts=q===1?[[0,'Tem'],[1,'Falta']]:[[0,'Tem todas'],...Array.from({length:q},(_,k)=>[k+1,k+1===q?'Faltam todas':`Falta${k?'m':''} ${k+1}`])];
-  return `<div class="frow${ms?' miss':''}"><div class="fph">${figImg(m.img)}</div><div><b>${esc(m.name||m.id)}</b><small>${esc(m.id)}${q>1?' · ×'+q:''}</small></div>
+  return `<div class="frow fx${ms?' miss':''}"><div class="fph">${figImg(m.img)}</div><div><b>${esc(m.name||m.id)}</b><small>${esc(m.id)}${q>1?' · ×'+q:''}</small></div>
+   <button type="button" class="figbtn" data-fig="${esc(m.id)}" aria-label="Em que sets aparece">Sets</button>
    <select data-i="${i}" aria-label="Estado da minifigura" ${locked?'disabled':''}>${opts.map(([v,t])=>`<option value="${v}"${v===ms?' selected':''}>${t}</option>`).join('')}</select></div>`}).join('');
  $$('#figList .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=FIG});
 }
@@ -482,7 +596,7 @@ function card(s){
   <div class="ph">${img}<span class="num">${esc(s.num)}</span><span class="dest${s.dest==='ven'?' v':''}">${s.dest==='ven'?'Venda':'Coleção'}</span></div>
   <div class="cb"><h3>${esc(s.name||'Sem nome')}</h3>
    <div class="meta">${[s.theme,s.year,s.parts?(+s.parts).toLocaleString('pt-PT')+' peças':''].filter(Boolean).map(esc).join(' · ')}</div>
-   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${yn(s.completo,'Completo')}</div>
+   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${yn(s.completo,'Completo')}</div>
    ${s.loc?`<div class="meta">Local: ${esc(s.loc)}</div>`:''}
    <div class="prices"><span>Pago<br><b>${eur(s.paid)}</b></span><span>Valor<br><b>${eur(s.val)}</b></span>${isSale(s)&&s.sale?`<span>Venda<br><b>${eur(s.sale)}</b></span>`:''}</div>
   </div></button>`;
@@ -525,6 +639,7 @@ function setLock(on){
  $('#btnCancel').textContent=on?'Fechar':'Cancelar';
  $('#setTitle').textContent=on?'Ficha do set':editId?'Editar set':'Novo set';
  $('#starsT').classList.toggle('hide',on&&!form.cons);
+ if(typeof renderMissParts==='function'&&$('#ovSet').classList.contains('on'))renderMissParts();
 }
 $('#btnEdit').onclick=$('#btnEdit2').onclick=()=>{setLock(false)};
 function openSet(id){
@@ -535,7 +650,7 @@ function openSet(id){
  ['dest','estado','caixa','instr','completo'].forEach(k=>setSeg(k,form[k]));
  $('#btnCopy2').classList.toggle('hide',!s);
  setLock(!!s);
- renderFigList();
+ renderFigList();renderInfo();renderMissParts();
  copiesBox();
  $('#lookMsg').textContent='';$('#lookMsg').className='msg';$('#bsMsg').textContent='';$('#dupMsg').textContent='';
  preview();show('#ovSet');
@@ -545,11 +660,11 @@ $$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('b
 let numT=0;
 $('#iNum').addEventListener('input',()=>{clearTimeout(numT);numT=setTimeout(numChanged,200)});
 $('#iNum').addEventListener('change',()=>{clearTimeout(numT);numChanged()});
-function numChanged(){const n=normNum($('#iNum').value);const d=n?copiesOf(n,editId).length:0;$('#dupMsg').textContent=d&&!editId?`Já tens ${d} ficha${d>1?'s':''} deste set. Esta fica como mais um exemplar, com o seu preço e características.`:'';copiesBox()}
+function numChanged(){const n=normNum($('#iNum').value);const d=n?copiesOf(n,editId).length:0;$('#dupMsg').textContent=d&&!editId?`Já tens ${d} ficha${d>1?'s':''} deste set. Esta fica como mais um exemplar, com o seu preço e características.`:'';copiesBox();renderInfo();renderMissParts()}
 $('#iNum').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!locked)lookup()}});
 $('#iVal').addEventListener('input',()=>{$('#iValDate').value=today()});
 function saveForm(){
- const o={...form};if(Array.isArray(form.minifigs))o.minifigs=form.minifigs.map(m=>({...m}));
+ const o={...form};if(Array.isArray(form.minifigs))o.minifigs=form.minifigs.map(m=>({...m}));o.missParts=(form.missParts||[]).map(p=>({...p}));
  for(const[k,sel]of Object.entries(F)){let v=$(sel).value.trim();o[k]=NUMS.includes(k)?(v===''?null:+v):v}
  o.num=normNum(o.num);
  if(!o.num){$('#iNum').focus();return null}
@@ -609,6 +724,8 @@ $('#btnCopy2').onclick=()=>{
  keep.forEach(k=>$(F[k]).value=o[k]??'');
  form.img=o.img;form.url=o.url;form.rbUpdated=o.rbUpdated;
  form.minifigs=Array.isArray(o.minifigs)?o.minifigs.map(m=>({...m,missing:0})):undefined;renderFigList();
+ form.bsi=o.bsi?{...o.bsi}:undefined;renderInfo();
+ form.missParts=[];renderMissParts();
  form.cons=null;setSeg('dest','ven');setSeg('estado','usado');renderStars();
  $('#iInt').value='';vis();
  $('#setTitle').textContent='Novo exemplar';
@@ -619,6 +736,86 @@ $('#btnDel').onclick=async()=>{if(await ask('Eliminar set?',`O set ${form.num} $
 
 /* ---------- Rebrickable ---------- */
 function normNum(v){v=String(v||'').trim().replace(/\s+/g,'');if(!v)return '';return /-\d+$/.test(v)?v:v+'-1'}
+async function rbGet(url){
+ let r;try{r=await fetch(url.startsWith('http')?url:'https://rebrickable.com/api/v3'+url,{headers:{Authorization:'key '+key,Accept:'application/json'}})}catch(e){throw new Error('net')}
+ if(r.status===404)throw new Error('nf');if(r.status===401||r.status===403)throw new Error('key');if(r.status===429)throw new Error('rate');
+ if(!r.ok)throw new Error('http');return r.json();
+}
+async function rbAll(path){let url=path,out=[];for(let i=0;url&&i<30;i++){const d=await rbGet(url);out=out.concat(d.results||[]);url=d.next}return out}
+const RB_ERR={nf:'Não existe no Rebrickable.',key:'A chave da API do Rebrickable não foi aceite (ou falta nas Definições).',rate:'Demasiados pedidos seguidos ao Rebrickable. Espera um pouco e tenta outra vez.',http:'O Rebrickable respondeu com um erro.',net:'Não foi possível ligar ao Rebrickable. Verifica a internet.'};
+
+/* ---------- balões temporários (mensagens da procura) ---------- */
+['#lookMsg','#bsMsg'].forEach(sel=>{const el=$(sel);let last={};
+ new MutationObserver(()=>{const t=el.textContent.trim();if(!t)return;
+  const kind=el.classList.contains('err')?'err':el.classList.contains('ok')?'ok':'';
+  if(last.el&&last.el.isConnected&&!last.done){last.el.textContent=t;last.el.className='toast'+(kind?' '+kind:'');clearTimeout(last.tm)}
+  else{last={el:document.createElement('div')};last.el.className='toast'+(kind?' '+kind:'');last.el.textContent=t;$('#toasts').appendChild(last.el)}
+  const cur=last;cur.tm=setTimeout(()=>{cur.done=true;cur.el.classList.add('out');setTimeout(()=>cur.el.remove(),350)},2000);
+ }).observe(el,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+});
+
+/* ---------- peças do set ---------- */
+const PART='<svg viewBox="0 0 40 30"><rect x="8" y="2" width="9" height="6" rx="2" fill="#bbb"/><rect x="23" y="2" width="9" height="6" rx="2" fill="#bbb"/><rect x="3" y="7" width="34" height="20" rx="3" fill="#bbb"/></svg>';
+const invCache={};
+async function getInventory(n){
+ if(invCache[n])return invCache[n];
+ if(TEST&&typeof DEMO_INV!=='undefined'&&DEMO_INV[n])return invCache[n]=DEMO_INV[n];
+ if(!key)throw new Error('key');
+ const rows=await rbAll(`/lego/sets/${encodeURIComponent(n)}/parts/?page_size=1000`);
+ return invCache[n]=rows.map(x=>({k:x.part.part_num+'|'+x.color.id,part:x.part.part_num,name:x.part.name,img:x.part.part_img_url||'',colorId:x.color.id,color:x.color.name,rgb:x.color.rgb||'',qty:x.quantity,spare:!!x.is_spare}));
+}
+const missTotal=s=>(s.missParts||[]).reduce((a,p)=>a+(+p.missing||0),0);
+const partImg=src=>src?`<img src="${esc(src)}" alt="" loading="lazy">`:PART;
+const colorTxt=p=>`${p.rgb?`<span class="sw" style="background:#${esc(p.rgb)}"></span>`:''}${esc(p.color||'')}`;
+function renderMissParts(){
+ const sec=$('#partSec'),n=normNum($('#iNum').value);
+ if(!n){sec.classList.add('hide');return}
+ sec.classList.remove('hide');
+ const L=form.missParts||[],t=missTotal(form);
+ $('#partSecN').textContent=t?`(${t})`:'';
+ $('#partMiss').innerHTML=L.length?L.map(p=>`<div class="frow prow miss"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name||p.part)}</b><small>${esc(p.part)} · ${colorTxt(p)}</small></div><span class="pmiss">falta${+p.missing>1?'m '+p.missing:''}</span></div>`).join(''):'<p class="hint" style="margin:0">Nenhuma peça marcada em falta.</p>';
+ $$('#partMiss .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
+ $('#btnParts').textContent=locked?'Ver peças do set':'Marcar peças em falta';
+}
+let pWork=new Map(),pInv=[],pEdit=false;
+async function openParts(){
+ const n=normNum($('#iNum').value);if(!n)return;
+ pEdit=!locked;pWork=new Map((form.missParts||[]).map(p=>[p.k,+p.missing||0]));pInv=[];
+ $('#partsTitle').textContent=(pEdit?'Marcar peças em falta · ':'Peças do set · ')+n.replace(/-1$/,'');
+ $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';
+ $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
+ const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
+ try{pInv=await getInventory(n)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
+ const main=pInv.filter(p=>!p.spare),sp=pInv.filter(p=>p.spare);
+ m.textContent=`${main.length} tipos de peça · ${main.reduce((a,p)=>a+p.qty,0)} peças`+(sp.length?(n=>` (sem contar ${n} sobresselente${n>1?'s':''})`)(sp.reduce((a,p)=>a+p.qty,0)):'')+'.';
+ renderParts();
+}
+function partRow(p){const ms=pWork.get(p.k)||0;
+ return `<div class="frow prow${ms?' miss':''}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span>${ms}</span><button type="button" data-d="1" aria-label="Mais">+</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:''}</span>`:'')}</div>`}
+function renderParts(){
+ const q=$('#qp').value.trim().toLowerCase(),only=$('#pFilter').value==='miss';
+ let L=pInv.filter(p=>!p.spare);
+ if(q)L=L.filter(p=>(p.name+' '+p.part+' '+p.color).toLowerCase().includes(q));
+ if(only)L=L.filter(p=>pWork.get(p.k));
+ $('#partsList').innerHTML=L.length?L.map(partRow).join(''):'<p class="hint" style="margin:0">Nenhuma peça.</p>';
+ $$('#partsList .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
+}
+['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
+$('#partsList').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-d]');if(!b||!pEdit)return;
+ const row=b.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;
+ const v=Math.max(0,Math.min(p.qty,(pWork.get(k)||0)+(+b.dataset.d)));pWork.set(k,v);
+ row.classList.toggle('miss',v>0);row.querySelector('.step span').textContent=v;
+});
+$('#partsDone').onclick=()=>{
+ const inv=new Map(pInv.map(p=>[p.k,p]));const out=[];
+ pWork.forEach((v,k)=>{if(!v)return;const p=inv.get(k)||(form.missParts||[]).find(x=>x.k===k);if(p)out.push({k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
+ form.missParts=out;
+ if(out.length&&form.completo===1)setSeg('completo',0);
+ hide('#ovParts');renderMissParts();
+};
+$('#btnParts').onclick=openParts;
+
 async function rb(path){
  const r=await fetch('https://rebrickable.com/api/v3/lego'+path,{headers:{Authorization:'key '+key,Accept:'application/json'}});
  if(r.status===404)throw new Error('nf');if(r.status===401||r.status===403)throw new Error('key');if(r.status===429)throw new Error('rate');
@@ -660,11 +857,44 @@ async function bs(method,params){
  return d;
 }
 const BS_ERR={net:'Não foi possível ligar ao intermediário. Verifica a internet e o endereço nas Definições.',origin:'O intermediário recusou o pedido (origem não autorizada). Confirma o endereço do GitHub Pages no programa da Cloudflare.',secret:'Falta guardar a chave do Brickset na Cloudflare (segredo BRICKSET_KEY).',key:'O Brickset não aceitou a chave guardada na Cloudflare.',rate:'Chegaste ao limite diário de pesquisas do Brickset. Tenta amanhã.',http:'O intermediário respondeu com um erro. Confirma o endereço nas Definições.',api:'O Brickset respondeu com um erro.'};
+/* ---------- informação extra (Brickset) ---------- */
+const dPT=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('pt-PT')};
+const nPT=v=>Number(v).toLocaleString('pt-PT',{maximumFractionDigits:1});
+const retired=s=>{const l=s.bsi&&s.bsi.last;return !!l&&new Date(l)<new Date()};
+function bsInfoFrom(s){
+ const lc=s.LEGOCom||s.legoCom||{},pick=[lc.DE,lc.UK,lc.US,lc.CA].find(x=>x&&(x.dateFirstAvailable||x.dateLastAvailable))||{};
+ const dm=s.dimensions||{},ag=s.ageRange||{},bc=s.barcode||s.barcodes||{};
+ return {first:pick.dateFirstAvailable||'',last:pick.dateLastAvailable||'',
+  h:dm.height||null,w:dm.width||null,d:dm.depth||null,kg:dm.weight||null,
+  ageMin:ag.min||null,ageMax:ag.max||null,ean:bc.EAN||bc.ean||'',upc:bc.UPC||bc.upc||'',
+  updated:new Date().toISOString().slice(0,10)};
+}
+const ageTxt=b=>b.ageMin?(b.ageMax&&b.ageMax<99?`${b.ageMin}–${b.ageMax} anos`:`${b.ageMin}+`):'';
+const dimTxt=b=>[b.w,b.d,b.h].every(Boolean)?`${[b.w,b.d,b.h].map(nPT).join(' × ')} cm`:'';
+function renderInfo(){
+ const sec=$('#infoSec'),b=form.bsi,n=String(normNum($('#iNum').value)||'').replace(/-\d+$/,'');
+ if(!n){sec.classList.add('hide');return}
+ sec.classList.remove('hide');
+ $('#btnInstr').href=`https://www.lego.com/pt-pt/service/building-instructions/${encodeURIComponent(n)}`;
+ if(!b){$('#infoSrc').textContent='';$('#infoBox').innerHTML='<p class="hint" style="margin:0;grid-column:1/-1">Sem dados do Brickset. Em <b>Editar</b>, toca em <b>Procurar na NET</b> (precisa do intermediário nas Definições).</p>';return}
+ const rows=[];
+ if(b.first||b.last){const ret=b.last&&new Date(b.last)<new Date();
+  rows.push(['Venda na LEGO',(b.first?'desde '+dPT(b.first):'')+(b.last?(b.first?' até ':'até ')+dPT(b.last):'')+` <span class="chip ${ret?'ret':'sale'}">${ret?'Descontinuado':'À venda'}</span>`])}
+ if(ageTxt(b))rows.push(['Idade',esc(ageTxt(b))]);
+ if(dimTxt(b))rows.push(['Caixa',esc(dimTxt(b))]);
+ if(b.kg)rows.push(['Peso',esc(nPT(b.kg)+' kg')]);
+ if(b.ean)rows.push(['EAN',esc(b.ean)]);
+ if(b.upc)rows.push(['UPC',esc(b.upc)]);
+ $('#infoSrc').textContent=b.updated?`(Brickset, ${dPT(b.updated)})`:'(Brickset)';
+ $('#infoBox').innerHTML=rows.length?rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join(''):'<p class="hint" style="margin:0;grid-column:1/-1">O Brickset não tem dados extra para este set.</p>';
+}
+
 async function lookupPrice(n){
  const bm=$('#bsMsg');bm.className='msg';bm.textContent='A procurar o preço oficial…';
  try{
   const d=await bs('getSets',{setNumber:n});const s=(d.sets||[])[0];
   if(!s){bm.textContent=`O Brickset não tem o set ${n}.`;bm.className='msg err';return}
+  form.bsi=bsInfoFrom(s);renderInfo();
   const lc=s.LEGOCom||s.legoCom||{},de=lc.DE||lc.de||{},price=de.retailPrice;
   if(price==null){bm.textContent='O Brickset não tem preço oficial em euros (Alemanha) para este set.';bm.className='msg err';return}
   const txt=Number(price).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
@@ -716,6 +946,71 @@ async function loadThemes(force){
  }catch(e){}
 }
 $('#iTheme').addEventListener('input',fillSubs);
+
+/* ---------- importar coleção do Rebrickable ---------- */
+let rbUser=null,impSets=[],impLost=[];
+function themeOf(id){const t=rbThemes.find(x=>x.id===id);if(!t)return {theme:'',sub:''};if(t.parent_id){const pr=rbThemes.find(x=>x.id===t.parent_id);return {theme:pr?pr.name:t.name,sub:pr?t.name:''}}return {theme:t.name,sub:''}}
+$('#btnImpRb').onclick=()=>{
+ rbUser=null;$('#impLogin').classList.remove('hide');$('#impStep2').classList.add('hide');$('#iRbPass').value='';
+ const m=$('#impMsg');m.className='msg';m.textContent=key?'':'Primeiro põe a chave da API do Rebrickable nesta página, mais acima.';if(!key)m.className='msg err';
+ show('#ovImp');setTimeout(()=>$('#iRbUser').focus(),50);
+};
+$('#impEst').addEventListener('change',()=>$('#impUsedHint').classList.toggle('hide',$('#impEst').value!=='usado'));
+$('#impLogin').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('#impMsg');m.className='msg';
+ if(!key){m.className='msg err';m.textContent='Falta a chave da API do Rebrickable nas Definições.';return}
+ const u=$('#iRbUser').value.trim(),pw=$('#iRbPass').value;if(!u||!pw){m.className='msg err';m.textContent='Escreve o utilizador e a palavra-passe.';return}
+ m.textContent='A entrar…';$('#btnRbLogin').disabled=true;
+ try{
+  let r;try{r=await fetch('https://rebrickable.com/api/v3/users/_token/',{method:'POST',headers:{Authorization:'key '+key,'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({username:u,password:pw})})}catch(x){throw new Error('net')}
+  if(r.status===400||r.status===401){m.className='msg err';m.textContent='Utilizador ou palavra-passe errados.';return}
+  if(r.status===403){throw new Error('key')}if(r.status===429)throw new Error('rate');if(!r.ok)throw new Error('http');
+  rbUser=(await r.json()).user_token;$('#iRbPass').value='';
+  m.textContent='A ler a tua coleção…';
+  const T=encodeURIComponent(rbUser);
+  const [lists,rows]=await Promise.all([rbAll(`/users/${T}/setlists/?page_size=1000`),rbAll(`/users/${T}/sets/?page_size=1000`)]);
+  impSets=rows;impLost=[];try{impLost=await rbAll(`/users/${T}/lost_parts/?page_size=1000`)}catch(x){}
+  if(!rbThemes.length)await loadThemes(true);
+  const cnt={};rows.forEach(x=>{cnt[x.list_id]=(cnt[x.list_id]||0)+(x.quantity||1)});
+  $('#impLists').innerHTML=lists.filter(l=>cnt[l.id]).map(l=>`<label class="lrow"><input type="checkbox" value="${esc(l.id)}" checked> ${esc(l.name)}<small>${cnt[l.id]} set${cnt[l.id]>1?'s':''}</small></label>`).join('')||'<p class="hint" style="margin:0">Não há sets nas tuas listas.</p>';
+  const tot=rows.reduce((a,x)=>a+(x.quantity||1),0);
+  $('#impSum').textContent=`Encontrei ${tot} set${tot!==1?'s':''} em ${(n=>n+' lista'+(n!==1?'s':''))(lists.filter(l=>cnt[l.id]).length)}`+(impLost.length?` e ${impLost.length} peça${impLost.length>1?'s':''} perdida${impLost.length>1?'s':''}.`:'.');
+  $('#impLost').closest('.chk').classList.toggle('hide',!impLost.length);
+  $('#impLogin').classList.add('hide');$('#impStep2').classList.remove('hide');$('#impUsedHint').classList.toggle('hide',$('#impEst').value!=='usado');
+  m.textContent='';
+ }catch(x){m.className='msg err';m.textContent=RB_ERR[x.message]||RB_ERR.net}
+ finally{$('#btnRbLogin').disabled=false}
+});
+$('#btnImpGo').onclick=()=>{
+ const m=$('#impMsg'),ids=new Set($$('#impLists input:checked').map(i=>+i.value||i.value));
+ const dest=$('#impDest').value,est=$('#impEst').value;
+ const want=new Map();
+ impSets.filter(x=>ids.has(x.list_id)||ids.has(String(x.list_id))).forEach(x=>{const n=normNum(x.set.set_num);const w=want.get(n)||{q:0,s:x.set};w.q+=x.quantity||1;want.set(n,w)});
+ let created=0,already=0,nextN=parseInt(nextInt())||1;const now=Date.now();
+ want.forEach((w,n)=>{
+  const have=sets.filter(s=>normNum(s.num)===n).length;already+=Math.min(have,w.q);
+  for(let i=have;i<w.q;i++){
+   const th=themeOf(w.s.theme_id);
+   sets.push({id:'s'+(now+created).toString(36)+Math.random().toString(36).slice(2,6),created:now+created,updated:now,
+    num:n,name:w.s.name||'',theme:th.theme,sub:th.sub,year:w.s.year||null,parts:w.s.num_parts??null,figs:null,img:w.s.set_img_url||'',url:w.s.set_url||'',
+    dest,estado:est,int:est==='usado'?String(nextN++):'',caixa:1,instr:1,completo:1,loc:'',date:'',paid:null,rrp:null,val:null,valDate:'',sale:null,notes:'Importado do Rebrickable'});
+   created++;
+  }
+ });
+ let lostSets=0;
+ if($('#impLost').checked&&impLost.length){
+  const touched=new Set();
+  impLost.forEach(l=>{const ip=l.inv_part||{},n=normNum(ip.set_num);const s=sets.find(x=>normNum(x.num)===n);if(!s||!ip.part)return;
+   const k=ip.part.part_num+'|'+ip.color.id;s.missParts=s.missParts||[];let p=s.missParts.find(x=>x.k===k);
+   if(!p){p={k,part:ip.part.part_num,name:ip.part.name,img:ip.part.part_img_url||'',colorId:ip.color.id,color:ip.color.name,rgb:ip.color.rgb||'',qty:ip.quantity,missing:0};s.missParts.push(p)}
+   p.missing=Math.min(p.qty||99,(+p.missing||0)+(+l.lost_quantity||1));s.completo=0;touched.add(s.id)});
+  lostSets=touched.size;
+ }
+ save();render();
+ m.className='msg ok';
+ m.textContent=`Feito: ${created} ficha${created!==1?'s':''} nova${created!==1?'s':''}`+(already?`; ${already} já estava${already!==1?'m':''} na app e não ${already!==1?'foram duplicados':'foi duplicado'}`:'')+(lostSets?`; peças perdidas aplicadas em ${lostSets} set${lostSets>1?'s':''}`:'')+'. Para as minifiguras dos sets novos, usa "Ir buscar minifiguras".';
+ $('#impStep2').classList.add('hide');rbUser=null;impSets=[];impLost=[];
+};
 $('#btnKey').onclick=async()=>{
  key=$('#iKey').value.trim();store.set(KK,key);const m=$('#keyMsg');m.className='msg';m.textContent='A testar…';
  try{await rb('/themes/?page_size=1');m.textContent='Chave guardada e a funcionar.';m.className='msg ok';loadThemes(true)}
@@ -729,8 +1024,8 @@ const backup=()=>JSON.stringify({app:'OFFsets',version:VERSION,exported:new Date
 $('#btnExp').onclick=()=>download(`offsets-${today()}.json`,backup(),'application/json');
 $('#btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText(backup());toast('Dados copiados.')}catch(e){toast('O navegador não deixou copiar.')}};
 $('#btnCsv').onclick=()=>{
- const cols=[['num','Número'],['name','Nome'],['theme','Tema'],['sub','Subtema'],['year','Ano'],['parts','Peças'],['figs','Minifiguras'],['dest','Destino'],['estado','Estado'],['int','Nº interno'],['caixa','Caixa'],['instr','Instruções'],['completo','Completo'],['cons','Conservação (1-5)'],['loc','Localização'],['date','Data aquisição'],['paid','Preço aquisição'],['rrp','Preço no lançamento'],['val','Valor atual'],['valDate','Data valor'],['sale','Preço venda'],['notes','Notas'],['missFigs','Minifiguras em falta'],['url','Link Rebrickable']];
- const f=(k,v,s)=>{if(k==='missFigs')return (s.minifigs||[]).filter(m=>+m.missing).map(m=>`${m.name} (${m.id})${+m.missing>1?' ×'+m.missing:''}`).join('; ');if(k==='url')return v||(s.num?`https://rebrickable.com/sets/${s.num}/`:'');if(['caixa','instr','completo'].includes(k))return v==null?'':v?'Sim':'Não';if(k==='estado')return EST[v]||'Novo';if(k==='dest')return v==='ven'?'Venda':'Coleção';if(typeof v==='number')return String(v).replace('.',',');return v??''};
+ const cols=[['num','Número'],['name','Nome'],['theme','Tema'],['sub','Subtema'],['year','Ano'],['parts','Peças'],['figs','Minifiguras'],['dest','Destino'],['estado','Estado'],['int','Nº interno'],['caixa','Caixa'],['instr','Instruções'],['completo','Completo'],['cons','Conservação (1-5)'],['loc','Localização'],['date','Data aquisição'],['paid','Preço aquisição'],['rrp','Preço no lançamento'],['val','Valor atual'],['valDate','Data valor'],['sale','Preço venda'],['notes','Notas'],['missFigs','Minifiguras em falta'],['missParts','Peças em falta'],['bsFirst','À venda desde'],['bsLast','À venda até'],['bsAge','Idade'],['bsDim','Caixa (cm)'],['bsKg','Peso (kg)'],['bsEan','EAN'],['url','Link Rebrickable']];
+ const f=(k,v,s)=>{if(k==='missParts')return (s.missParts||[]).map(p=>`${p.part} ${p.color}${+p.missing>1?' ×'+p.missing:''}`).join('; ');const B=s.bsi||{};if(k==='bsFirst')return dPT(B.first);if(k==='bsLast')return dPT(B.last);if(k==='bsAge')return ageTxt(B);if(k==='bsDim')return dimTxt(B).replace(' cm','');if(k==='bsKg')return B.kg?String(B.kg).replace('.',','):'';if(k==='bsEan')return B.ean||'';if(k==='missFigs')return (s.minifigs||[]).filter(m=>+m.missing).map(m=>`${m.name} (${m.id})${+m.missing>1?' ×'+m.missing:''}`).join('; ');if(k==='url')return v||(s.num?`https://rebrickable.com/sets/${s.num}/`:'');if(['caixa','instr','completo'].includes(k))return v==null?'':v?'Sim':'Não';if(k==='estado')return EST[v]||'Novo';if(k==='dest')return v==='ven'?'Venda':'Coleção';if(typeof v==='number')return String(v).replace('.',',');return v??''};
  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
  const csv='﻿'+[cols.map(c=>q(c[1])).join(';'),...sets.map(s=>cols.map(([k])=>q(f(k,s[k],s))).join(';'))].join('\r\n');
  download(`offsets-${today()}.csv`,csv,'text/csv');
@@ -753,7 +1048,7 @@ function ask(t,p,yes){return new Promise(res=>{$('#askT').textContent=t;$('#askP
 
 /* ---------- eventos da lista ---------- */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
-$('#grid').addEventListener('click',e=>{const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
+$('#grid').addEventListener('click',e=>{const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
 ['#q','#fTheme','#sort'].forEach(s=>$(s).addEventListener('input',render));
 $('#fab').onclick=()=>openSet(null);
 

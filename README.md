@@ -21,10 +21,21 @@ O Brickset não deixa a app ligar-se diretamente a partir do navegador, por isso
 6. Testar no navegador: abrir esse endereço com `?method=checkKey` no fim. Deve aparecer `"status":"success"`.
 7. Na app: Definições → "Endereço do intermediário (Cloudflare)" → colar o endereço → Guardar e testar.
 
+No mesmo pedido, a app guarda também as datas de venda na LEGO (com a indicação "Descontinuado"), a idade recomendada, as dimensões e o peso da caixa e o código de barras. O botão "Ver instruções (LEGO)" abre a página de instruções do set no site da LEGO.
+
 O intermediário só aceita pedidos de `https://offbricks-ai.github.io` (linha `ORIGENS` no início do ficheiro) e guarda as respostas 30 dias para poupar as 100 pesquisas diárias.
 
 ## Minifiguras
 Ao procurar um set no Rebrickable, a app guarda a lista das minifiguras. Na ficha pode marcar-se as que faltam. O separador Minifiguras mostra todas as minifiguras da coleção, com a quantidade e os sets de onde vêm. Para os sets registados antes, usar "Ir buscar minifiguras" (no separador Minifiguras ou nas Definições).
+
+## Peças em falta
+Na ficha de cada set, "Ver peças do set" mostra o inventário do Rebrickable. Em Editar, "Marcar peças em falta" permite indicar quantas faltam de cada peça (as sobresselentes ficam de fora). Ao marcar peças em falta, o set passa a "Completo: Não".
+
+## Importar do Rebrickable
+Definições → Importar do Rebrickable: entra-se com o utilizador e a palavra-passe do Rebrickable (não ficam guardados), escolhem-se as listas, o destino e o estado. Não duplica sets que já estejam na app. Pode trazer também as peças perdidas.
+
+## Minifiguras noutros sets
+No separador Minifiguras ("Também aparece em…") e na ficha (botão "Sets" de cada minifigura) vê-se em que sets a minifigura aparece, com a indicação "Tenho" nos que estão na coleção.
 
 ## Nova versão
 Ao mudar a app, atualizar o número em três sítios: `VERSION` no `index.html`, `CACHE` no `sw.js` e `version.json`.
