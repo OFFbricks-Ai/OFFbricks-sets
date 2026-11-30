@@ -63,7 +63,7 @@ button{cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
 .fcard{background:var(--card);border-radius:16px;border:2px solid var(--line);display:flex;gap:12px;padding:12px;align-items:flex-start}
 .fph{width:76px;height:96px;flex:none;background:#fff;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);overflow:hidden}
-.fph img{width:100%;height:100%;object-fit:contain;padding:4px}.fph svg{width:46%;opacity:.5}
+.fph{position:relative}.fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}.fph svg{width:46%;opacity:.5}
 .fcard h3{font-size:16px;line-height:1.2}.fcard .meta{font-size:13px}
 .fsets{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .fset{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800;min-height:32px;color:var(--ink)}
@@ -80,8 +80,8 @@ button{cursor:pointer}
 .frow select:disabled{opacity:1;border-style:dashed;background:transparent;appearance:none;-webkit-appearance:none;text-align:center}
 .card{background:var(--card);border-radius:16px;border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;width:100%}
 .card:hover{border-color:var(--b)}
-.ph{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;position:relative;border-bottom:2px solid var(--line)}
-.ph img{width:100%;height:100%;object-fit:contain;padding:10px}
+.ph{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;position:relative;border-bottom:2px solid var(--line);overflow:hidden;min-height:0;height:auto;contain:size}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box}
 .ph svg{width:44%;opacity:.55}
 .num{position:absolute;left:10px;top:10px;background:var(--r);color:#fff;font:600 15px Fredoka,sans-serif;padding:3px 10px;border-radius:8px}
 .dest{position:absolute;right:10px;top:10px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px;background:var(--b);color:#fff}
@@ -132,11 +132,15 @@ legend{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:4px;paddin
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .acts .sp{flex:1}
 .prev{display:flex;gap:12px;align-items:center;margin-top:10px;background:var(--field);border-radius:12px;padding:8px}
-.prev .ph{width:110px;flex:none;border-radius:8px;border:0}
+.prev .ph{width:110px;height:83px;aspect-ratio:auto;flex:none;border-radius:8px;border:0}
 .prev a{color:var(--b);font-weight:800;font-size:14px}
 .msg{font-size:14px;font-weight:700;margin-top:6px;min-height:1em}
 .msg.err{color:var(--r)}.msg.ok{color:var(--g)}
 .hide{display:none!important}
+.mcard .fph{width:64px;height:64px}
+.mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
+.mset .fset{border:0;border-radius:0;background:transparent}
+.mset .ok{border:0;border-left:1px solid var(--line);background:#e3f4e8;color:#1d5e33;font-weight:800;min-width:40px;min-height:32px;font-size:15px}
 #lookMsg,#bsMsg{display:none!important}
 .toasts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 28px));pointer-events:none}
 .toast{background:#1f232b;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);border-left:6px solid #888;opacity:1;transition:opacity .3s,transform .3s}
@@ -176,7 +180,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .clist{display:flex;flex-direction:column;gap:6px}.clist button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:2px solid var(--line);background:var(--field);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}.clist button:hover{border-color:var(--b)}.clist .me{border-color:var(--b);cursor:default}
 .chip.n{background:var(--b);color:#fff;border-color:var(--b)}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab[data-t=figs]{grid-column:1/-1}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -201,6 +205,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <button class="tab" data-t="ven" aria-pressed="false">Para venda <small id="cVen"></small></button>
   <button class="tab" data-t="vend" aria-pressed="false">Vendidos <small id="cVend"></small></button>
   <button class="tab" data-t="figs" aria-pressed="false">Minifiguras <small id="cFigs"></small></button>
+  <button class="tab" data-t="miss" aria-pressed="false">Peças em falta <small id="cMiss"></small></button>
  </div>
  <div class="tools hide" id="tools">
   <input id="q" type="search" placeholder="Procurar por número, nome, tema, localização…" aria-label="Procurar">
@@ -214,6 +219,9 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <input id="qf" type="search" placeholder="Procurar minifigura por nome ou código…" aria-label="Procurar minifigura">
   <select id="figDest" aria-label="Origem"><option value="">Todas</option><option value="col">Coleção particular</option><option value="ven">Para venda</option></select>
   <select id="figSort" aria-label="Ordenar minifiguras"><option value="name">Nome</option><option value="qty">Quantidade</option><option value="code">Código</option></select>
+ </div>
+ <div class="tools hide" id="missTools">
+  <input id="qm" type="search" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
  </div>
  <div class="figbar hide" id="figBar"><span id="figBarT"></span><button type="button" class="btn y" id="btnFigUpd">Ir buscar minifiguras</button></div>
  <div class="grid" id="grid"></div>
@@ -313,6 +321,14 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <div class="acts" style="margin-top:8px"><button class="btn p" id="btnBsKey">Guardar e testar</button></div>
    <div class="msg" id="bsKeyMsg"></div>
   </div>
+  <div class="sec"><h4>Atualização gradual do Brickset</h4>
+   <p class="hint" style="margin-top:0">Percorre a coleção aos poucos e atualiza os preços no lançamento que faltem, as datas de venda e os sets que passaram a descontinuados. Corre sozinha quando abres a app, até ao limite diário. Cada set é revisto de 30 em 30 dias.</p>
+   <label class="chk"><input type="checkbox" id="iAutoBs"> Ativa</label>
+   <div class="row" style="margin-top:6px"><label class="f">Pesquisas por dia<input id="iBsDay" type="number" min="1" max="1000" inputmode="numeric"></label><span></span></div>
+   <p class="hint">As procuras feitas à mão também gastam deste limite (o Brickset dá 100 por dia).</p>
+   <div class="acts" style="margin-top:8px"><button class="btn" id="btnBsRun">Atualizar agora</button></div>
+   <div class="msg" id="bsRunMsg"></div>
+  </div>
   <div class="sec"><h4>Cópia de segurança</h4>
    <p class="hint" style="margin-top:0">Os dados ficam guardados neste dispositivo. Exporta de vez em quando para não os perderes.</p>
    <div class="acts" style="margin-top:8px">
@@ -399,7 +415,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V3.4';
+const VERSION='V4.0';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -450,7 +466,7 @@ function stats(list){
 
 function render(){
  const c=t=>sets.filter(s=>t==='all'||s.dest===t).length;
- $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');$('#cVend').textContent=c('vend');
+ $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');$('#cVend').textContent=c('vend');$('#cMiss').textContent=sets.filter(owned).reduce((a,s)=>a+missTotal(s),0);
  $('#cFigs').textContent=sets.filter(owned).reduce((a,s)=>a+figsOwned(s),0);
  const themes=[...new Set(sets.map(s=>s.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  const ft=$('#fTheme'),cur=ft.value;
@@ -459,11 +475,13 @@ function render(){
  fillThemes();
  $('#dlLocs').innerHTML=[...new Set(sets.map(s=>s.loc).filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('');
  const q=$('#q').value.trim().toLowerCase();
- let list=sets.filter(s=>!tab||tab==='all'||tab==='figs'||s.dest===tab);
+ let list=sets.filter(s=>!tab||tab==='all'||tab==='figs'||tab==='miss'||s.dest===tab);
  stats(list);
- $('#tools').classList.toggle('hide',!tab||tab==='figs');
+ $('#tools').classList.toggle('hide',!tab||tab==='figs'||tab==='miss');
+ $('#missTools').classList.toggle('hide',tab!=='miss');
  $('#figTools').classList.toggle('hide',tab!=='figs');$('#figBar').classList.add('hide');
  if(tab==='figs'){renderFigs();return}
+ if(tab==='miss'){renderMissAll();return}
  if(!tab){$('#grid').innerHTML='';const e=$('#empty');e.classList.remove('hide');
   e.innerHTML=sets.length?'<p>Toca em <b>Todos</b>, <b>Coleção particular</b> ou <b>Para venda</b> para ver os sets, ou em <b>Minifiguras</b> para ver as minifiguras.</p>':BRICK.replace('<svg','<svg aria-hidden="true"')+'<h3>A prateleira está vazia</h3><p>Toca em <b>+ Adicionar set</b> e escreve o número do set para ir buscar os dados ao Rebrickable.</p>';return}
  if(ft.value)list=list.filter(s=>s.theme===ft.value);
@@ -479,6 +497,43 @@ function render(){
  if(!list.length){e.classList.remove('hide');e.innerHTML=BRICK.replace('<svg','<svg aria-hidden="true"')+(sets.length?'<p>Nenhum set corresponde à procura.</p>':'<h3>A prateleira está vazia</h3><p>Toca em <b>+ Adicionar set</b> e escreve o número do set para ir buscar os dados ao Rebrickable.</p>')}
  else e.classList.add('hide');
  $$('#grid img').forEach(i=>i.onerror=()=>{i.parentNode.insertAdjacentHTML('afterbegin',BRICK);i.remove()});
+}
+
+/* ---------- balão simples ---------- */
+function flash(t,kind){const el=document.createElement('div');el.className='toast'+(kind?' '+kind:'');el.textContent=t;$('#toasts').appendChild(el);
+ setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},2500)}
+
+/* ---------- peças em falta: listagem geral ---------- */
+const figMiss=s=>(s.minifigs||[]).some(m=>+m.missing>0);
+function renderMissAll(){
+ const q=$('#qm').value.trim().toLowerCase(),map=new Map();
+ sets.filter(s=>owned(s)&&(s.missParts||[]).length).forEach(s=>s.missParts.forEach(p=>{
+  if(!(+p.missing>0))return;
+  let g=map.get(p.k);if(!g){g={k:p.k,part:p.part,name:p.name,img:p.img,color:p.color,rgb:p.rgb,total:0,from:[]};map.set(p.k,g)}
+  if(!g.img&&p.img)g.img=p.img;g.total+=+p.missing;g.from.push({id:s.id,num:s.num,int:s.int,dest:s.dest,n:+p.missing,name:s.name});
+ }));
+ let list=[...map.values()];
+ if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')).join(' ')).toLowerCase().includes(q));
+ list.sort((a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'})||String(a.color||'').localeCompare(String(b.color||''),'pt'));
+ $('#grid').innerHTML=list.map(g=>`<div class="fcard mcard"><div class="fph">${partImg(g.img)}</div><div style="flex:1;min-width:0">
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
+  <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>
+  <div class="fsets">${g.from.map(f=>`<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}" data-id="${esc(f.id)}">${esc(String(f.num).replace(/-1$/,''))}${f.int?' · nº '+esc(f.int):''}${f.n>1?' ×'+f.n:''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" aria-label="Peça encontrada neste set">✓</button></span>`).join('')}</div>
+ </div></div>`).join('');
+ $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
+ const e=$('#empty');
+ if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?'Nenhuma peça corresponde à procura.':'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+'</p>'}
+ else e.classList.add('hide');
+}
+$('#qm').addEventListener('input',render);
+async function resolvePart(id,k){
+ const s=sets.find(x=>x.id===id);if(!s)return;const p=(s.missParts||[]).find(x=>x.k===k);if(!p)return;
+ const ok=await ask('Peça encontrada?',`${p.part} ${p.color||''} (${p.name||''}) deixa de estar em falta no set ${String(s.num).replace(/-1$/,'')}${s.int?' nº '+s.int:''}.`,'Encontrada');
+ if(!ok)return;
+ s.missParts=s.missParts.filter(x=>x.k!==k);s.updated=Date.now();
+ let msg=`${p.part} retirada das peças em falta.`;
+ if(!s.missParts.length&&!figMiss(s)&&s.completo!==1){s.completo=1;msg=`Era a última peça em falta: o set ${String(s.num).replace(/-1$/,'')}${s.int?' nº '+s.int:''} ficou completo.`}
+ save();render();flash(msg,'ok');
 }
 
 /* ---------- minifiguras: listagem geral ---------- */
@@ -645,7 +700,7 @@ function setLock(on){
  $('#btnCancel').textContent=on?'Fechar':'Cancelar';
  $('#setTitle').textContent=on?'Ficha do set':editId?'Editar set':'Novo set';
  $('#starsT').classList.toggle('hide',on&&!form.cons);
- if(typeof renderMissParts==='function'&&$('#ovSet').classList.contains('on'))renderMissParts();
+ if(typeof renderMissParts==='function'&&$('#ovSet').classList.contains('on')){renderMissParts();renderInfo()}
 }
 $('#btnEdit').onclick=$('#btnEdit2').onclick=()=>{setLock(false)};
 function openSet(id){
@@ -671,7 +726,7 @@ $('#iNum').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 $('#iVal').addEventListener('input',()=>{$('#iValDate').value=today()});
 $('#iSale').addEventListener('input',()=>{const v=$('#iSale').value.trim();if(v!==''&&+v>0){if(form.dest!=='vend')setSeg('dest','vend')}else if(form.dest==='vend')setSeg('dest','ven')});
 function saveForm(){
- const o={...form};if(Array.isArray(form.minifigs))o.minifigs=form.minifigs.map(m=>({...m}));o.missParts=(form.missParts||[]).map(p=>({...p}));
+ const o={...form};if(Array.isArray(form.minifigs))o.minifigs=form.minifigs.map(m=>({...m}));o.missParts=(form.missParts||[]).map(p=>({...p}));if(form.man)o.man={...form.man};
  for(const[k,sel]of Object.entries(F)){let v=$(sel).value.trim();o[k]=NUMS.includes(k)?(v===''?null:+v):v}
  o.num=normNum(o.num);
  if(!o.num){$('#iNum').focus();return null}
@@ -735,7 +790,7 @@ $('#btnCopy2').onclick=()=>{
  keep.forEach(k=>$(F[k]).value=o[k]??'');
  form.img=o.img;form.url=o.url;form.rbUpdated=o.rbUpdated;
  form.minifigs=Array.isArray(o.minifigs)?o.minifigs.map(m=>({...m,missing:0})):undefined;renderFigList();
- form.bsi=o.bsi?{...o.bsi}:undefined;renderInfo();
+ form.bsi=o.bsi?{...o.bsi}:undefined;form.man=o.man?{...o.man}:undefined;renderInfo();
  form.missParts=[];renderMissParts();
  form.cons=null;setSeg('dest','ven');setSeg('estado','usado');renderStars();
  $('#iInt').value='';vis();
@@ -821,8 +876,9 @@ $('#partsList').addEventListener('click',e=>{
 $('#partsDone').onclick=()=>{
  const inv=new Map(pInv.map(p=>[p.k,p]));const out=[];
  pWork.forEach((v,k)=>{if(!v)return;const p=inv.get(k)||(form.missParts||[]).find(x=>x.k===k);if(p)out.push({k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
- form.missParts=out;
+ const had=(form.missParts||[]).length>0;form.missParts=out;
  if(out.length&&form.completo===1)setSeg('completo',0);
+ if(!out.length&&had&&!figMiss(form)&&form.completo!==1)setSeg('completo',1);
  hide('#ovParts');renderMissParts();
 };
 $('#btnParts').onclick=openParts;
@@ -871,7 +927,7 @@ const BS_ERR={net:'Não foi possível ligar ao intermediário. Verifica a intern
 /* ---------- informação extra (Brickset) ---------- */
 const dPT=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('pt-PT')};
 const nPT=v=>Number(v).toLocaleString('pt-PT',{maximumFractionDigits:1});
-const retired=s=>{const l=s.bsi&&s.bsi.last;return !!l&&new Date(l)<new Date()};
+const retired=s=>{if(s.bsi&&(s.bsi.first||s.bsi.last)){const l=s.bsi.last;return !!l&&new Date(l)<new Date()}return !!(s.man&&s.man.ret)};
 function bsInfoFrom(s){
  const lc=s.LEGOCom||s.legoCom||{},pick=[lc.DE,lc.UK,lc.US,lc.CA].find(x=>x&&(x.dateFirstAvailable||x.dateLastAvailable))||{};
  const dm=s.dimensions||{},ag=s.ageRange||{},bc=s.barcode||s.barcodes||{};
@@ -882,28 +938,104 @@ function bsInfoFrom(s){
 }
 const ageTxt=b=>b.ageMin?(b.ageMax&&b.ageMax<99?`${b.ageMin}–${b.ageMax} anos`:`${b.ageMin}+`):'';
 const dimTxt=b=>[b.w,b.d,b.h].every(Boolean)?`${[b.w,b.d,b.h].map(nPT).join(' × ')} cm`:'';
+const bsHasDates=b=>!!(b&&(b.first||b.last));
+function manHtml(){
+ const m=form.man||{};
+ if(locked){
+  const parts=[];if(m.first)parts.push('lançado em '+dPT(m.first));
+  if(m.ret)parts.push(`<span class="chip ret">Descontinuado</span>${m.last?' desde '+dPT(m.last):''}`);
+  return `<dt>Venda na LEGO</dt><dd>${parts.length?parts.join(' · '):'<span class="hint">Sem datas. Em <b>Editar</b> podes preenchê-las à mão.</span>'}</dd>`;
+ }
+ return `<p class="hint" style="margin:0;grid-column:1/-1">O Brickset não tem datas de venda para este set. Podes preenchê-las à mão:</p>
+  <div class="row" style="grid-column:1/-1"><label class="f">Lançado em<input type="date" id="iManFirst" value="${esc(m.first||'')}"></label>
+  <label class="f ${m.ret?'':'hide'}" id="manLastL">Descontinuado em<input type="date" id="iManLast" value="${esc(m.last||'')}"></label></div>
+  <label class="chk" style="grid-column:1/-1;margin-top:0"><input type="checkbox" id="iManRet" ${m.ret?'checked':''}> Descontinuado</label>`;
+}
 function renderInfo(){
  const sec=$('#infoSec'),b=form.bsi,n=String(normNum($('#iNum').value)||'').replace(/-\d+$/,'');
  if(!n){sec.classList.add('hide');return}
  sec.classList.remove('hide');
  $('#btnInstr').href=`https://www.lego.com/pt-pt/service/building-instructions/${encodeURIComponent(n)}`;
- if(!b){$('#infoSrc').textContent='';$('#infoBox').innerHTML='<p class="hint" style="margin:0;grid-column:1/-1">Sem dados do Brickset. Em <b>Editar</b>, toca em <b>Procurar na NET</b> (precisa do intermediário nas Definições).</p>';return}
  const rows=[];
- if(b.first||b.last){const ret=b.last&&new Date(b.last)<new Date();
+ if(bsHasDates(b)){const ret=b.last&&new Date(b.last)<new Date();
   rows.push(['Venda na LEGO',(b.first?'desde '+dPT(b.first):'')+(b.last?(b.first?' até ':'até ')+dPT(b.last):'')+` <span class="chip ${ret?'ret':'sale'}">${ret?'Descontinuado':'À venda'}</span>`])}
- if(ageTxt(b))rows.push(['Idade',esc(ageTxt(b))]);
- if(dimTxt(b))rows.push(['Caixa',esc(dimTxt(b))]);
- if(b.kg)rows.push(['Peso',esc(nPT(b.kg)+' kg')]);
- if(b.ean)rows.push(['EAN',esc(b.ean)]);
- if(b.upc)rows.push(['UPC',esc(b.upc)]);
- $('#infoSrc').textContent=b.updated?`(Brickset, ${dPT(b.updated)})`:'(Brickset)';
- $('#infoBox').innerHTML=rows.length?rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join(''):'<p class="hint" style="margin:0;grid-column:1/-1">O Brickset não tem dados extra para este set.</p>';
+ if(b){
+  if(ageTxt(b))rows.push(['Idade',esc(ageTxt(b))]);
+  if(dimTxt(b))rows.push(['Caixa',esc(dimTxt(b))]);
+  if(b.kg)rows.push(['Peso',esc(nPT(b.kg)+' kg')]);
+  if(b.ean)rows.push(['EAN',esc(b.ean)]);
+  if(b.upc)rows.push(['UPC',esc(b.upc)]);
+ }
+ $('#infoSrc').textContent=b?(b.updated?`(Brickset, ${dPT(b.updated)})`:'(Brickset)'):'';
+ $('#infoBox').innerHTML=(bsHasDates(b)?'':manHtml())+rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')
+  +(!b?`<p class="hint" style="margin:6px 0 0;grid-column:1/-1">Sem outros dados do Brickset. ${locked?'Em <b>Editar</b>, toca':'Toca'} em <b>Procurar na NET</b>.</p>`:'');
 }
+$('#infoBox').addEventListener('input',e=>{
+ if(locked)return;const t=e.target;form.man=form.man||{};
+ if(t.id==='iManFirst')form.man.first=t.value;
+ if(t.id==='iManLast')form.man.last=t.value;
+ if(t.id==='iManRet'){form.man.ret=t.checked;$('#manLastL').classList.toggle('hide',!t.checked);if(!t.checked)form.man.last=''}
+});
+
+/* ---------- atualização gradual do Brickset ---------- */
+const KA='offsets.bsauto';
+let bsAuto=Object.assign({on:true,perDay:100,day:'',used:0,last:null},store.get(KA,{}));
+const bsSaveAuto=()=>store.set(KA,bsAuto);
+function bsQuota(){const d=today();if(bsAuto.day!==d){bsAuto.day=d;bsAuto.used=0;bsSaveAuto()}return Math.max(0,(+bsAuto.perDay||100)-bsAuto.used)}
+const bsUse=()=>{bsQuota();bsAuto.used++;bsSaveAuto()};
+function bsQueue(){
+ const lim=Date.now()-30*864e5,by=new Map();
+ sets.filter(owned).forEach(s=>{const n=normNum(s.num);if(!n)return;const t=s.bsChecked?new Date(s.bsChecked).getTime():0;
+  by.set(n,Math.min(by.has(n)?by.get(n):Infinity,t))});
+ return [...by.entries()].filter(([n,t])=>t<lim).sort((a,b)=>a[1]-b[1]).map(([n])=>n);
+}
+function bsStatus(){
+ const q=bsQueue().length,left=bsQuota(),L=bsAuto.last;
+ $('#bsRunMsg').className='msg';
+ $('#bsRunMsg').textContent=(bsurl?'':'Primeiro configura o intermediário (acima). ')+`Hoje: ${bsAuto.used} de ${bsAuto.perDay} pesquisas usadas. Por rever: ${q} set${q!==1?'s':''}.`+
+  (L?` Última atualização a ${dPT(L.date)}: ${L.checked} revisto${L.checked!==1?'s':''}, ${L.retired} ${L.retired===1?'passou':'passaram'} a descontinuado${L.retired!==1?'s':''}, ${L.prices} preço${L.prices!==1?'s':''} novo${L.prices!==1?'s':''}.`:'');
+}
+let bsBusy=false;
+async function runBsAuto(manual){
+ if(bsBusy||!bsurl)return;
+ const queue=bsQueue();let left=bsQuota();
+ if(!queue.length){if(manual){bsStatus();$('#bsRunMsg').className='msg ok';$('#bsRunMsg').textContent='Está tudo revisto nos últimos 30 dias.'}return}
+ if(!left){if(manual){$('#bsRunMsg').className='msg err';$('#bsRunMsg').textContent=`Já foram usadas as ${bsAuto.perDay} pesquisas de hoje. Continua amanhã.`}return}
+ bsBusy=true;$('#btnBsRun').disabled=true;
+ let checked=0,retiredN=0,prices=0,err='';
+ for(const n of queue){
+  if(bsQuota()<=0)break;
+  if(manual)$('#bsRunMsg').textContent=`A rever ${checked+1} de ${Math.min(queue.length,left)} (${n})…`;
+  let d;
+  try{d=await bs('getSets',{setNumber:n});bsUse()}
+  catch(e){if(e.message==='rate'){bsAuto.used=bsAuto.perDay;bsSaveAuto()}else bsUse();err=BS_ERR[e.message]||BS_ERR.api;break}
+  const s=(d.sets||[])[0],now=new Date().toISOString().slice(0,10);
+  let pr=null;if(s){const lc=s.LEGOCom||s.legoCom||{};const de=lc.DE||lc.de||{};pr=de.retailPrice??null}
+  let gotRet=false,gotPrice=false;
+  sets.forEach(r=>{if(normNum(r.num)!==n)return;
+   const before=retired(r);
+   if(s)r.bsi=bsInfoFrom(s);r.bsChecked=now;
+   if(pr!=null&&(r.rrp==null||r.rrp==='')){r.rrp=pr;gotPrice=true}
+   if(!before&&retired(r))gotRet=true;
+  });
+  checked++;if(gotRet)retiredN++;if(gotPrice)prices++;
+  save();
+  await new Promise(z=>setTimeout(z,1200));
+ }
+ bsAuto.last={date:today(),checked,retired:retiredN,prices};bsSaveAuto();
+ bsBusy=false;$('#btnBsRun').disabled=false;
+ render();bsStatus();
+ if(err){$('#bsRunMsg').className='msg err';$('#bsRunMsg').textContent='Parou: '+err}
+ if(retiredN||prices)flash(`Brickset: ${retiredN?retiredN+' set'+(retiredN>1?'s':'')+' '+(retiredN>1?'passaram':'passou')+' a descontinuado'+(retiredN>1?'s':''):''}${retiredN&&prices?' e ':''}${prices?prices+' preço'+(prices>1?'s':'')+' novo'+(prices>1?'s':''):''}.`,'ok');
+}
+$('#iAutoBs').addEventListener('change',e=>{bsAuto.on=e.target.checked;bsSaveAuto()});
+$('#iBsDay').addEventListener('change',e=>{const v=Math.max(1,Math.min(1000,parseInt(e.target.value)||100));bsAuto.perDay=v;e.target.value=v;bsSaveAuto();bsStatus()});
+$('#btnBsRun').onclick=()=>runBsAuto(true);
 
 async function lookupPrice(n){
  const bm=$('#bsMsg');bm.className='msg';bm.textContent='A procurar o preço oficial…';
  try{
-  const d=await bs('getSets',{setNumber:n});const s=(d.sets||[])[0];
+  const d=await bs('getSets',{setNumber:n});bsUse();const s=(d.sets||[])[0];form.bsChecked=today();
   if(!s){bm.textContent=`O Brickset não tem o set ${n}.`;bm.className='msg err';return}
   form.bsi=bsInfoFrom(s);renderInfo();
   const lc=s.LEGOCom||s.legoCom||{},de=lc.DE||lc.de||{},price=de.retailPrice;
@@ -928,7 +1060,7 @@ $('#btnBsKey').onclick=async()=>{
 };
 
 /* ---------- definições ---------- */
-$('#btnCfg').onclick=()=>{$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
+$('#btnCfg').onclick=()=>{$('#iAutoBs').checked=bsAuto.on;$('#iBsDay').value=bsAuto.perDay;bsStatus();$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
 
 /* ---------- temas e subtemas (sugestões) ---------- */
 const KT='offsets.themes';
@@ -1036,7 +1168,7 @@ $('#btnExp').onclick=()=>download(`offsets-${today()}.json`,backup(),'applicatio
 $('#btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText(backup());toast('Dados copiados.')}catch(e){toast('O navegador não deixou copiar.')}};
 $('#btnCsv').onclick=()=>{
  const cols=[['num','Número'],['name','Nome'],['theme','Tema'],['sub','Subtema'],['year','Ano'],['parts','Peças'],['figs','Minifiguras'],['dest','Destino'],['estado','Estado'],['int','Nº interno'],['caixa','Caixa'],['instr','Instruções'],['completo','Completo'],['cons','Conservação (1-5)'],['loc','Localização'],['date','Data aquisição'],['paid','Preço aquisição'],['rrp','Preço no lançamento'],['val','Valor atual'],['valDate','Data valor'],['sale','Vendido por'],['notes','Notas'],['missFigs','Minifiguras em falta'],['missParts','Peças em falta'],['bsFirst','À venda desde'],['bsLast','À venda até'],['bsAge','Idade'],['bsDim','Caixa (cm)'],['bsKg','Peso (kg)'],['bsEan','EAN'],['url','Link Rebrickable']];
- const f=(k,v,s)=>{if(k==='missParts')return (s.missParts||[]).map(p=>`${p.part} ${p.color}${+p.missing>1?' ×'+p.missing:''}`).join('; ');const B=s.bsi||{};if(k==='bsFirst')return dPT(B.first);if(k==='bsLast')return dPT(B.last);if(k==='bsAge')return ageTxt(B);if(k==='bsDim')return dimTxt(B).replace(' cm','');if(k==='bsKg')return B.kg?String(B.kg).replace('.',','):'';if(k==='bsEan')return B.ean||'';if(k==='missFigs')return (s.minifigs||[]).filter(m=>+m.missing).map(m=>`${m.name} (${m.id})${+m.missing>1?' ×'+m.missing:''}`).join('; ');if(k==='url')return v||(s.num?`https://rebrickable.com/sets/${s.num}/`:'');if(['caixa','instr','completo'].includes(k))return v==null?'':v?'Sim':'Não';if(k==='estado')return EST[v]||'Novo';if(k==='dest')return DEST[v]||'Coleção';if(typeof v==='number')return String(v).replace('.',',');return v??''};
+ const f=(k,v,s)=>{if(k==='missParts')return (s.missParts||[]).map(p=>`${p.part} ${p.color}${+p.missing>1?' ×'+p.missing:''}`).join('; ');const B=s.bsi||{};const M=s.man||{},hasB=!!(B.first||B.last);if(k==='bsFirst')return dPT(hasB?B.first:M.first);if(k==='bsLast')return hasB?dPT(B.last):(M.ret?(dPT(M.last)||'Descontinuado'):'');if(k==='bsAge')return ageTxt(B);if(k==='bsDim')return dimTxt(B).replace(' cm','');if(k==='bsKg')return B.kg?String(B.kg).replace('.',','):'';if(k==='bsEan')return B.ean||'';if(k==='missFigs')return (s.minifigs||[]).filter(m=>+m.missing).map(m=>`${m.name} (${m.id})${+m.missing>1?' ×'+m.missing:''}`).join('; ');if(k==='url')return v||(s.num?`https://rebrickable.com/sets/${s.num}/`:'');if(['caixa','instr','completo'].includes(k))return v==null?'':v?'Sim':'Não';if(k==='estado')return EST[v]||'Novo';if(k==='dest')return DEST[v]||'Coleção';if(typeof v==='number')return String(v).replace('.',',');return v??''};
  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
  const csv='﻿'+[cols.map(c=>q(c[1])).join(';'),...sets.map(s=>cols.map(([k])=>q(f(k,s[k],s))).join(';'))].join('\r\n');
  download(`offsets-${today()}.csv`,csv,'text/csv');
@@ -1059,7 +1191,7 @@ function ask(t,p,yes){return new Promise(res=>{$('#askT').textContent=t;$('#askP
 
 /* ---------- eventos da lista ---------- */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
-$('#grid').addEventListener('click',e=>{const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
+$('#grid').addEventListener('click',e=>{const ok=e.target.closest('.ok[data-ok]');if(ok){resolvePart(ok.dataset.ok,ok.dataset.k);return}const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
 ['#q','#fTheme','#sort'].forEach(s=>$(s).addEventListener('input',render));
 $('#fab').onclick=()=>openSet(null);
 
@@ -1096,6 +1228,7 @@ if(!TEST){
 }
 render();
 if(navigator.onLine)loadThemes(false);
+if(!TEST&&bsAuto.on&&bsurl&&navigator.onLine)setTimeout(()=>runBsAuto(false),5000);
 }
 </script>
 </body>

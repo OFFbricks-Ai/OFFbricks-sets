@@ -37,6 +37,15 @@ Definições → Importar do Rebrickable: entra-se com o utilizador e a palavra-
 ## Minifiguras noutros sets
 No separador Minifiguras ("Também aparece em…") e na ficha (botão "Sets" de cada minifigura) vê-se em que sets a minifigura aparece, com a indicação "Tenho" nos que estão na coleção.
 
+## Separador "Peças em falta"
+Lista todas as peças em falta dos sets que tens, ordenadas por referência e depois por cor, com os sets onde faltam (tocar abre a ficha). O ✓ ao lado de cada set marca a peça como encontrada; se era a última peça em falta desse set, o set passa a "Completo".
+
+## Datas manuais e Descontinuado
+Quando o Brickset não tem datas de venda para um set, a ficha (em Editar) mostra "Lançado em" e a opção "Descontinuado" para preencher à mão.
+
+## Atualização gradual do Brickset
+Definições → Atualização gradual do Brickset: com a opção ativa, sempre que a app abre revê alguns sets (até ao limite diário, ajustável; por omissão 100), preenche preços no lançamento que faltem e deteta sets que passaram a descontinuados. Cada set é revisto de 30 em 30 dias. "Atualizar agora" corre logo.
+
 ## Nova versão
 Ao mudar a app, atualizar o número em três sítios: `VERSION` no `index.html`, `CACHE` no `sw.js` e `version.json`.
 A app avisa quando há versão nova e propõe atualizar.
