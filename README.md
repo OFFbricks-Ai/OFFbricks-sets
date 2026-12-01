@@ -46,8 +46,16 @@ Quando o Brickset não tem datas de venda para um set, a ficha (em Editar) mostr
 ## Atualização gradual do Brickset
 Definições → Atualização gradual do Brickset: com a opção ativa, sempre que a app abre revê alguns sets (até ao limite diário, ajustável; por omissão 100), preenche preços no lançamento que faltem e deteta sets que passaram a descontinuados. Cada set é revisto de 30 em 30 dias. "Atualizar agora" corre logo.
 
+## OFFspares (dentro do OFFsets)
+O botão "OFFspares" no topo abre a página `spares.html`: descobrir de que set vêm peças extra a partir de uma foto (Brickognize + Rebrickable) e ver as peças extra de um set. Usa a chave do Rebrickable das Definições do OFFsets e não altera nada na coleção; só mostra "Tens este set!" quando um set encontrado já está registado. "← OFFsets" volta à app.
+
+## Cores LEGO
+O botão "Cores" no topo abre `cores.html`: lista de todas as cores LEGO (vinda do Rebrickable, guardada 30 dias no telemóvel), com amostra, nome BrickLink/Rebrickable em destaque, nome oficial LEGO e número, nome em português e código hexadecimal. Tem pesquisa, filtro (sólidas, transparentes, metálicas/especiais) e ordenação; tocar numa cor copia o código. Usa a chave do Rebrickable do OFFsets.
+
+"Identificar cor pela câmara": modo **Ao vivo** (aponta-se a mira à peça, com flash se o telemóvel o permitir, e a app mostra a cor LEGO mais parecida e duas alternativas) e modo **Fotografia** (tira-se uma foto e toca-se em cada peça). "Calibrar com branco" (apontar a uma folha ou peça branca) corrige a luz e melhora bastante o resultado. Por omissão só compara com cores sólidas comuns; há opções para incluir transparentes e acabamentos especiais. A câmara precisa de autorização do navegador.
+
 ## Nova versão
-Ao mudar a app, atualizar o número em três sítios: `VERSION` no `index.html`, `CACHE` no `sw.js` e `version.json`.
+Ao mudar a app, atualizar o número em quatro sítios: `VERSION` no `index.html`, a versão no rodapé de `spares.html` e de `cores.html`, `CACHE` no `sw.js` e `version.json`.
 A app avisa quando há versão nova e propõe atualizar.
 
 ## Cópias de segurança

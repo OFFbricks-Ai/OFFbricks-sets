@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cores LEGO · OFFsets</title>
+<meta name="theme-color" content="#D01012">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OFFsets">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: catálogo de amostras, limpo e direto
+   IDEA: a carta de cores de uma loja de tintas, com tijolos em vez de latas
+   PICTURE: a própria lista de amostras
+   COLOUR/TYPE: vermelho e amarelo do OFFsets; Fredoka + Nunito
+   LAYOUT: faixa vermelha, ferramentas, lista de amostras */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171c);--card:light-dark(#fff,#1f232b);--ink:light-dark(#1b1b1b,#f1efe9);
+--mute:light-dark(#6a665e,#a5a29b);--line:light-dark(#e3ddd0,#2e333d);--r:#D01012;--y:#FFCF00;--field:light-dark(#faf8f3,#171a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.top{background:var(--r);color:#fff;padding:16px max(4vw,14px) 20px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.back{flex:none;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font:600 15px Fredoka,sans-serif;border-radius:10px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.top h1{font-size:30px}.top p{margin:4px 0 0;opacity:.95;font-weight:700;font-size:14px;max-width:60ch}
+.wrap{max-width:900px;margin:auto;padding:14px max(4vw,14px) 30px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input,.tools select{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px}
+.tools input{flex:1 1 220px}
+.msg{font-size:14px;font-weight:700;margin:10px 0 0;color:var(--mute)}.msg.err{color:var(--r)}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left;width:100%;cursor:pointer}
+.row:hover{border-color:#0055BF}
+.sw{width:56px;height:56px;border-radius:10px;border:1px solid rgba(0,0,0,.2);position:relative;overflow:hidden;
+ background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,#fff 25%,#fff 75%,#ccc 75%);background-size:14px 14px;background-position:0 0,7px 7px}
+.sw i{position:absolute;inset:0}
+.pt{font:600 17px Fredoka,sans-serif;display:block}
+.lg{font-size:14px;font-weight:700;display:block}
+.alt{font-size:12px;color:var(--mute);font-weight:700;display:block}
+.hex{font:700 14px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--field);border:1px solid var(--line);margin-left:4px;vertical-align:1px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f232b;color:#fff;border-radius:14px;padding:11px 16px;font-weight:700;font-size:14px;border-left:6px solid #3fbf68;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9;transition:opacity .3s}
+.toast.out{opacity:0}
+footer{max-width:900px;margin:10px auto 0;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+footer .pw{margin:0 auto;display:flex;align-items:center;gap:6px}footer .pw img{height:25px;width:auto;display:block}
+footer .ver{font-size:12px}
+.hide{display:none!important}
+.camopen{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:12px;background:var(--r);color:#fff;font:600 17px Fredoka,sans-serif;box-shadow:0 4px 0 #8f0b0c;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;z-index:8;overflow-y:auto;padding:12px 8px}
+.ov.on{display:flex}
+.cdlg{background:var(--card);border-radius:18px;width:min(620px,100%);padding:14px}
+.chead{display:flex;align-items:center;gap:8px;margin-bottom:10px}.chead h2{font-size:22px}
+.xbtn{width:44px;height:44px;border-radius:12px;border:0;background:var(--field);font-size:18px;cursor:pointer}
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--field);border:2px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.ctabs button{border:0;background:none;min-height:42px;border-radius:9px;font:600 15px Fredoka,sans-serif;cursor:pointer}
+.ctabs button[aria-pressed=true]{background:var(--r);color:#fff}
+.vbox{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aim{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cb{flex:1 1 120px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--field);font:600 15px Fredoka,sans-serif;cursor:pointer}
+.cb.p{background:#0055BF;color:#fff;border-color:#0055BF}.cb[aria-pressed=true]{background:var(--y);border-color:#e0b400;color:#1b1b1b}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.res{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.mrow.best{border:2px solid #0055BF;background:var(--card)}
+.mrow .s{width:44px;height:44px;border-radius:8px;border:1px solid rgba(0,0,0,.2)}
+.mrow b{display:block;font:600 16px Fredoka,sans-serif}.mrow small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.mrow .d{font-size:12px;font-weight:800;color:var(--mute);white-space:nowrap}
+.seen{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute)}.seen i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.25)}
+.pbox{margin-top:8px}.pbox canvas{width:100%;height:auto;border-radius:12px;display:block;cursor:crosshair;background:var(--field)}
+.flist2{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pick h4{margin:0 0 4px;font:600 15px Fredoka,sans-serif;display:flex;align-items:center;gap:8px}
+.pick .n{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:var(--y);color:#1b1b1b;font-size:13px}
+.copts{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:14px;font-weight:700}
+.copts label{display:flex;gap:8px;align-items:center;min-height:36px}.copts input{width:20px;height:20px;accent-color:#0055BF}
+.calst{font-size:12px;color:var(--mute)}
+@media(max-width:520px){.row{grid-template-columns:48px minmax(0,1fr)}.sw{width:48px;height:48px}.hex{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="back" id="backBtn" href="./" aria-label="Voltar ao OFFsets">← OFFsets</a>
+ <div style="flex:1"><h1>Cores LEGO</h1><p>Todas as cores, com o nome BrickLink, o nome LEGO, o nome em português e o código hexadecimal. Toca numa cor para copiar o código.</p></div>
+</header>
+
+<main class="wrap">
+ <div class="tools">
+  <input id="q" type="search" autocomplete="off" placeholder="Procurar por nome (BrickLink, LEGO ou português), código ou nº LEGO…" aria-label="Procurar cor">
+  <select id="kind" aria-label="Tipo"><option value="">Todas</option><option value="solid">Sólidas</option><option value="trans">Transparentes</option><option value="spec">Metálicas e especiais</option></select>
+  <select id="sort" aria-label="Ordenar"><option value="bl">Nome BrickLink</option><option value="pt">Nome em português</option><option value="lg">Nome LEGO</option><option value="hue">Tom de cor</option><option value="num">Nº LEGO</option></select>
+ </div>
+ <button type="button" class="camopen" id="camOpen">Identificar cor pela câmara</button>
+ <div class="msg" id="msg"></div>
+ <div class="list" id="list"></div>
+</main>
+
+<div class="ov" id="cam" role="dialog" aria-modal="true" aria-labelledby="camTitle">
+ <div class="cdlg">
+  <div class="chead"><h2 id="camTitle">Identificar cor</h2><span style="flex:1"></span><button type="button" class="xbtn" id="camClose" aria-label="Fechar">✕</button></div>
+  <div class="ctabs"><button type="button" data-m="live" aria-pressed="true">Ao vivo</button><button type="button" data-m="photo" aria-pressed="false">Fotografia</button></div>
+
+  <div id="mLive">
+   <div class="vbox"><video id="vid" playsinline muted autoplay></video><div class="aim" aria-hidden="true"></div></div>
+   <div class="cbtns">
+    <button type="button" class="cb" id="torch" hidden>Flash</button>
+    <button type="button" class="cb" id="calLive">Calibrar com branco</button>
+    <button type="button" class="cb" id="freeze">Fixar</button>
+   </div>
+   <p class="hint">Aponta a mira para a peça, de perto e com boa luz. Para mais rigor, calibra primeiro apontando para uma folha ou peça branca.</p>
+   <div class="res" id="liveRes"></div>
+  </div>
+
+  <div id="mPhoto" hidden>
+   <div class="cbtns">
+    <button type="button" class="cb p" id="shoot">Tirar ou escolher foto</button>
+    <button type="button" class="cb" id="calPhoto">Tocar no branco para calibrar</button>
+    <button type="button" class="cb" id="clearPicks">Limpar</button>
+   </div>
+   <input type="file" id="pfile" accept="image/*" capture="environment" hidden>
+   <p class="hint" id="photoHint">Tira uma foto às peças e toca em cada uma para saber a cor.</p>
+   <div class="pbox"><canvas id="pcv"></canvas></div>
+   <div id="picks" class="flist2"></div>
+  </div>
+
+  <div class="copts">
+   <label><input type="checkbox" id="optTrans"> Incluir transparentes</label>
+   <label><input type="checkbox" id="optSpec"> Incluir acabamentos especiais (pérola, cromado, metálico, antigos…)</label>
+   <span class="calst" id="calSt"></span>
+  </div>
+ </div>
+</div>
+
+<footer>
+ <span class="ver" id="ver">Versão V5.5</span>
+ <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="Off Bricks"></picture></span>
+</footer>
+
+<script>
+{
+const TEST=!!window.OFF_TEST;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const key=ls.get('offsets.key','')||ls.get('rb-key','');
+const KC='cores.list2';
+
+/* ---------- nome em português a partir do nome Rebrickable/BrickLink ---------- */
+// nomes inteiros que não seguem a regra geral
+const WHOLE={
+ '[unknown]':'Desconhecida','[no color/any color]':'Sem cor / qualquer cor','no color':'Sem cor','unknown':'Desconhecida',
+ 'tan':'Bege','dark tan':'Bege escuro','light tan':'Bege claro','nougat':'Nougat (cor de pele)','medium nougat':'Nougat médio','light nougat':'Nougat claro','dark nougat':'Nougat escuro',
+ 'flesh':'Cor de pele','light flesh':'Cor de pele clara','dark flesh':'Cor de pele escura','medium dark flesh':'Cor de pele médio-escura',
+ 'reddish brown':'Castanho-avermelhado','dark brown':'Castanho escuro','medium brown':'Castanho médio','light brown':'Castanho claro',
+ 'light bluish gray':'Cinzento-azulado claro','dark bluish gray':'Cinzento-azulado escuro','very light bluish gray':'Cinzento-azulado muito claro',
+ 'light gray':'Cinzento claro','dark gray':'Cinzento escuro','very light gray':'Cinzento muito claro',
+ 'lime':'Verde-lima','medium lime':'Verde-lima médio','bright green':'Verde vivo','dark green':'Verde escuro','sand green':'Verde-areia','olive green':'Verde-oliva',
+ 'azure':'Azul-celeste','medium azure':'Azul-celeste médio','dark azure':'Azul-celeste escuro','light azure':'Azul-celeste claro',
+ 'sand blue':'Azul-areia','sand red':'Vermelho-areia','sand purple':'Roxo-areia','sand yellow':'Amarelo-areia',
+ 'maersk blue':'Azul Maersk','royal blue':'Azul-real','sky blue':'Azul-céu','metal blue':'Azul metálico','violet':'Violeta',
+ 'bright pink':'Cor-de-rosa vivo','dark pink':'Cor-de-rosa escuro','light pink':'Cor-de-rosa claro','pink':'Cor-de-rosa',
+ 'bright light orange':'Laranja claro vivo','bright light yellow':'Amarelo claro vivo','bright light blue':'Azul claro vivo',
+ 'earth orange':'Laranja-terra','dark orange':'Laranja escuro','light orange':'Laranja claro','medium orange':'Laranja médio',
+ 'vibrant coral':'Coral vibrante','coral':'Coral','salmon':'Salmão','light salmon':'Salmão claro',
+ 'yellowish green':'Verde-amarelado','spring yellowish green':'Verde-amarelado primavera','chartreuse':'Amarelo-esverdeado',
+ 'medium lavender':'Lavanda médio','lavender':'Lavanda','dark purple':'Roxo escuro','light purple':'Roxo claro','medium violet':'Violeta médio',
+ 'cool yellow':'Amarelo frio','warm gold':'Dourado quente','reddish gold':'Dourado-avermelhado','reddish orange':'Laranja-avermelhado',
+ 'aqua':'Azul-água','light aqua':'Azul-água claro','teal':'Azul-petróleo','dark turquoise':'Turquesa escuro','light turquoise':'Turquesa claro',
+ 'rust':'Ferrugem','ochre':'Ocre','ochre yellow':'Amarelo-ocre','umber':'Castanho-sépia','fabuland brown':'Castanho Fabuland','fabuland orange':'Laranja Fabuland',
+ 'milky white':'Branco leitoso','glow in dark white':'Branco fosforescente','glow in dark opaque':'Fosforescente opaco','glow in dark trans':'Fosforescente transparente',
+ 'flat silver':'Prateado mate','flat dark gold':'Dourado escuro mate','pearl gold':'Dourado perolado','metallic gold':'Dourado metalizado','metallic silver':'Prateado metalizado',
+ 'chrome gold':'Dourado cromado','chrome silver':'Prateado cromado','chrome antique brass':'Latão antigo cromado','copper':'Cobre','pearl copper':'Cobre perolado','metallic copper':'Cobre metalizado',
+ 'trans-clear':'Transparente (incolor)','trans-black':'Fumado transparente','trans-brown':'Fumado transparente (castanho)','opal trans-clear':'Opalino transparente (incolor)',
+ 'glitter trans-clear':'Transparente com brilhantes (incolor)','trans-neon green':'Verde néon transparente','trans-neon orange':'Laranja néon transparente','trans-neon yellow':'Amarelo néon transparente',
+ 'trans-light blue':'Azul claro transparente','trans-medium blue':'Azul médio transparente','trans-dark blue':'Azul escuro transparente',
+ 'electric blue':'Azul elétrico','clikits lavender':'Lavanda Clikits',
+ 'trans-black ir lens':'Preto transparente (lente de infravermelhos)','satin trans-clear':'Transparente acetinado (incolor)','satin trans-black':'Fumado transparente acetinado',
+ 'blue-violet':'Azul-violeta','dark blue-violet':'Azul-violeta escuro','lemon':'Amarelo-limão','pearl titanium':'Titânio perolado','titanium':'Titânio'
+};
+// cores base (da mais comprida para a mais curta)
+const BASE=[
+ ['bluish gray','cinzento-azulado'],['bluish grey','cinzento-azulado'],['reddish brown','castanho-avermelhado'],['reddish orange','laranja-avermelhado'],['reddish lilac','lilás-avermelhado'],
+ ['yellowish green','verde-amarelado'],['greenish yellow','amarelo-esverdeado'],['yellowish orange','laranja-amarelado'],['sand green','verde-areia'],['sand blue','azul-areia'],['sand red','vermelho-areia'],
+ ['sand purple','roxo-areia'],['olive green','verde-oliva'],['royal blue','azul-real'],['sky blue','azul-céu'],['maersk blue','azul Maersk'],['lime','verde-lima'],['azure','azul-celeste'],
+ ['turquoise','turquesa'],['aqua','azul-água'],['teal','azul-petróleo'],['lavender','lavanda'],['lilac','lilás'],['violet','violeta'],['purple','roxo'],['magenta','magenta'],['pink','cor-de-rosa'],
+ ['salmon','salmão'],['coral','coral'],['nougat','nougat'],['flesh','cor de pele'],['tan','bege'],['orange','laranja'],['red','vermelho'],['blue','azul'],['green','verde'],['yellow','amarelo'],
+ ['black','preto'],['white','branco'],['gray','cinzento'],['grey','cinzento'],['brown','castanho'],['gold','dourado'],['silver','prateado'],['copper','cobre'],['bronze','bronze'],['brass','latão'],
+ ['blue-violet','azul-violeta'],['sienna','siena'],['terracotta','terracota'],['buff','camurça'],['charcoal','carvão'],['ivory','marfim'],['cream','creme'],['lemon','amarelo-limão'],['titanium','titânio'],['olive','oliva'],['mint','menta'],['peach','pêssego'],['ochre','ocre'],['rust','ferrugem'],['cyan','ciano'],['clear','incolor'],['chartreuse','amarelo-esverdeado'],['umber','sépia'],['steel','aço'],['ink','tinta']
+];
+const MOD=[['very light','muito claro'],['very lt','muito claro'],['lt','claro'],['charcoal','carvão'],['foil','metalizado'],['medium dark','médio-escuro'],['light','claro'],['dark','escuro'],['medium','médio'],['bright','vivo'],['vibrant','vibrante'],['pastel','pastel'],['earth','terra'],['warm','quente'],['cool','frio'],['deep','profundo'],['pale','pálido']];
+const FIN=[['glow in dark','fosforescente'],['trans-neon','néon transparente'],['trans-','transparente'],['trans ','transparente'],['chrome','cromado'],['pearlescent','perolado'],['pearl','perolado'],['metallic','metalizado'],['metal','metálico'],
+ ['glitter','com brilhantes'],['opal','opalino'],['satin','acetinado'],['speckle','salpicado'],['flat','mate'],['neon','néon'],['fluorescent','fluorescente'],['milky','leitoso'],['two-tone','bicolor'],['modulex','(Modulex)'],['fabuland','(Fabuland)'],['clikits','(Clikits)']];
+function ptName(en){
+ const raw=String(en||'').trim(),low=raw.toLowerCase();
+ if(WHOLE[low])return WHOLE[low];
+ const sp=/^speckle (.+)-([a-z ]+)$/.exec(low);
+ if(sp){const a=ptName(sp[1]),b=ptName(sp[2]).toLowerCase();return a+' salpicado de '+b}
+ let s=' '+low.replace(/[_]/g,' ')+' ';const fins=[],mods=[];let base='',rest='';
+ for(const [k,v] of FIN){if(s.includes(k)){fins.push(v);s=s.replace(k,' ')}}
+ s=' '+s.replace(/\s+/g,' ').trim()+' ';
+ for(const [k,v] of BASE){if(s.includes(' '+k+' ')){base=v;s=s.replace(' '+k+' ',' ');break}}
+ s=' '+s.replace(/\s+/g,' ').trim()+' ';
+ for(const [k,v] of MOD){while(s.includes(' '+k+' ')){mods.push(v);s=s.replace(' '+k+' ',' ')}}
+ rest=s.replace(/\s+/g,' ').trim();
+ if(!base)return raw; // não reconhecida: fica o nome original
+ let out=base+(mods.length?' '+mods.join(' '):'')+(rest?' '+rest:'')+(fins.length?' '+[...new Set(fins)].join(' '):'');
+ out=out.replace('néon transparente transparente','néon transparente');
+ return out.charAt(0).toUpperCase()+out.slice(1);
+}
+
+/* ---------- dados ---------- */
+const DEMO=[[0,'Black','05131D',false,26,'Black'],[15,'White','FFFFFF',false,1,'White'],[4,'Red','C91A09',false,21,'Bright red'],[1,'Blue','0055BF',false,23,'Bright blue'],
+ [14,'Yellow','F2CD37',false,24,'Bright yellow'],[2,'Green','237841',false,28,'Dark green'],[71,'Light Bluish Gray','A0A5A9',false,194,'Medium stone grey'],[72,'Dark Bluish Gray','6C6E68',false,199,'Dark stone grey'],
+ [19,'Tan','E4CD9E',false,5,'Brick yellow'],[28,'Dark Tan','958A73',false,138,'Sand yellow'],[70,'Reddish Brown','582A12',false,192,'Reddish brown'],[320,'Dark Red','720E0F',false,154,'Dark red'],
+ [25,'Orange','FE8A18',false,106,'Bright orange'],[27,'Lime','BBE90B',false,119,'Bright yellowish green'],[272,'Dark Blue','0A3463',false,140,'Earth blue'],[322,'Medium Azure','36AEBF',false,322,'Medium azur'],
+ [48,'Sand Green','A0BCAC',false,151,'Sand green'],[92,'Nougat','D09168',false,18,'Nougat'],[110,'Bright Light Orange','F8BB3D',false,191,'Flame yellowish orange'],[5,'Bright Pink','E4ADC8',false,222,'Light purple'],
+ [326,'Olive Green','9B9A5A',false,330,'Olive green'],[47,'Trans-Clear','FCFCFC',true,40,'Transparent'],[36,'Trans-Red','C91A09',true,41,'Transparent red'],[33,'Trans-Dark Blue','0020A0',true,43,'Transparent blue'],
+ [34,'Trans-Green','84B68D',true,48,'Transparent green'],[42,'Trans-Neon Green','F8F184',true,49,'Transparent fluorescent green'],[297,'Pearl Gold','AA7F2E',false,297,'Warm gold'],[179,'Flat Silver','898788',false,315,'Silver metallic'],
+ [383,'Chrome Silver','E0E0E0',false,309,'Metalized silver'],[1089,'Medium Brown','755945',false,null,'']]
+ .map(([id,name,rgb,trans,lid,lname])=>({id,name,rgb,trans,lego:lid,legoName:lname,bl:(id===1089||id===383)?'':name}));
+let colors=[];
+const toast=t=>{const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},1800)};
+async function load(){
+ const m=$('#msg');
+ if(TEST){colors=DEMO;m.textContent='Versão de teste: só algumas cores de exemplo. A lista completa vem do Rebrickable na versão do GitHub.';render();return}
+ const c=ls.get(KC,null);
+ if(c&&Date.now()-c.t<30*864e5&&c.v.length){colors=c.v;render()}
+ if(!key){if(!colors.length){m.className='msg err';m.innerHTML='Para ver a lista precisas da chave da API do Rebrickable. Põe-na nas <a href="./">Definições do OFFsets</a> (roda dentada).'}return}
+ if(colors.length&&Date.now()-c.t<30*864e5)return;
+ m.className='msg';m.textContent='A carregar as cores do Rebrickable…';
+ try{
+  const r=await fetch('https://rebrickable.com/api/v3/lego/colors/?page_size=1000',{headers:{Authorization:'key '+key,Accept:'application/json'}});
+  if(r.status===401||r.status===403)throw new Error('A chave do Rebrickable foi recusada. Confirma-a nas Definições do OFFsets.');
+  if(!r.ok)throw new Error('O Rebrickable respondeu com erro '+r.status+'.');
+  const j=await r.json();
+  colors=(j.results||[]).filter(x=>x.id>=0).map(x=>{const E=x.external_ids||{},L=E.LEGO||{},B=E.BrickLink||{};
+   return {id:x.id,name:x.name,rgb:x.rgb,trans:!!x.is_trans,lego:(L.ext_ids||[])[0]??null,legoName:((L.ext_descrs||[])[0]||[])[0]||'',bl:((B.ext_descrs||[])[0]||[])[0]||''}});
+  ls.set(KC,{t:Date.now(),v:colors});render();
+ }catch(e){m.className='msg err';m.textContent=(e.message&&!/fetch/i.test(e.message))?e.message:'Não foi possível ligar ao Rebrickable. Verifica a internet.'}
+}
+const isSpec=c=>/chrome|pearl|metal|glitter|opal|satin|speckle|flat|glow|gold|silver|copper|bronze|brass/i.test(c.name);
+const hue=hex=>{const n=parseInt(hex,16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+ if(d<0.08||d/mx<0.25||mx<0.16)return 1000+(1-mx)*100; // cinzentos e neutros no fim, do claro para o escuro
+ let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;const deg=((h*60)+360)%360;return deg>345?deg-360:deg};
+function render(){
+ const q=$('#q').value.trim().toLowerCase(),k=$('#kind').value,so=$('#sort').value;
+ let L=colors.map(c=>{const pt=ptName(c.name),bl=c.bl===undefined?c.name:c.bl;const src=bl?'bl':c.legoName?'lego':'pt';return {...c,pt,src,title:src==='bl'?bl:src==='lego'?c.legoName:pt}});
+ if(k==='trans')L=L.filter(c=>c.trans);else if(k==='spec')L=L.filter(c=>!c.trans&&isSpec(c));else if(k==='solid')L=L.filter(c=>!c.trans&&!isSpec(c));
+ if(q){const qq=q.replace(/^#/,'');L=L.filter(c=>[c.title,c.pt,c.name,c.legoName,c.rgb,c.lego,c.id].join(' ').toLowerCase().includes(qq))}
+ const cmp={bl:(a,b)=>a.title.localeCompare(b.title,'en'),pt:(a,b)=>a.pt.localeCompare(b.pt,'pt'),lg:(a,b)=>(a.legoName||a.name).localeCompare(b.legoName||b.name,'en'),hue:(a,b)=>hue(a.rgb)-hue(b.rgb),num:(a,b)=>(a.lego??1e9)-(b.lego??1e9)}[so];
+ L.sort(cmp);
+ if(colors.length&&!TEST){$('#msg').className='msg';$('#msg').textContent=`${L.length} de ${colors.length} cores.`}
+ $('#list').innerHTML=L.map(c=>`<button type="button" class="row" data-hex="#${esc(c.rgb)}"><span class="sw"><i style="background:#${esc(c.rgb)}${c.trans?';opacity:.65':''}"></i></span>
+  <span><span class="pt">${esc(c.title)}${c.trans&&!/trans/i.test(c.title)?'<span class="chip">transparente</span>':''}</span>
+  ${c.src!=='lego'&&c.legoName?`<span class="lg">LEGO: ${esc(c.legoName)}${c.lego!=null?' · nº '+esc(c.lego):''}</span>`:c.src==='lego'&&c.lego!=null?`<span class="lg">LEGO nº ${esc(c.lego)} · sem nome BrickLink</span>`:''}
+  ${c.src!=='pt'?`<span class="alt">Português: ${esc(c.pt)}</span>`:'<span class="alt">Sem nome BrickLink nem LEGO</span>'}</span>
+  <span class="hex">#${esc(String(c.rgb).toUpperCase())}</span></button>`).join('')||'<p class="msg">Nenhuma cor corresponde à procura.</p>';
+}
+['#q','#kind','#sort'].forEach(s=>$(s).addEventListener('input',render));
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('.row');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);toast('Código '+b.dataset.hex+' copiado.')}catch(x){toast('Código: '+b.dataset.hex)}});
+$('#backBtn').addEventListener('click',e=>{e.preventDefault();
+ try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return}}catch(x){}
+ location.replace('./')});
+/* ---------- identificar cor ---------- */
+const srgb2lin=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+function lab(r,g,b){const R=srgb2lin(r),G=srgb2lin(g),B=srgb2lin(b);
+ let x=(R*0.4124+G*0.3576+B*0.1805)/0.95047,y=R*0.2126+G*0.7152+B*0.0722,z=(R*0.0193+G*0.1192+B*0.9505)/1.08883;
+ const f=t=>t>0.008856?Math.cbrt(t):7.787*t+16/116;x=f(x);y=f(y);z=f(z);return [116*y-16,500*(x-y),200*(y-z)]}
+function de2000(a,b){const [L1,a1,b1]=a,[L2,a2,b2]=b,rad=Math.PI/180;
+ const C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cm=(C1+C2)/2,G=0.5*(1-Math.sqrt(Math.pow(Cm,7)/(Math.pow(Cm,7)+Math.pow(25,7))));
+ const a1p=(1+G)*a1,a2p=(1+G)*a2,C1p=Math.hypot(a1p,b1),C2p=Math.hypot(a2p,b2);
+ const h=(x,y)=>{const t=Math.atan2(y,x)/rad;return t<0?t+360:t},h1p=h(a1p,b1),h2p=h(a2p,b2);
+ const dL=L2-L1,dC=C2p-C1p;let dh=h2p-h1p;if(C1p*C2p===0)dh=0;else if(dh>180)dh-=360;else if(dh<-180)dh+=360;
+ const dH=2*Math.sqrt(C1p*C2p)*Math.sin(dh*rad/2),Lm=(L1+L2)/2,Cmp=(C1p+C2p)/2;
+ let hm=h1p+h2p;if(C1p*C2p!==0){hm=Math.abs(h1p-h2p)<=180?hm/2:(hm<360?(hm+360)/2:(hm-360)/2)}
+ const T=1-0.17*Math.cos((hm-30)*rad)+0.24*Math.cos(2*hm*rad)+0.32*Math.cos((3*hm+6)*rad)-0.2*Math.cos((4*hm-63)*rad);
+ const SL=1+0.015*Math.pow(Lm-50,2)/Math.sqrt(20+Math.pow(Lm-50,2)),SC=1+0.045*Cmp,SH=1+0.015*Cmp*T;
+ const RT=-2*Math.sqrt(Math.pow(Cmp,7)/(Math.pow(Cmp,7)+Math.pow(25,7)))*Math.sin(60*Math.exp(-Math.pow((hm-275)/25,2))*rad);
+ return Math.sqrt(Math.pow(dL/SL,2)+Math.pow(dC/SC,2)+Math.pow(dH/SH,2)+RT*(dC/SC)*(dH/SH))}
+const EXOTIC=/modulex|fabuland|clikits|speckle|glitter|opal|satin|glow|chrome|metallic|pearl|metal|two-tone|flat |copper|gold|silver|bronze|brass|unknown|no color|\[/i;
+let cand=[];
+function buildCand(){
+ const T=$('#optTrans').checked,S=$('#optSpec').checked;
+ cand=colors.filter(c=>/^[0-9a-f]{6}$/i.test(c.rgb||'')&&(T||!c.trans)&&(S||!EXOTIC.test(c.name))).map(c=>{const n=parseInt(c.rgb,16);
+  const bl=c.bl===undefined?c.name:c.bl;return {...c,title:bl||c.legoName||ptName(c.name),pt:ptName(c.name),lab:lab(n>>16&255,n>>8&255,n&255)}});
+}
+['#optTrans','#optSpec'].forEach(s=>$(s).addEventListener('change',()=>{buildCand();if(lastRGB)showLive(lastRGB);renderPicks()}));
+let gain=(()=>{const g=ls.get('cores.wb',null);return Array.isArray(g)&&g.length===3?g:[1,1,1]})();
+const calText=()=>{$('#calSt').textContent=gain.some(v=>Math.abs(v-1)>0.01)?'Calibrado com branco. ':'Sem calibração.';};
+function correct(rgb){return rgb.map((v,i)=>Math.max(0,Math.min(255,v*gain[i])))}
+function match(rgb,n=3){const L=lab(...correct(rgb));return cand.map(c=>({c,d:de2000(L,c.lab)})).sort((a,b)=>a.d-b.d).slice(0,n)}
+const conf=d=>d<4?'muito parecida':d<8?'parecida':d<14?'aproximada':'pouco parecida';
+const mRow=(m,top)=>`<div class="mrow${top?' best':''}"><span class="s" style="background:#${esc(m.c.rgb)}"></span><span><b>${esc(m.c.title)}</b><small>${m.c.legoName&&m.c.title!==m.c.legoName?'LEGO: '+esc(m.c.legoName)+' · ':''}${esc(m.c.pt)} · #${esc(String(m.c.rgb).toUpperCase())}</small></span><span class="d">${conf(m.d)}</span></div>`;
+const seenTxt=rgb=>{const c=correct(rgb).map(v=>Math.round(v));return `<div class="seen"><i style="background:rgb(${c.join(',')})"></i>Cor vista pela câmara (corrigida)</div>`};
+function sampleMedian(data){const r=[],g=[],b=[];for(let i=0;i<data.length;i+=4){r.push(data[i]);g.push(data[i+1]);b.push(data[i+2])}
+ const md=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};return [md(r),md(g),md(b)]}
+
+/* ao vivo */
+let stream=null,track=null,timer=null,frozen=false,lastRGB=null,ema=null,torchOn=false,calNext=false;
+const work=document.createElement('canvas');work.width=work.height=24;const wctx=work.getContext('2d',{willReadFrequently:true});
+async function startLive(){
+ const res=$('#liveRes');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){res.innerHTML='<p class="hint">Este navegador não deixa usar a câmara aqui. Usa o modo Fotografia.</p>';return}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
+  const v=$('#vid');v.srcObject=stream;await v.play().catch(()=>{});
+  track=stream.getVideoTracks()[0];
+  let caps={};try{caps=track.getCapabilities?track.getCapabilities():{}}catch(e){}
+  $('#torch').hidden=!caps.torch;
+  frozen=false;$('#freeze').setAttribute('aria-pressed','false');$('#freeze').textContent='Fixar';
+  timer=setInterval(tick,250);
+ }catch(e){res.innerHTML='<p class="hint">Não foi possível abrir a câmara'+(e&&e.name==='NotAllowedError'?' (sem autorização)':'')+'. Usa o modo Fotografia.</p>'}
+}
+function stopLive(){clearInterval(timer);timer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;track=null}torchOn=false;$('#torch').setAttribute('aria-pressed','false');ema=null}
+function tick(){
+ const v=$('#vid');if(frozen||!v.videoWidth)return;
+ const s=Math.round(Math.min(v.videoWidth,v.videoHeight)*0.07);
+ wctx.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2,s,s,0,0,24,24);
+ const rgb=sampleMedian(wctx.getImageData(0,0,24,24).data);
+ if(calNext){calNext=false;setWhite(rgb);return}
+ ema=ema?ema.map((x,i)=>x*0.6+rgb[i]*0.4):rgb;lastRGB=ema;showLive(ema);
+}
+function showLive(rgb){if(!cand.length){$('#liveRes').innerHTML='<p class="hint">A lista de cores ainda não está carregada.</p>';return}
+ const M=match(rgb,3);$('#liveRes').innerHTML=seenTxt(rgb)+M.map((m,i)=>mRow(m,i===0)).join('')}
+function setWhite(rgb){const m=Math.max(...rgb);if(m<60){toast('Muito escuro para calibrar. Aproxima ou usa o flash.');return}
+ gain=rgb.map(v=>Math.min(3,Math.max(0.4,245/Math.max(v,1))));ls.set('cores.wb',gain);calText();toast('Calibrado com branco.');renderPicks()}
+$('#calLive').onclick=()=>{calNext=true;toast('A calibrar: mantém a mira no branco…')};
+$('#freeze').onclick=()=>{frozen=!frozen;$('#freeze').setAttribute('aria-pressed',String(frozen));$('#freeze').textContent=frozen?'Continuar':'Fixar'};
+$('#torch').onclick=async()=>{if(!track)return;torchOn=!torchOn;try{await track.applyConstraints({advanced:[{torch:torchOn}]});$('#torch').setAttribute('aria-pressed',String(torchOn))}catch(e){torchOn=false;toast('O flash não pôde ser ligado neste telemóvel.')}};
+
+/* fotografia */
+let img=null,picks=[],calTap=false;
+$('#shoot').onclick=()=>$('#pfile').click();
+$('#pfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const i=new Image();i.onload=()=>{img=i;picks=[];drawPhoto();renderPicks();$('#photoHint').textContent='Toca em cada peça para saber a cor.'};i.src=URL.createObjectURL(f)};
+$('#calPhoto').onclick=()=>{if(!img){toast('Primeiro tira ou escolhe uma foto.');return}calTap=true;$('#calPhoto').setAttribute('aria-pressed','true');toast('Toca numa zona branca da foto.')};
+$('#clearPicks').onclick=()=>{picks=[];drawPhoto();renderPicks()};
+function drawPhoto(){const cv=$('#pcv');if(!img){cv.width=0;return}
+ const k=Math.min(1,1400/Math.max(img.width,img.height));cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+ const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,cv.width,cv.height);
+ const fs=Math.max(16,cv.width/28);x.font=`700 ${fs}px Fredoka,sans-serif`;x.lineWidth=Math.max(3,cv.width/250);
+ picks.forEach((p,i)=>{const r=p.r;x.strokeStyle='#FFCF00';x.beginPath();x.arc(p.x,p.y,r,0,7);x.stroke();
+  const t=String(i+1),tw=x.measureText(t).width+10;x.fillStyle='#FFCF00';x.fillRect(p.x+r,p.y-r-fs,tw,fs+6);x.fillStyle='#1b1b1b';x.fillText(t,p.x+r+5,p.y-r)})}
+$('#pcv').addEventListener('click',e=>{if(!img)return;const cv=$('#pcv'),b=cv.getBoundingClientRect();
+ const x=(e.clientX-b.left)*cv.width/b.width,y=(e.clientY-b.top)*cv.height/b.height,r=Math.max(6,Math.round(Math.min(cv.width,cv.height)*0.015));
+ const tmp=document.createElement('canvas');tmp.width=tmp.height=2*r;const t=tmp.getContext('2d',{willReadFrequently:true});t.drawImage(img,(x-r)*img.width/cv.width,(y-r)*img.height/cv.height,2*r*img.width/cv.width,2*r*img.height/cv.height,0,0,2*r,2*r);
+ const rgb=sampleMedian(t.getImageData(0,0,2*r,2*r).data);
+ if(calTap){calTap=false;$('#calPhoto').setAttribute('aria-pressed','false');setWhite(rgb);return}
+ picks.push({x,y,r,rgb});drawPhoto();renderPicks();
+ setTimeout(()=>{const l=$('#picks').lastElementChild;if(l)l.scrollIntoView({behavior:'smooth',block:'nearest'})},50)});
+function renderPicks(){if(!$('#picks'))return;
+ if(!cand.length&&picks.length){$('#picks').innerHTML='<p class="hint">A lista de cores ainda não está carregada.</p>';return}
+ $('#picks').innerHTML=picks.map((p,i)=>`<div class="pick"><h4><span class="n">${i+1}</span>Peça ${i+1}</h4>${seenTxt(p.rgb)}${match(p.rgb,3).map((m,j)=>mRow(m,j===0)).join('')}</div>`).join('')}
+
+/* abrir / fechar */
+function camMode(m){$$('.ctabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));$('#mLive').hidden=m!=='live';$('#mPhoto').hidden=m!=='photo';
+ if(m==='live')startLive();else stopLive()}
+$$('.ctabs button').forEach(b=>b.onclick=()=>camMode(b.dataset.m));
+$('#camOpen').onclick=()=>{buildCand();calText();$('#cam').classList.add('on');document.body.style.overflow='hidden';camMode(ls.get('cores.cammode','live')==='photo'?'photo':'live')};
+function camClose(){stopLive();$('#cam').classList.remove('on');document.body.style.overflow=''}
+$('#camClose').onclick=camClose;
+$$('.ctabs button').forEach(b=>b.addEventListener('click',()=>ls.set('cores.cammode',b.dataset.m)));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLive();else if($('#cam').classList.contains('on')&&!$('#mLive').hidden)startLive()});
+
+load();
+}
+</script>
+</body>
+</html>

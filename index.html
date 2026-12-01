@@ -31,11 +31,13 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .top{background:var(--y);color:#1b1b1b;padding:18px max(4vw,14px) 20px;position:relative;
  background-image:radial-gradient(circle at 12px 12px,rgba(0,0,0,.07) 7px,transparent 8px);background-size:28px 28px}
-.bar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:auto}
+.bar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:auto;flex-wrap:wrap}
 .logo{height:50px;width:auto;flex:none}
 .bar h1{font-size:30px}.bar p{margin:0;font-size:14px;font-weight:700;opacity:.75}
 .bar .sp{flex:1}
 .reg{font-size:.7em;line-height:0}
+.hlinks{display:flex;gap:8px;flex-wrap:wrap}
+.spbtn{flex:none;height:44px;border-radius:12px;background:rgba(0,0,0,.1);color:#1b1b1b;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap}
 .ibtn{width:44px;height:44px;border-radius:12px;border:0;background:rgba(0,0,0,.1);display:grid;place-items:center}
 .ibtn svg{width:22px;height:22px}
 .stats{max-width:1240px;margin:10px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -180,7 +182,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .clist{display:flex;flex-direction:column;gap:6px}.clist button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:2px solid var(--line);background:var(--field);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}.clist button:hover{border-color:var(--b)}.clist .me{border-color:var(--b);cursor:default}
 .chip.n{background:var(--b);color:#fff;border-color:var(--b)}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
+@media(max-width:560px){.bar .sp{display:none}.bar>div:nth-child(2){flex:1}#btnCfg{order:2}.hlinks{order:3;flex-basis:100%;padding-left:58px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -192,6 +194,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <img class="logo" src="logo-off.png" alt="">
   <div><h1>OFFsets</h1><p>Gerir a sua coleção de sets Lego<sup class="reg">®</sup></p></div>
   <div class="sp"></div>
+  <div class="hlinks"><a class="spbtn" id="btnSpares" href="spares.html" aria-label="Abrir o OFFspares">OFFspares</a><a class="spbtn" id="btnCores" href="cores.html" aria-label="Abrir as cores LEGO">Cores</a></div>
   <button class="ibtn" id="btnCfg" aria-label="Definições"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </div>
  <div class="stats cnt" id="statsC"></div>
@@ -208,7 +211,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <button class="tab" data-t="miss" aria-pressed="false">Peças em falta <small id="cMiss"></small></button>
  </div>
  <div class="tools hide" id="tools">
-  <input id="q" type="search" placeholder="Procurar por número, nome, tema, localização…" aria-label="Procurar">
+  <input id="q" type="search" autocomplete="off" placeholder="Procurar por número, nome, tema, localização…" aria-label="Procurar">
   <select id="fTheme" aria-label="Tema"><option value="">Todos os temas</option></select>
   <select id="sort" aria-label="Ordenar">
    <option value="rec">Mais recentes</option><option value="num">Número do set</option><option value="name">Nome</option>
@@ -216,12 +219,12 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   </select>
  </div>
  <div class="tools hide" id="figTools">
-  <input id="qf" type="search" placeholder="Procurar minifigura por nome ou código…" aria-label="Procurar minifigura">
+  <input id="qf" type="search" autocomplete="off" placeholder="Procurar minifigura por nome ou código…" aria-label="Procurar minifigura">
   <select id="figDest" aria-label="Origem"><option value="">Todas</option><option value="col">Coleção particular</option><option value="ven">Para venda</option></select>
   <select id="figSort" aria-label="Ordenar minifiguras"><option value="name">Nome</option><option value="qty">Quantidade</option><option value="code">Código</option></select>
  </div>
  <div class="tools hide" id="missTools">
-  <input id="qm" type="search" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
+  <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
  </div>
  <div class="figbar hide" id="figBar"><span id="figBarT"></span><button type="button" class="btn y" id="btnFigUpd">Ir buscar minifiguras</button></div>
  <div class="grid" id="grid"></div>
@@ -239,6 +242,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="ov" id="ovSet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
  <form class="dlg" id="fSet" autocomplete="off">
   <h2><span id="setTitle">Novo set</span><span style="flex:1"></span><button type="button" class="btn p hide" id="btnEdit2">Editar</button><button type="button" class="ibtn" data-close aria-label="Fechar" style="margin-left:8px">✕</button></h2>
+  <div class="acts" id="setTopActs" style="margin:0 0 12px"><span class="sp"></span><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn p">Guardar</button></div>
   <div class="look">
    <label class="f">Número do set *<input id="iNum" required placeholder="ex.: 75313 ou 10305-1" inputmode="text"></label>
    <button type="button" class="btn y" id="btnLook">Procurar na NET</button>
@@ -360,7 +364,8 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="ov" id="ovParts" role="dialog" aria-modal="true" aria-labelledby="partsTitle">
  <div class="dlg">
   <h2><span id="partsTitle">Peças do set</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
-  <div class="tools" style="margin-top:0"><input id="qp" type="search" placeholder="Procurar peça, cor ou número…" aria-label="Procurar peça"><select id="pFilter" aria-label="Filtro"><option value="">Todas</option><option value="miss">Só as em falta</option></select></div>
+  <div class="acts" id="partsTopActs" style="margin:0 0 10px"><span class="sp"></span><button type="button" class="btn" data-close id="partsCancel2">Cancelar</button><button type="button" class="btn p" id="partsDone2">Concluído</button></div>
+  <div class="tools" style="margin-top:0"><input id="qp" type="search" autocomplete="off" placeholder="Procurar peça, cor ou número…" aria-label="Procurar peça"><select id="pFilter" aria-label="Filtro"><option value="">Todas</option><option value="miss">Só as em falta</option></select></div>
   <div class="msg" id="partsMsg"></div>
   <div id="partsList" class="flist" style="margin-top:10px"></div>
   <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close id="partsCancel">Cancelar</button><button type="button" class="btn p" id="partsDone">Concluído</button></div>
@@ -415,7 +420,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V4.0';
+const VERSION='V5.5';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -445,14 +450,16 @@ const DEST={col:'Coleção',ven:'Venda',vend:'Vendido'};const destTxt=s=>DEST[s.
 function stats(list){
  const sum=(l,k)=>l.reduce((a,s)=>a+(+s[k]||0),0),sgn=d=>`<span class="${d>=0?'up':'down'}">${d>=0?'+':''}${eur(d)}</span>`;
  let tiles;
- if(tab==='vend'){
+ if(tab==='miss'){
+  tiles=[['Valor investido',eur(0)],['Valor atual',eur(0)],['Valorização',sgn(0)],['Valor para venda',eur(0)]];
+ }else if(tab==='vend'){
   const paid=sum(list,'paid'),sold=sum(list,'sale');
-  tiles=[['Investido',eur(paid)],['Vendido por',eur(sold)],['Lucro',sgn(sold-paid)],['Sets vendidos',list.length.toLocaleString('pt-PT')]];
+  tiles=[['Valor investido',eur(paid)],['Vendido por',eur(sold)],['Lucro',sgn(sold-paid)],['Sets vendidos',list.length.toLocaleString('pt-PT')]];
  }else{
   const own=list.filter(owned);
   const paid=sum(own,'paid'),val=own.reduce((a,s)=>a+(+(s.val??s.paid)||0),0);
   const forSale=own.filter(s=>s.dest==='ven').reduce((a,s)=>a+(+(s.val??s.paid)||0),0);
-  tiles=[['Investido',eur(paid)],['Valor atual',eur(val)],['Valorização',sgn(val-paid)],['Valor para venda',eur(forSale)]];
+  tiles=[['Valor investido',eur(paid)],['Valor atual',eur(val)],['Valorização',sgn(val-paid)],['Valor para venda',eur(forSale)]];
  }
  $('#stats').innerHTML=tiles.map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
  const nf=x=>x.toLocaleString('pt-PT'),pc=l=>l.reduce((a,s)=>a+(+s.parts||0),0),fg=l=>l.reduce((a,s)=>a+figsOwned(s),0);
@@ -659,7 +666,7 @@ function card(s){
    <div class="meta">${[s.theme,s.year,s.parts?(+s.parts).toLocaleString('pt-PT')+' peças':''].filter(Boolean).map(esc).join(' · ')}</div>
    <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${yn(s.completo,'Completo')}</div>
    ${s.loc?`<div class="meta">Local: ${esc(s.loc)}</div>`:''}
-   <div class="prices"><span>Preço<br><b>${eur(s.rrp)}</b></span><span>Valor venda<br><b>${eur(s.val)}</b></span>${s.dest==='vend'&&s.sale!=null?`<span>Vendido por<br><b>${eur(s.sale)}</b></span>`:''}</div>
+   <div class="prices"><span>${s.dest==='vend'?'Preço':'Preço no lançamento'}<br><b>${eur(s.rrp)}</b></span><span>Valor venda<br><b>${eur(s.val)}</b></span>${s.dest==='vend'&&s.sale!=null?`<span>Vendido por<br><b>${eur(s.sale)}</b></span>`:''}</div>
   </div></button>`;
 }
 
@@ -695,7 +702,7 @@ function setLock(on){
  $$('#fSet input,#fSet textarea').forEach(i=>i.readOnly=on);
  $$('#fSet .seg button,#stars button,#figList select').forEach(b=>b.disabled=on);
  $('#btnLook').classList.toggle('hide',on);
- $('#btnEdit').classList.toggle('hide',!on);$('#btnEdit2').classList.toggle('hide',!on);$('#btnSave').classList.toggle('hide',on);
+ $('#btnEdit').classList.toggle('hide',!on);$('#btnEdit2').classList.toggle('hide',!on);$('#btnSave').classList.toggle('hide',on);$('#setTopActs').classList.toggle('hide',on);
  $('#btnDel').classList.toggle('hide',on||!editId);
  $('#btnCancel').textContent=on?'Fechar':'Cancelar';
  $('#setTitle').textContent=on?'Ficha do set':editId?'Editar set':'Novo set';
@@ -705,7 +712,7 @@ function setLock(on){
 $('#btnEdit').onclick=$('#btnEdit2').onclick=()=>{setLock(false)};
 function openSet(id){
  editId=id;const s=id?sets.find(x=>x.id===id):null;
- form=s?{...s}:{dest:tab==='ven'?'ven':'col',estado:'usado',caixa:1,instr:1,completo:1,date:today(),valDate:today()};
+ form=s?{...s}:{dest:'ven',estado:'usado',caixa:1,instr:1,completo:1,date:today(),valDate:today()};
  for(const[k,sel]of Object.entries(F))$(sel).value=form[k]??'';
  fillSubs();renderStars();$('#intMsg').textContent='';
  ['dest','estado','caixa','instr','completo'].forEach(k=>setSeg(k,form[k]));
@@ -848,7 +855,7 @@ async function openParts(){
  const n=normNum($('#iNum').value);if(!n)return;
  pEdit=!locked;pWork=new Map((form.missParts||[]).map(p=>[p.k,+p.missing||0]));pInv=[];
  $('#partsTitle').textContent=(pEdit?'Marcar peças em falta · ':'Peças do set · ')+n.replace(/-1$/,'');
- $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';
+ $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';$('#partsTopActs').classList.toggle('hide',!pEdit);
  $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
  try{pInv=await getInventory(n)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
@@ -873,7 +880,7 @@ $('#partsList').addEventListener('click',e=>{
  const v=Math.max(0,Math.min(p.qty,(pWork.get(k)||0)+(+b.dataset.d)));pWork.set(k,v);
  row.classList.toggle('miss',v>0);row.querySelector('.step span').textContent=v;
 });
-$('#partsDone').onclick=()=>{
+$('#partsDone').onclick=$('#partsDone2').onclick=()=>{
  const inv=new Map(pInv.map(p=>[p.k,p]));const out=[];
  pWork.forEach((v,k)=>{if(!v)return;const p=inv.get(k)||(form.missParts||[]).find(x=>x.k===k);if(p)out.push({k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
  const had=(form.missParts||[]).length>0;form.missParts=out;
@@ -1190,7 +1197,7 @@ function ask(t,p,yes){return new Promise(res=>{$('#askT').textContent=t;$('#askP
  const done=v=>{hide('#ovAsk');$('#askYes').onclick=$('#askNo').onclick=null;res(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false)})}
 
 /* ---------- eventos da lista ---------- */
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;['#q','#qf','#qm'].forEach(s=>$(s).value='');$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
 $('#grid').addEventListener('click',e=>{const ok=e.target.closest('.ok[data-ok]');if(ok){resolvePart(ok.dataset.ok,ok.dataset.k);return}const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
 ['#q','#fTheme','#sort'].forEach(s=>$(s).addEventListener('input',render));
 $('#fab').onclick=()=>openSet(null);

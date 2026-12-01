@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OFFspares · OFFsets</title>
+<meta name="theme-color" content="#d01012">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OFFsets">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1d21;--mut:#5c636e;--red:#d01012;--yel:#ffcf00;--box:#dfeaf3;--card:#f6f7f9;--line:#d9dde3}
+@media(prefers-color-scheme:dark){:root{--bg:#121417;--ink:#eef0f3;--mut:#9aa3af;--box:#1f2a35;--card:#1b1e23;--line:#2c3138}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;margin:0}
+.top{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+.top p{margin:6px 0 0;opacity:.95;max-width:56ch}
+.back{flex:none;align-self:flex-start;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font:700 15px Rubik,sans-serif;border-radius:10px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.top{flex-wrap:wrap}
+.mine{display:inline-block;font:700 12px Rubik;padding:3px 9px;border-radius:20px;background:#237841;color:#fff;margin-left:6px}
+.cfg{flex:none;background:rgba(255,255,255,.18);color:#fff;width:44px;height:44px;padding:0;font-size:22px}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,16px) 30px}
+.step{display:flex;gap:12px;align-items:center;margin:26px 0 12px}
+.num{flex:none;width:38px;height:38px;border-radius:8px;background:var(--yel);color:#1b1d21;font:800 20px Rubik,sans-serif;display:grid;place-items:center}
+.step h2{font-size:21px}
+button{font:700 16px Rubik,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.go{width:100%;background:var(--red);color:#fff;font-size:19px;min-height:56px;box-shadow:0 4px 0 #8f0a0b}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8f0a0b}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--card);border:2px solid var(--line)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.add button{min-height:64px}
+input,select{width:100%;font:16px "Nunito Sans",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.pieces{display:grid;gap:12px}
+.pc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.pc>img,.pc .ph{width:96px;height:96px;border-radius:10px;object-fit:cover;background:#fff}
+.pc .ph{display:grid;place-items:center;font:800 26px Rubik;color:var(--mut)}
+.pc h3{font-size:16px;font-weight:700}
+.pc .sub{font-size:13px;color:var(--mut)}
+.pc .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pc .row>*{flex:1 1 150px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px;margin-top:18px}
+.seg button{background:none;min-height:44px;font-size:15px}
+.seg button[aria-selected=true]{background:var(--red);color:#fff}
+.srow{display:flex;gap:10px}.srow input{flex:1}
+.sethead{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:center;margin-top:18px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.sethead img,.sethead .noimg{width:140px;height:105px;object-fit:contain;background:#fff;border-radius:8px;display:grid;place-items:center}
+.sethead h3{font-size:20px}
+.parts{background:var(--box);border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sp{background:var(--bg);border-radius:10px;padding:10px;font-size:14px;line-height:1.35}
+.sp img,.sp .noimg{width:100%;height:80px;object-fit:contain;background:#fff;border-radius:6px;display:grid;place-items:center}
+.sp b{font:800 20px Rubik,sans-serif;display:block;margin-top:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.25)}
+.sp a{color:inherit}
+@media(max-width:520px){.sethead{grid-template-columns:96px minmax(0,1fr)}.sethead img,.sethead .noimg{width:96px;height:72px}}
+.shot{margin-top:14px}.shot canvas{width:100%;height:auto;border-radius:12px;display:block;background:#000}
+.tag{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:var(--yel);color:#1b1d21;font:800 13px Rubik;margin-right:6px;padding:0 5px}
+.cands{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.cand{flex:none;width:72px;border:2px solid var(--line);border-radius:8px;padding:3px;background:#fff;min-height:0;font:600 11px Rubik;color:#1b1d21}
+.cand img{width:100%;height:52px;object-fit:contain;display:block}
+.cand.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.x{background:none;color:var(--mut);min-height:36px;padding:4px 8px;font-size:14px}
+.state{font-size:14px;margin-top:6px}
+.state.err{color:#c0392b}.state.ok{color:#1e8a3a}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--card);display:none}
+.status.on{display:block}.status.err{background:#fde8e8;color:#7a1010}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.sets{display:grid;gap:12px}
+.set{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card);align-items:start}
+.set .noimg{width:120px;height:90px;border-radius:8px;background:#fff;display:grid;place-items:center}
+.set img{width:120px;height:90px;object-fit:contain;background:#fff;border-radius:8px}
+.set h3{font-size:18px}
+.set .meta{color:var(--mut);font-size:14px;margin:3px 0 6px}
+.match{display:inline-block;font:700 13px Rubik;padding:3px 9px;border-radius:20px;background:var(--yel);color:#1b1d21}
+.match.all{background:#1e8a3a;color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{font:600 14px Rubik;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;padding:7px 11px;background:var(--bg)}
+@media(max-width:520px){.set{grid-template-columns:84px minmax(0,1fr)}.set img,.set .noimg{width:84px;height:66px}.pc{grid-template-columns:72px minmax(0,1fr)}.pc>img,.pc .ph{width:72px;height:72px}}
+dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;font-weight:700;margin:12px 0 4px}
+.dact{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#1b1d21;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.upd button{background:var(--yel);color:#1b1d21}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--line);padding:12px max(4vw,16px);max-width:780px;margin:0 auto}
+footer .ver{font-size:12px;color:var(--mut)}
+footer .pw{font-size:14px;display:flex;align-items:center;gap:8px}
+footer .pw img{height:25px;width:auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" id="backBtn" href="./" aria-label="Voltar ao OFFsets">← OFFsets</a>
+  <div style="flex:1">
+    <h1>OFFspares</h1>
+    <p>O detetive de sets Lego: uma foto às peças que sobraram e descobres de que set vieram.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="status" id="keyWarn"></div>
+  <div class="seg" role="tablist">
+    <button role="tab" id="tabA" aria-selected="true">Que set é?</button>
+    <button role="tab" id="tabB" aria-selected="false">Peças extra de um set</button>
+  </div>
+  <div id="modeA">
+
+  <div class="step"><span class="num">1</span><h2>Fotografa as peças extra juntas</h2></div>
+  <button class="go" id="addPhoto">📷 Fotografar as peças</button>
+  <div class="add" style="margin-top:10px">
+    <button class="ghost" id="gal">🖼 Escolher da galeria</button>
+    <button class="ghost" id="addNum"># Escrever número</button>
+  </div>
+  <input type="file" id="file" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fileMany" accept="image/*" hidden>
+  <p class="note">Espalha as peças sem se tocarem, num fundo liso de cor diferente das peças (uma cartolina azul ou cinzenta funciona bem), com boa luz e sem sombras fortes. Se faltar alguma, acrescenta-a pelo número ou com outra foto.</p>
+  <div class="shot" id="shot" hidden><canvas id="shotCv"></canvas><p class="note" id="shotNote"></p></div>
+  <div class="pieces" id="pieces"></div>
+
+  <div class="step"><span class="num">2</span><h2>Procura o set</h2></div>
+  <button class="go" id="go" disabled>Procurar sets</button>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <section id="res" hidden>
+    <div class="step"><span class="num">3</span><h2>Sets com estas peças</h2></div>
+    <p class="note" id="resNote"></p>
+    <div class="sets" id="sets"></div>
+    <button class="ghost" id="moreBtn" style="width:100%;margin-top:12px" hidden>Mostrar mais</button>
+  </section>
+  </div>
+
+  <div id="modeB" hidden>
+    <div class="step"><span class="num">1</span><h2>Número do set</h2></div>
+    <div class="srow"><input id="setIn" inputmode="text" placeholder="ex.: 42141 ou 10297-1" aria-label="Número do set"><button class="go" id="setGo" style="width:auto;min-height:48px;font-size:17px">Ver peças extra</button></div>
+    <div class="status" id="setStatus" role="status" aria-live="polite"></div>
+    <section id="setRes" hidden>
+      <div class="sethead" id="setHead"></div>
+      <div class="step"><span class="num">2</span><h2 id="spTitle">Peças extra</h2></div>
+      <div class="parts" id="spares"></div>
+      <p class="note">Lista do inventário do Rebrickable. Cada saco pode trazer parte destas peças extra.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span class="ver" id="ver">Versão V5.5</span>
+  <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="Off Bricks"></picture></span>
+</footer>
+
+
+<dialog id="dlgNum">
+  <h2 style="font-size:22px">Adicionar peça pelo número</h2>
+  <label for="numIn">Número da peça (BrickLink ou Rebrickable)</label>
+  <input id="numIn" inputmode="text" placeholder="ex.: 3023 ou 98138">
+  <div class="dact"><button class="ghost" id="numCancel">Cancelar</button><button class="go" style="width:auto;min-height:44px;font-size:16px" id="numOk">Adicionar</button></div>
+</dialog>
+
+
+<script>
+{
+const TEST=!!window.OFF_TEST; // versão de teste no Claude: peças e sets simulados
+const DEMO_PARTS=[['3023','Plate 1 x 2'],['3024','Plate 1 x 1'],['4073','Plate Round 1 x 1'],['3069b','Tile 1 x 2'],['98138','Tile Round 1 x 1'],['85861','Plate Round 1 x 1 with Open Stud'],['2412b','Grille 1 x 2'],['15712','Tile 1 x 1 with Clip']];
+const DEMO_COLORS=[{id:4,name:'Red',n:3120},{id:14,name:'Yellow',n:2210},{id:15,name:'White',n:4012},{id:0,name:'Black',n:5230},{id:72,name:'Dark Bluish Gray',n:3890},{id:71,name:'Light Bluish Gray',n:4410}];
+const DEMO_SETS=[['60337-1','Express Passenger Train',2022,764],['76240-1','Batmobile Tumbler',2021,2049],['42141-1','McLaren Formula 1 Race Car',2022,1432],['10297-1','Boutique Hotel',2022,3066],['75313-1','AT-AT',2021,6785],['31120-1','Medieval Castle',2021,1426]];
+const RB='https://rebrickable.com/api/v3/lego';
+const BG='https://api.brickognize.com/predict/parts/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+let key=ls.get('offsets.key','')||ls.get('rb-key','');
+const mySets=(()=>{try{return (ls.get('offsets.sets',[])||[]).filter(s=>s.dest!=='vend')}catch(e){return []}})();
+const normN=v=>{v=String(v||'').trim();return v&&!/-\d+$/.test(v)?v+'-1':v};
+const mineBadge=num=>{const n=mySets.filter(s=>normN(s.num)===normN(num)).length;return n?`<span class="mine">${n>1?'Tens '+n+' exemplares!':'Tens este set!'}</span>`:''};
+let pieces=[]; // {id, url, cands:[{id,name,img}], pick, partNum, colors:[], colorId, state, err, bgColors}
+let rbColors=null;
+let ranked=[], shown=0, busy=false, seq=0;
+
+/* ---------- Rebrickable com limite de ~1 pedido/s ---------- */
+let lastCall=0;
+async function rb(path){
+  if(!key)throw new Error('Falta a chave da API do Rebrickable (Definições do OFFsets).');
+  for(let tent=0;tent<4;tent++){
+    const wait=lastCall+1100-Date.now();if(wait>0)await sleep(wait);lastCall=Date.now();
+    let r;
+    try{r=await fetch(path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(key))}
+    catch(e){throw new Error('Sem ligação ao Rebrickable (rede ou bloqueio do navegador).')}
+    if(r.status===429){await sleep(3000*(tent+1));continue}
+    if(r.status===401||r.status===403)throw new Error('A chave do Rebrickable foi recusada. Confirma-a nas Definições do OFFsets.');
+    if(r.status===404)return null;
+    if(!r.ok)throw new Error('Rebrickable respondeu com erro '+r.status+'.');
+    return r.json();
+  }
+  throw new Error('O Rebrickable está a limitar pedidos. Tenta daqui a um minuto.');
+}
+async function loadColors(){
+  if(rbColors)return rbColors;
+  const c=ls.get('rb-colors',null);
+  if(c&&Date.now()-c.t<30*864e5){rbColors=c.v;return rbColors}
+  const j=await rb(RB+'/colors/?page_size=1000');
+  rbColors=(j?j.results:[]).map(x=>({id:x.id,name:x.name,rgb:x.rgb,bl:((x.external_ids||{}).BrickLink||{}),}))
+    .map(x=>({id:x.id,name:x.name,rgb:x.rgb,blIds:x.bl.ext_ids||[],blNames:(x.bl.ext_descrs||[]).flat().map(s=>String(s).toLowerCase())}));
+  ls.set('rb-colors',{t:Date.now(),v:rbColors});
+  return rbColors;
+}
+
+/* ---------- Peças ---------- */
+function newPiece(o){const p=Object.assign({id:++seq,cands:[],pick:0,colors:[],colorId:null,state:'',err:false},o);pieces.push(p);return p}
+
+function loadImg(file){
+  return new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>bad(new Error('Não consegui abrir a imagem'));i.src=URL.createObjectURL(file)});
+}
+
+/* Separa as peças da foto: estima a cor do fundo pelas margens e agrupa os píxeis diferentes dele. */
+function detect(img){
+  const k=480/Math.max(img.width,img.height),W=Math.round(img.width*k),H=Math.round(img.height*k);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+  const ring=[];const add=i=>ring.push([d[i*4],d[i*4+1],d[i*4+2]]);
+  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++)if(y<5||y>=H-5||xx<5||xx>=W-5)add(y*W+xx);
+  const med=ch=>{const a=ring.map(r=>r[ch]).sort((p,q)=>p-q);return a[a.length>>1]};
+  const bg=[med(0),med(1),med(2)];
+  const dist=i=>Math.hypot(d[i*4]-bg[0],d[i*4+1]-bg[1],d[i*4+2]-bg[2]);
+  const rd=ring.map(r=>Math.hypot(r[0]-bg[0],r[1]-bg[1],r[2]-bg[2])).sort((p,q)=>p-q);
+  const T=Math.max(32,rd[Math.floor(rd.length*.95)]*1.6);
+  let m=new Uint8Array(W*H);for(let i=0;i<W*H;i++)m[i]=dist(i)>T?1:0;
+  for(let pass=0;pass<2;pass++){const n=new Uint8Array(W*H);
+    for(let y=1;y<H-1;y++)for(let xx=1;xx<W-1;xx++){const i=y*W+xx;n[i]=m[i]|m[i-1]|m[i+1]|m[i-W]|m[i+W]}m=n}
+  const lab=new Int32Array(W*H);let boxes=[],id=0;
+  for(let s=0;s<W*H;s++){if(!m[s]||lab[s])continue;id++;const st=[s];lab[s]=id;let b={x0:W,y0:H,x1:0,y1:0,n:0};
+    while(st.length){const i=st.pop(),y=(i/W)|0,xx=i-y*W;b.n++;if(xx<b.x0)b.x0=xx;if(xx>b.x1)b.x1=xx;if(y<b.y0)b.y0=y;if(y>b.y1)b.y1=y;
+      for(const j of [i-1,i+1,i-W,i+W])if(j>=0&&j<W*H&&m[j]&&!lab[j]&&Math.abs((j%W)-xx)<=1){lab[j]=id;st.push(j)}}
+    boxes.push(b)}
+  const minN=W*H*.0006;
+  boxes=boxes.filter(b=>b.n>=minN&&(b.x1-b.x0)*(b.y1-b.y0)<W*H*.35);
+  // junta caixas sobrepostas (partes da mesma peça)
+  let merged=true;while(merged){merged=false;
+    for(let a=0;a<boxes.length&&!merged;a++)for(let b=a+1;b<boxes.length;b++){const A=boxes[a],B=boxes[b],g=3;
+      if(A.x0-g<=B.x1&&B.x0-g<=A.x1&&A.y0-g<=B.y1&&B.y0-g<=A.y1){A.x0=Math.min(A.x0,B.x0);A.y0=Math.min(A.y0,B.y0);A.x1=Math.max(A.x1,B.x1);A.y1=Math.max(A.y1,B.y1);A.n+=B.n;boxes.splice(b,1);merged=true;break}}}
+  boxes.sort((a,b)=>(Math.round(a.y0/(H/6))-Math.round(b.y0/(H/6)))||a.x0-b.x0);
+  return boxes.slice(0,25).map(b=>{const pad=Math.max(4,.15*Math.max(b.x1-b.x0,b.y1-b.y0));
+    return{x:Math.max(0,(b.x0-pad)/k),y:Math.max(0,(b.y0-pad)/k),x2:Math.min(img.width,(b.x1+pad)/k),y2:Math.min(img.height,(b.y1+pad)/k)}});
+}
+function crop(img,b){
+  const w=b.x2-b.x,h=b.y2-b.y,k=Math.min(1,640/Math.max(w,h));const c=document.createElement('canvas');
+  c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,b.x,b.y,w,h,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
+}
+let tagN=0;
+function drawShot(img,boxes,first){
+  const cv=$('shotCv'),k=Math.min(1,1000/Math.max(img.width,img.height));cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+  const x=cv.getContext('2d');x.drawImage(img,0,0,cv.width,cv.height);x.lineWidth=Math.max(2,cv.width/250);
+  const fs=Math.max(14,cv.width/35);x.font=`800 ${fs}px Rubik,sans-serif`;
+  boxes.forEach((b,i)=>{x.strokeStyle='#ffcf00';x.strokeRect(b.x*k,b.y*k,(b.x2-b.x)*k,(b.y2-b.y)*k);
+    const t=String(first+i),tw=x.measureText(t).width+10;x.fillStyle='#ffcf00';x.fillRect(b.x*k,b.y*k,tw,fs+6);x.fillStyle='#1b1d21';x.fillText(t,b.x*k+5,b.y*k+fs)});
+  $('shot').hidden=false;
+}
+async function addGroupPhoto(file){
+  try{
+    const img=await loadImg(file);
+    const boxes=detect(img);
+    if(!boxes.length){$('shot').hidden=true;status('Não consegui separar as peças do fundo. Usa um fundo liso de cor diferente das peças e afasta-as umas das outras.',true);return}
+    const first=tagN+1;drawShot(img,boxes,first);
+    $('shotNote').textContent=`Encontrei ${boxes.length} peça${boxes.length>1?'s':''}. Se algum quadrado não for uma peça, remove-o da lista em baixo.`;
+    $('status').className='status';
+    const list=boxes.map(()=>newPiece({tag:++tagN,state:'A reconhecer a peça…'}));draw();
+    const crops=await Promise.all(boxes.map(b=>crop(img,b)));
+    list.forEach((p,i)=>{p.url=URL.createObjectURL(crops[i])});draw();
+    let next=0;const worker=async()=>{while(next<list.length){const i=next++;await recognise(list[i],crops[i])}};
+    await Promise.all([worker(),worker(),worker()]);
+  }catch(e){status(esc(e.message),true)}
+}
+
+async function recognise(p,blob){
+  if(TEST){await sleep(300+Math.random()*700);const d=DEMO_PARTS[(p.tag-1)%DEMO_PARTS.length];
+    p.cands=[{id:d[0],name:d[1],img:'',score:.7+Math.random()*.29}];p.partNum=d[0];p.partName=d[1];p.colors=DEMO_COLORS;p.colorId=DEMO_COLORS[(p.tag-1)%DEMO_COLORS.length].id;p.state='';draw();updateGo();return}
+  try{
+    const fd=new FormData();fd.append('query_image',blob,'peca.jpg');
+    let r;
+    try{r=await fetch(BG+'?top_k_items=5&predict_color=true',{method:'POST',body:fd})}
+    catch(e){throw new Error('Sem ligação ao Brickognize (rede ou bloqueio do navegador).')}
+    if(!r.ok)throw new Error('O Brickognize respondeu com erro '+r.status+'.');
+    const j=await r.json();
+    p.cands=(j.items||[]).filter(i=>i.type==='part'||!i.type).map(i=>({id:String(i.id),name:i.name,img:i.img_url,score:i.score}));
+    p.bgColors=(j.colors||[]).map(c=>({id:c.id,name:String(c.name||'').toLowerCase(),score:c.score}));
+    if(!p.cands.length)throw new Error('Não reconheci a peça. Tenta outra foto, mais de perto.');
+    await resolvePart(p);
+  }catch(e){p.state=e.message;p.err=true}
+  draw();updateGo();
+}
+async function addNumber(n){
+  const p=newPiece({cands:[{id:n,name:'Peça '+n,img:''}],state:'A procurar a peça…'});draw();
+  try{await resolvePart(p)}catch(e){p.state=e.message;p.err=true}
+  draw();updateGo();
+}
+async function resolvePart(p){
+  p.err=false;p.state='A procurar cores no Rebrickable…';draw();
+  const c=p.cands[p.pick];
+  let num=null,name=c.name,img=c.img;
+  const bl=await rb(RB+'/parts/?bricklink_id='+encodeURIComponent(c.id));
+  if(bl&&bl.results&&bl.results.length){num=bl.results[0].part_num;name=bl.results[0].name;img=img||bl.results[0].part_img_url}
+  else{const d=await rb(RB+'/parts/'+encodeURIComponent(c.id)+'/');if(d){num=d.part_num;name=d.name;img=img||d.part_img_url}}
+  if(!num)throw new Error('A peça '+c.id+' não existe no Rebrickable.');
+  p.partNum=num;p.partName=name;if(!c.img)c.img=img;
+  const cols=await rb(RB+'/parts/'+encodeURIComponent(num)+'/colors/?page_size=500');
+  p.colors=(cols?cols.results:[]).map(x=>({id:x.color_id,name:x.color_name,n:x.num_sets})).sort((a,b)=>b.n-a.n);
+  p.colorId=await guessColor(p);
+  p.state=p.colors.length?'':'Sem cores conhecidas para esta peça.';
+}
+async function guessColor(p){
+  if(!p.colors.length)return null;
+  try{
+    const all=await loadColors();
+    for(const g of (p.bgColors||[])){
+      const m=all.find(c=>c.blIds.includes(Number(g.id))||c.blIds.includes(String(g.id))||c.blNames.includes(g.name)||c.name.toLowerCase()===g.name);
+      if(m&&p.colors.some(c=>c.id===m.id))return m.id;
+    }
+  }catch(e){}
+  return null; // o utilizador escolhe
+}
+
+function draw(){
+  $('pieces').innerHTML=pieces.map(p=>{
+    const c=p.cands[p.pick]||{};
+    const img=p.url||c.img;
+    const cands=p.cands.length>1?`<div class="cands">${p.cands.map((x,i)=>`<button class="cand${i===p.pick?' on':''}" data-a="cand" data-p="${p.id}" data-i="${i}" title="${esc(x.name)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:''}${esc(x.id)}</button>`).join('')}</div>`:'';
+    const sel=p.colors.length?`<select data-a="color" data-p="${p.id}" aria-label="Cor da peça"><option value="">Escolhe a cor…</option>${p.colors.map(x=>`<option value="${x.id}"${x.id===p.colorId?' selected':''}>${esc(x.name)} (${x.n} sets)</option>`).join('')}</select>`:'';
+    return `<div class="pc">${img?`<img src="${esc(img)}" alt="">`:`<div class="ph">?</div>`}<div>
+      <div style="display:flex;justify-content:space-between;gap:8px"><h3>${p.tag?`<span class="tag">${p.tag}</span>`:''}${esc(p.partName||c.name||'Peça')}</h3><button class="x" data-a="del" data-p="${p.id}" aria-label="Remover peça">✕</button></div>
+      <div class="sub">${p.partNum?'Peça '+esc(p.partNum):c.id?'BrickLink '+esc(c.id):''}${c.score?' · '+Math.round(c.score*100)+'% de certeza':''}</div>
+      ${p.cands.length>1?'<div class="sub" style="margin-top:6px">Não é esta? Toca na certa:</div>':''}${cands}
+      <div class="row">${sel}</div>
+      ${p.state?`<div class="state${p.err?' err':''}">${esc(p.state)}</div>`:''}
+    </div></div>`}).join('');
+  updateGo();
+}
+function updateGo(){
+  const ok=pieces.filter(p=>p.partNum&&p.colorId);
+  $('go').disabled=busy||!ok.length||(!key&&!TEST);
+  $('go').textContent=ok.length?`Procurar sets (${ok.length} peça${ok.length>1?'s':''})`:'Procurar sets';
+}
+$('pieces').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const p=pieces.find(x=>x.id===+b.dataset.p);if(!p)return;
+  if(b.dataset.a==='del'){pieces=pieces.filter(x=>x!==p);if(p.url)URL.revokeObjectURL(p.url);draw();return}
+  if(b.dataset.a==='cand'&&+b.dataset.i!==p.pick){p.pick=+b.dataset.i;p.partNum=null;p.partName=null;p.colors=[];p.colorId=null;try{await resolvePart(p)}catch(er){p.state=er.message;p.err=true}draw()}
+});
+$('pieces').addEventListener('change',e=>{
+  const s=e.target.closest('select[data-a=color]');if(!s)return;
+  const p=pieces.find(x=>x.id===+s.dataset.p);if(p){p.colorId=s.value?+s.value:null;updateGo()}
+});
+
+/* ---------- Procura de sets ---------- */
+function status(html,err,pct){const s=$('status');s.className='status on'+(err?' err':'');s.innerHTML=html+(pct!=null?`<div class="bar"><i style="width:${pct}%"></i></div>`:'')}
+async function search(){
+  const seen=new Set();const list=pieces.filter(p=>p.partNum&&p.colorId&&!seen.has(p.partNum+'|'+p.colorId)&&seen.add(p.partNum+'|'+p.colorId));
+  if(!list.length||busy)return;
+  busy=true;updateGo();$('res').hidden=true;
+  if(TEST){status('A procurar sets (simulação)…',false,60);await sleep(900);
+    ranked=DEMO_SETS.map((d,i)=>({set:{set_num:d[0],name:d[1],year:d[2],num_parts:d[3],set_img_url:''},hits:Math.max(1,list.length-i),w:0}));
+    shown=0;$('sets').innerHTML='';$('resNote').textContent='Versão de teste: estes sets são exemplos. A procura real só funciona na versão do GitHub.';
+    $('res').hidden=false;showMore(list.length);$('status').className='status';busy=false;updateGo();return}
+  const sets=new Map();
+  try{
+    for(let i=0;i<list.length;i++){
+      const p=list[i];
+      const cn=(p.colors.find(c=>c.id===p.colorId)||{}).name||'';
+      let url=RB+'/parts/'+encodeURIComponent(p.partNum)+'/colors/'+p.colorId+'/sets/?page_size=1000',pages=0,count=0;
+      const found=new Set();
+      while(url&&pages<5){
+        status(`A ver em que sets entra a peça ${esc(p.partNum)} em ${esc(cn)}… (${i+1}/${list.length})`,false,Math.round(i/list.length*100));
+        const j=await rb(url);if(!j)break;
+        count=j.count||count;
+        for(const s of j.results){
+          if(found.has(s.set_num))continue;found.add(s.set_num);
+          const o=sets.get(s.set_num)||{set:s,hits:0,w:0,parts:[]};
+          o.hits++;o.parts.push(p.id);sets.set(s.set_num,o);
+        }
+        url=j.next?j.next.replace(/[?&]key=[^&]*/,''):null;pages++;
+      }
+      // peças mais raras pesam mais
+      const w=1/Math.log2(2+(count||found.size));
+      for(const s of found)sets.get(s).w+=w;
+    }
+    ranked=[...sets.values()].sort((a,b)=>b.hits-a.hits||b.w-a.w||(a.set.num_parts-b.set.num_parts));
+    shown=0;$('sets').innerHTML='';
+    const top=ranked.length?ranked[0].hits:0;
+    $('resNote').textContent=ranked.length
+      ?`${ranked.filter(r=>r.hits===list.length).length} set(s) têm as ${list.length} peças nas cores escolhidas. Os primeiros são os mais prováveis; peças raras pesam mais no resultado.`
+      :'Nenhum set tem estas peças nestas cores. Confirma as cores escolhidas.';
+    $('res').hidden=false;showMore(list.length);
+    $('status').className='status';
+    $('res').scrollIntoView({behavior:'smooth'});
+  }catch(e){status(esc(e.message),true)}
+  finally{busy=false;updateGo()}
+}
+function showMore(total){
+  total=total||new Set(pieces.filter(p=>p.partNum&&p.colorId).map(p=>p.partNum+'|'+p.colorId)).size;
+  const next=ranked.slice(shown,shown+10);shown+=next.length;
+  $('sets').insertAdjacentHTML('beforeend',next.map(r=>{
+    const s=r.set,n=esc(s.set_num);
+    return `<article class="set">${s.set_img_url?`<img src="${esc(s.set_img_url)}" alt="" loading="lazy">`:'<div class="noimg"><svg viewBox="0 0 60 40" width="56"><rect x="4" y="12" width="52" height="24" rx="3" fill="#d01012"/><rect x="12" y="6" width="12" height="8" fill="#d01012"/><rect x="36" y="6" width="12" height="8" fill="#d01012"/></svg></div>'}<div>
+      <h3>${n} · ${esc(s.name)}</h3>${mineBadge(s.set_num)}
+      <div class="meta">${esc(s.year)} · ${esc(s.num_parts)} peças</div>
+      <span class="match${r.hits===total?' all':''}">${r.hits} de ${total} peças</span>
+      <div class="links"><a href="https://rebrickable.com/sets/${encodeURIComponent(s.set_num)}/" target="_blank" rel="noopener">Rebrickable</a><a href="https://www.bricklink.com/v2/catalog/catalogitem.page?S=${encodeURIComponent(s.set_num)}" target="_blank" rel="noopener">BrickLink</a><a href="https://brickset.com/sets/${encodeURIComponent(s.set_num)}" target="_blank" rel="noopener">Brickset</a></div>
+    </div></article>`}).join(''));
+  $('moreBtn').hidden=shown>=ranked.length;
+}
+$('moreBtn').addEventListener('click',()=>showMore());
+$('go').addEventListener('click',search);
+
+/* ---------- Entradas ---------- */
+$('addPhoto').addEventListener('click',()=>$('file').click());
+$('gal').addEventListener('click',e=>{e.preventDefault();$('fileMany').click()});
+const onFiles=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))addGroupPhoto(f);e.target.value=''};
+$('file').addEventListener('change',onFiles);$('fileMany').addEventListener('change',onFiles);
+$('addNum').addEventListener('click',()=>{$('numIn').value='';$('dlgNum').showModal();$('numIn').focus()});
+$('numCancel').addEventListener('click',()=>$('dlgNum').close());
+$('numOk').addEventListener('click',()=>{const v=$('numIn').value.trim();if(v){$('dlgNum').close();addNumber(v)}});
+$('numIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('numOk').click()});
+
+/* ---------- Peças extra de um set ---------- */
+const BRICK='<div class="noimg"><svg viewBox="0 0 60 40" width="56"><rect x="4" y="12" width="52" height="24" rx="3" fill="#d01012"/><rect x="12" y="6" width="12" height="8" fill="#d01012"/><rect x="36" y="6" width="12" height="8" fill="#d01012"/></svg></div>';
+const DEMO_SPARES=[['3023','Plate 1 x 2','Black','05131D',1],['3024','Plate 1 x 1','Red','C91A09',2],['4073','Plate Round 1 x 1','Trans-Clear','FCFCFC',2],['3069b','Tile 1 x 2','Light Bluish Gray','A0A5A9',1],['98138','Tile Round 1 x 1','Yellow','F2CD37',2],['2412b','Grille 1 x 2','Dark Bluish Gray','6C6E68',1],['4274','Technic Pin 1/2','Light Bluish Gray','A0A5A9',1],['3794b','Plate 1 x 2 with 1 Stud','White','FFFFFF',1]];
+function setTab(b){const B=b==='B';$('modeA').hidden=B;$('modeB').hidden=!B;$('tabA').setAttribute('aria-selected',!B);$('tabB').setAttribute('aria-selected',B);ls.set('spares.tab',b)}
+function resetA(){pieces.forEach(p=>p.url&&URL.revokeObjectURL(p.url));pieces=[];tagN=0;ranked=[];shown=0;
+  $('shot').hidden=true;$('res').hidden=true;$('sets').innerHTML='';$('status').className='status';draw()}
+$('tabA').addEventListener('click',()=>{if(!busy)resetA();setTab('A')});$('tabB').addEventListener('click',()=>{setTab('B');$('setIn').focus()});
+function setStatus(html,err){const s=$('setStatus');s.className=html?'status on'+(err?' err':''):'status';s.innerHTML=html||''}
+async function showSpares(){
+  let n=$('setIn').value.trim().replace(/\s+/g,'');if(!n)return;
+  if(!/-\d+$/.test(n))n+='-1';
+  $('setGo').disabled=true;$('setRes').hidden=true;setStatus('A procurar o set '+esc(n)+'…');
+  try{
+    let set,list;
+    if(TEST){await sleep(700);set={set_num:n,name:'Set de exemplo',year:2022,num_parts:764,set_img_url:''};
+      list=DEMO_SPARES.map(d=>({part:{part_num:d[0],name:d[1],part_img_url:''},color:{name:d[2],rgb:d[3]},quantity:d[4]}))}
+    else{
+      set=await rb(RB+'/sets/'+encodeURIComponent(n)+'/');
+      if(!set)throw new Error('Não encontrei o set '+n+'. Confirma o número (está na caixa e no manual).');
+      list=[];let url=RB+'/sets/'+encodeURIComponent(n)+'/parts/?page_size=1000',pg=0;
+      while(url&&pg<6){const j=await rb(url);if(!j)break;list.push(...j.results.filter(r=>r.is_spare));url=j.next?j.next.replace(/[?&]key=[^&]*/,''):null;pg++}
+    }
+    list.sort((a,b)=>a.part.name.localeCompare(b.part.name));
+    const tot=list.reduce((t,r)=>t+r.quantity,0);
+    $('setHead').innerHTML=`${set.set_img_url?`<img src="${esc(set.set_img_url)}" alt="">`:BRICK}<div><h3>${esc(set.set_num)} · ${esc(set.name)}</h3>${mineBadge(set.set_num)}<div class="note">${esc(set.year)} · ${esc(set.num_parts)} peças</div><div class="links"><a href="https://rebrickable.com/sets/${encodeURIComponent(set.set_num)}/" target="_blank" rel="noopener">Rebrickable</a><a href="https://www.bricklink.com/v2/catalog/catalogitem.page?S=${encodeURIComponent(set.set_num)}" target="_blank" rel="noopener">BrickLink</a></div></div>`;
+    $('spTitle').textContent=list.length?`Peças extra: ${tot} peça${tot>1?'s':''} (${list.length} tipo${list.length>1?'s':''})`:'Peças extra';
+    $('spares').innerHTML=list.length?list.map(r=>{const rgb=/^[0-9a-f]{6}$/i.test(r.color.rgb||'')?'#'+r.color.rgb:'#999';
+      return `<div class="sp">${r.part.part_img_url?`<img src="${esc(r.part.part_img_url)}" alt="" loading="lazy">`:BRICK}<b>${esc(r.quantity)}×</b>${esc(r.part.name)}<br><span class="sw" style="background:${rgb}"></span>${esc(r.color.name)}<br><a href="https://rebrickable.com/parts/${encodeURIComponent(r.part.part_num)}/" target="_blank" rel="noopener">Peça ${esc(r.part.part_num)}</a></div>`}).join(''):'<div class="sp">Este set não tem peças extra no inventário do Rebrickable.</div>';
+    $('setRes').hidden=false;setStatus('');
+    if(TEST)setStatus('Versão de teste: as peças extra são exemplos. A lista real só aparece na versão do GitHub.');
+  }catch(e){setStatus(esc(e.message),true)}
+  finally{$('setGo').disabled=false}
+}
+$('setGo').addEventListener('click',showSpares);
+$('setIn').addEventListener('keydown',e=>{if(e.key==='Enter')showSpares()});
+setTab(ls.get('spares.tab','A'));
+
+/* ---------- Chave (vem do OFFsets) ---------- */
+function keyWarn(){const w=$('keyWarn');if(TEST){w.className='status on';w.innerHTML='<strong>Versão de teste.</strong> A separação das peças na foto é real; a identificação das peças e os sets são exemplos simulados, porque aqui a app não pode contactar o Brickognize nem o Rebrickable.';return}if(key){w.className='status'}else{w.className='status on err';w.innerHTML='Para procurar sets precisas da chave da API do Rebrickable. Põe-na nas <a href="./">Definições do OFFsets</a> (roda dentada).'}}
+
+/* ---------- Voltar ao OFFsets ---------- */
+$('backBtn').addEventListener('click',e=>{e.preventDefault();
+  try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return}}catch(x){}
+  location.replace('./')});
+
+keyWarn();draw();
+}
+</script>
+</body>
+</html>
