@@ -31,6 +31,9 @@ Ao procurar um set no Rebrickable, a app guarda a lista das minifiguras. Na fich
 ## Ficha da minifigura
 No separador Minifiguras, tocar no nome ou na referência abre a ficha da minifigura (bloqueada até tocar em Editar): tema, subtema e ano (preenchidos a partir dos sets onde aparece), peças da minifigura, destino (Coleção / Para venda / Vendida), estado, nº interno opcional (a mesma numeração dos sets, sem repetir), localização, preço de compra, valor atual, "Vendida por" e datas. Sem data de aquisição fica a de hoje; a data de venda fica a de hoje ao preencher "Vendida por" ou escolher "Vendida". Tocar na imagem mostra-a em ecrã inteiro. Quando a minifigura só aparece em 1 ou 2 sets, os sets aparecem em caixas lado a lado; com mais, aparece "Também aparece em…". As fichas das minifiguras entram na cópia de segurança (JSON).
 
+## Adicionar minifiguras soltas
+No separador Minifiguras, o botão passa a "+ Adicionar minifigura". Escreve-se a ref. Rebrickable (fig-…), a ref. BrickLink (cas065) ou o nome e "Procurar na NET" preenche nome, imagem, tema, subtema e ano a partir do Rebrickable (a ref. BrickLink usa a pesquisa do Rebrickable, que pode não a encontrar; nesse caso usar o nome). O nº interno das minifiguras é M + número (escreve-se só o número; a app põe o M) e não se pode repetir. As minifiguras soltas podem ser eliminadas na ficha (em Editar).
+
 ## Peças em falta
 Na ficha de cada set, "Ver peças do set" mostra o inventário do Rebrickable. Em Editar, "Marcar peças em falta" permite indicar quantas faltam de cada peça (as sobresselentes ficam de fora). Ao marcar peças em falta, o set passa a "Completo: Não".
 
