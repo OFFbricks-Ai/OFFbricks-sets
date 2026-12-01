@@ -82,5 +82,22 @@ As escolhas ficam guardadas para a vez seguinte.
 - Símbolo no canto inferior direito da foto: N (verde) = novo; U (laranja) = usado; E (roxo) = exposição.
 
 ## V7.6
-- Minifiguras repetidas: adicionar uma minifigura que já tens cria mais um exemplar solto (chave fig-xxxx~2, ~3…), com o próximo nº interno M livre.
+- Minifiguras repetidas: adicionar uma minifigura que já tens cria mais um exemplar solto (chave fig-xxxx~2, ~3…), com nº interno obrigatório (V7.7: tens de o escrever).
 - Set vendido: as minifiguras com ficha que só estavam nesse set passam a "Vendida" e saem da Montra. Se a venda for anulada, voltam ao destino anterior.
+
+## V7.8 – nº interno das minifiguras
+- Minifigura que veio com um set: o nº é automático no formato SET-nº interno do set (ex.: 21241-23). Se estiver em vários sets, aparecem todos. Não usa número M.
+- Minifigura solta (adicionada à mão): número M. É obrigatório quando é "Para venda" ou quando já tens outro exemplar; na coleção é opcional.
+
+## V7.9 – uma ficha por exemplar
+- Cada minifigura que vem num set tem ficha própria por exemplar (chave fig-xxxx@<id do set>#n), com nº SET-nº interno (ex.: 6086-2; se o set tiver 2 iguais: 6086-2/1 e 6086-2/2).
+- O destino e o estado vêm do set por omissão; podem ser mudados em cada ficha.
+- As fichas antigas (uma por minifigura) passam automaticamente para o primeiro exemplar; os outros exemplares recebem só nome, foto, tema, subtema e ano.
+
+## V7.10
+- Ao apagar o "Vendido por" (sets) ou o "Vendida por" (minifiguras), o destino volta ao que estava antes da venda (guardado em prevDest). Sets vendidos antes desta versão voltam a "Para venda".
+
+## V7.11
+- "N exemplares" e a caixa de exemplares deixam de contar os sets vendidos.
+- Procurar na NET já não apaga o subtema quando o Rebrickable falha.
+- Botão temporário no separador Todos: "Repor temas e subtemas" (preenche só o que está vazio, a partir do Rebrickable).
