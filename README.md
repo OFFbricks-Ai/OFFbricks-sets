@@ -66,3 +66,21 @@ A app avisa quando há versão nova e propõe atualizar.
 
 ## Cópias de segurança
 Definições → Exportar (JSON) para guardar; Importar JSON para repor ou passar para outro dispositivo. Também exporta CSV para Excel.
+
+## Montra (V7.0, opções na V7.2)
+Botão "▶ Montra" no topo. Antes de começar pergunta:
+- Mostrar: Sets, Minifiguras ou Misturados.
+- Quais: Todos, Só coleção ou Só para venda (os vendidos nunca entram).
+- Tema: todos ou um tema.
+- Sets e minifiguras sem imagem não entram na montra (V7.3).
+- Ordem: Aleatória, Nº interno, Nº Lego ou Tema.
+- Só para venda: opção para mostrar o preço de venda (valor atual) no fundo da foto.
+As escolhas ficam guardadas para a vez seguinte.
+- Deslizar para a esquerda passa à seguinte e para a direita volta à anterior (no computador usam-se as setas).
+- Toque duplo numa foto dá um gosto (♥). Os gostos ficam só em memória até fechares a app.
+- Sair: ✕, deslizar para baixo, botão Voltar ou Esc. Se houver gostos, aparece primeiro o resultado.
+- Símbolo no canto inferior direito da foto: N (verde) = novo; U (laranja) = usado; E (roxo) = exposição.
+
+## V7.6
+- Minifiguras repetidas: adicionar uma minifigura que já tens cria mais um exemplar solto (chave fig-xxxx~2, ~3…), com o próximo nº interno M livre.
+- Set vendido: as minifiguras com ficha que só estavam nesse set passam a "Vendida" e saem da Montra. Se a venda for anulada, voltam ao destino anterior.

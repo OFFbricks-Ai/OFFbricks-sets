@@ -1,5 +1,5 @@
 // OFFsets – service worker (funciona offline e guarda as imagens dos sets)
-const CACHE='offsets-V6.9';
+const CACHE='offsets-V7.6';
 const SHELL=['./','index.html','spares.html','cores.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo-off.png','logo-offbricks.png','logo-offbricks-claro.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='offsets-img').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

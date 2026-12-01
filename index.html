@@ -37,7 +37,7 @@ button{cursor:pointer}
 .bar .sp{flex:1}
 .reg{font-size:.7em;line-height:0}
 .hlinks{display:flex;gap:8px;flex-wrap:wrap}
-.spbtn{flex:none;height:44px;border-radius:12px;background:rgba(0,0,0,.1);color:#1b1b1b;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap}
+.spbtn{flex:none;border:0;cursor:pointer;height:44px;border-radius:12px;background:rgba(0,0,0,.1);color:#1b1b1b;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap}
 .ibtn{width:44px;height:44px;border-radius:12px;border:0;background:rgba(0,0,0,.1);display:grid;place-items:center}
 .ibtn svg{width:22px;height:22px}
 .stats{max-width:1240px;margin:10px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -145,6 +145,35 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .locked .mpre{border-style:dashed;background:transparent}
 .choice{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:left;width:100%;cursor:pointer;color:var(--ink)}
 .choice .fph{width:48px;height:60px;background:#fff}.choice b{display:block;font-size:14px}.choice small{color:var(--mute);font-weight:700;font-size:12px}
+.montra{position:fixed;inset:0;background:#111;z-index:60;display:none;flex-direction:column;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.montra.on{display:flex}
+.mtop{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 6px;font-weight:800;font-size:14px;opacity:.85}
+.mtop .sp{flex:1}.mx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;line-height:1}
+.mstage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:6px 14px;overflow:hidden}
+.mcard{position:relative;width:100%;max-width:560px;height:100%;max-height:min(78vh,560px);background:#fff;border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;overflow:hidden;will-change:transform}
+.mcard img{max-width:92%;max-height:92%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.mcard.anim{transition:transform .28s ease,opacity .28s ease}
+.mbadge{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 15px Fredoka,sans-serif;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mbadge.novo{background:#1f9d55}.mbadge.usado{background:#e07b00}
+.mlk{position:absolute;left:12px;bottom:12px;background:rgba(208,16,18,.92);color:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px}
+.mheart{position:absolute;left:50%;top:50%;font-size:120px;color:#d01012;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;text-shadow:0 4px 20px rgba(0,0,0,.35)}
+.mheart.pop{animation:mpop .7s ease}
+@keyframes mpop{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}30%{transform:translate(-50%,-50%) scale(1.15);opacity:1}60%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+.mhint{text-align:center;font-size:13px;opacity:.6;padding:8px 14px max(12px,env(safe-area-inset-bottom))}
+.mres{flex:1;overflow-y:auto;padding:6px 14px 20px;touch-action:pan-y}
+.mres h3{font:600 24px Fredoka,sans-serif;margin:6px 0 4px}.mres p{opacity:.75;margin:0 0 12px;font-size:14px}
+.mrow{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:8px;margin-bottom:8px;width:100%;border:0;color:#fff;text-align:left;font:inherit}
+.mrow .mt{flex:0 0 72px;height:56px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}.mrow .mt img{max-width:100%;max-height:100%;object-fit:contain}
+.mrow b{display:block;font-size:15px}.mrow small{opacity:.7;font-size:12px}.mrow .mn{margin-left:auto;font-weight:800;font-size:18px;color:#ff6b6b;white-space:nowrap}
+.mrow .mpos{font:700 18px Fredoka,sans-serif;opacity:.6;width:22px;text-align:center}
+.macts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.macts .btn{flex:1 1 140px}.msel{width:100%;min-height:44px;border:2px solid var(--line);background:var(--field);border-radius:12px;padding:8px 12px;font-size:16px}
+.mbig{font-size:18.2px!important;font-weight:800;color:var(--r)!important}
+.mchk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700;font-size:14px}.mchk input{width:22px;height:22px}
+[data-mk=ord] button{font-size:13px;padding:9px 4px}
+.mbadge.expo{background:#6a3da8}.mph{width:45%;max-width:220px;opacity:.9}.mph svg{width:100%;height:auto}
+.mprice{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(17,17,17,.85);color:#fff;border-radius:999px;padding:6px 16px;font:700 20px Fredoka,sans-serif;white-space:nowrap}
+.mrow .mt.fig img{max-height:100%}.mrow .mt svg{height:80%;width:auto;max-width:80%}
+#mClear{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
 .imgfull{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:70;display:none;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
 .imgfull.on{display:flex}.imgfull img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:12px;padding:10px}
 .fcard .fph img,#partsList .fph img{cursor:zoom-in}
@@ -204,7 +233,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .clist{display:flex;flex-direction:column;gap:6px}.clist button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:2px solid var(--line);background:var(--field);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}.clist button:hover{border-color:var(--b)}.clist .me{border-color:var(--b);cursor:default}
 .chip.n{background:var(--b);color:#fff;border-color:var(--b)}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-@media(max-width:560px){.bar .sp{display:none}.bar>div:nth-child(2){flex:1}#btnCfg{order:2}.hlinks{order:3;flex-basis:100%;padding-left:58px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
+@media(max-width:560px){.bar .sp{display:none}.bar>div:nth-child(2){flex:1}#btnCfg{order:2}.hlinks{order:3;flex-basis:100%;padding-left:58px;gap:6px;flex-wrap:nowrap}.spbtn{padding:0 9px;font-size:14px;height:40px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -216,7 +245,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <img class="logo" src="logo-off.png" alt="">
   <div><h1>OFFsets</h1><p>Gerir a sua coleção de sets Lego<sup class="reg">®</sup></p></div>
   <div class="sp"></div>
-  <div class="hlinks"><a class="spbtn" id="btnSpares" href="spares.html" aria-label="Abrir o OFFspares">OFFspares</a><a class="spbtn" id="btnCores" href="cores.html" aria-label="Abrir o OFFcolours">OFFcolours</a></div>
+  <div class="hlinks"><a class="spbtn" id="btnSpares" href="spares.html" aria-label="Abrir o OFFspares">OFFspares</a><a class="spbtn" id="btnCores" href="cores.html" aria-label="Abrir o OFFcolours">OFFcolours</a><button type="button" class="spbtn" id="btnMont" title="Montra: ver as fotos uma a uma">▶ Montra</button></div>
   <button class="ibtn" id="btnCfg" aria-label="Definições"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </div>
  <div class="stats cnt" id="statsC"></div>
@@ -467,6 +496,24 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <!-- Imagem em ecrã inteiro -->
+<div class="ov" id="ovMont" role="dialog" aria-modal="true" aria-labelledby="mSetT">
+ <div class="dlg">
+  <h2><span id="mSetT">▶ Montra: o que mostrar?</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <fieldset style="margin-top:0"><legend>Mostrar</legend><div class="seg" data-mk="kind"><button type="button" data-v="set">Sets</button><button type="button" data-v="fig">Minifiguras</button><button type="button" data-v="mix">Misturados</button></div></fieldset>
+  <fieldset><legend>Quais</legend><div class="seg" data-mk="dest"><button type="button" data-v="all">Todos</button><button type="button" data-v="col">Só coleção</button><button type="button" data-v="ven">Só para venda</button></div></fieldset>
+  <fieldset><legend>Tema</legend><select id="mTheme" class="msel"></select></fieldset>
+  <fieldset><legend>Ordem</legend><div class="seg" data-mk="ord"><button type="button" data-v="rnd">Aleatória</button><button type="button" data-v="int">Nº interno</button><button type="button" data-v="num">Nº Lego</button><button type="button" data-v="theme">Tema</button></div></fieldset>
+  <label class="mchk" id="mPriceL"><input type="checkbox" id="mPrice"> Mostrar o meu preço de venda no fundo da foto</label>
+  <p class="hint" id="mCountT" style="margin-top:12px"></p>
+  <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close>Cancelar</button><button type="button" class="btn p" id="mGoBtn">▶ Começar</button></div>
+ </div>
+</div>
+<div class="montra" id="mont" role="dialog" aria-label="Montra">
+ <div class="mtop"><span id="mCount"></span><span class="sp"></span><span id="mTot"></span><button type="button" class="mx" id="mClose" aria-label="Sair da montra">✕</button></div>
+ <div class="mstage" id="mStage"><div class="mcard" id="mCard"><img id="mImg" alt=""><span class="mph hide" id="mPh"></span><span class="mlk hide" id="mLk"></span><span class="mbadge" id="mBadge"></span><span class="mprice hide" id="mPriceT"></span><div class="mheart" id="mHeart">♥</div></div></div>
+ <div class="mres hide" id="mRes"></div>
+ <div class="mhint" id="mHint">Desliza ← → para mudar · toque duplo para gostar · desliza para baixo ou ✕ para sair</div>
+</div>
 <div class="imgfull" id="imgFull" role="dialog" aria-label="Imagem ampliada (toca para fechar)"><img id="imgFullI" alt=""></div>
 
 <!-- Confirmação -->
@@ -481,7 +528,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V6.9';
+const VERSION='V7.6';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -609,22 +656,23 @@ async function resolvePart(id,k){
 /* ---------- minifiguras: listagem geral ---------- */
 function figImg(src){return src?`<img src="${esc(src)}" alt="" loading="lazy">`:FIG}
 let figAgg=new Map();
-const fsetBtns=f=>f.from.map(x=>`<button type="button" class="fset${x.dest==='ven'?' v':''}${x.mi?' miss':''}" data-id="${esc(x.id)}">${esc(String(x.num).replace(/-1$/,''))}${x.int?' · nº '+esc(x.int):''}${x.q>1?' ×'+x.q:''}${x.mi?' (falta'+(x.mi>1?'m '+x.mi:'')+')':''}</button>`).join('');
-const figRefTxt=id=>{const d=figData[id]||{};if(/^fig-/i.test(id))return id+(d.bl?' · BrickLink: '+d.bl:'');if(d.bl)return 'BrickLink: '+d.bl;return 'Sem referência'};
+const refOf=k=>String(k||'').replace(/~\d+$/,''); // fichas repetidas: fig-000123~2, ~3…
+const fsetBtns=f=>f.from.map(x=>`<button type="button" class="fset${x.dest==='ven'?' v':''}${x.mi?' miss':''}" data-id="${esc(x.id)}">${esc(String(x.num).replace(/-1$/,''))}${x.int?' - nº'+esc(x.int):''}${x.q>1?' ×'+x.q:''}${x.mi?' (falta'+(x.mi>1?'m '+x.mi:'')+')':''}</button>`).join('');
+const figRefTxt=id=>{const d=figData[id]||{};id=refOf(id);if(/^fig-/i.test(id))return id+(d.bl?' · BrickLink: '+d.bl:'');if(d.bl)return 'BrickLink: '+d.bl;return 'Sem referência'};
 const sthImg=src=>src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.outerHTML=BRICK">`:BRICK;
 function setThumbs(list,max){const ownSet=new Set(sets.filter(owned).map(s=>normNum(s.num)));
  const L=[...list].sort((a,b)=>ownSet.has(normNum(b.num))-ownSet.has(normNum(a.num)));
  return '<span class="sthumbs">'+L.slice(0,max).map(x=>`<i class="${ownSet.has(normNum(x.num))?'own':''}" title="${esc(String(normNum(x.num)).replace(/-1$/,'')+' · '+(x.name||''))}">${sthImg(x.img)}</i>`).join('')+(L.length>max?`<i>+${L.length-max}</i>`:'')+'</span>'}
 function figCardHTML(f){
- const c=figSetsCache[f.id],all=c&&Date.now()-c.t<30*864e5?c.list:null,fd=figData[f.id];
+ const c=figSetsCache[refOf(f.id)],all=c&&Date.now()-c.t<30*864e5?c.list:null,fd=figData[f.id];
  let setsHTML='';
  if(f.loose&&!all){setsHTML='<div class="fstate">Minifigura solta</div>'}
  else if(all&&all.length<=2&&all.length){
   setsHTML='<div class="fbox2">'+all.map(x=>{const n=normNum(x.num),mine=sets.filter(s=>owned(s)&&normNum(s.num)===n);
-   return mine.length?`<button type="button" class="sbox own fset" data-id="${esc(mine[0].id)}"><span class="sth">${sthImg(x.img)}</span><span class="stx"><b>${esc(n.replace(/-1$/,''))}${mine.length>1?' ×'+mine.length:''}</b><span>${esc(x.name||'')}</span><br>Tenho${mine[0].int?' · nº '+esc(mine[0].int):''}</span></button>`
-    :`<a class="sbox" href="https://rebrickable.com/sets/${encodeURIComponent(n)}/" target="_blank" rel="noopener"><span class="sth">${sthImg(x.img)}</span><span class="stx"><b>${esc(n.replace(/-1$/,''))}</b><span>${esc(x.name||'')}</span><br>Ver no Rebrickable</span></a>`}).join('')+'</div>';
+   return mine.length?`<button type="button" class="sbox own fset" data-id="${esc(mine[0].id)}"><span class="sth">${sthImg(x.img)}</span><span class="stx"><b>${esc(n.replace(/-1$/,''))}${mine[0].int?' - nº'+esc(mine[0].int):''}${mine.length>1?' ×'+mine.length:''}</b>Tenho</span></button>`
+    :`<a class="sbox" href="https://rebrickable.com/sets/${encodeURIComponent(n)}/" target="_blank" rel="noopener"><span class="sth">${sthImg(x.img)}</span><span class="stx"><b>${esc(n.replace(/-1$/,''))}</b>Ver no Rebrickable</span></a>`}).join('')+'</div>';
  }else{
-  setsHTML=`<div class="fsets">${fsetBtns(f)}</div><button type="button" class="btn fother" data-fig="${esc(f.id)}">Também aparece em…${all?' ('+all.length+' sets)'+setThumbs(all,6):''}</button>`;
+  setsHTML=`<div class="fsets">${fsetBtns(f)}</div><button type="button" class="btn fother" data-fig="${esc(refOf(f.id))}">Também aparece em…${all?' ('+all.length+' sets)'+setThumbs(all,6):''}</button>`;
  }
  const st=fd&&(fd.dest||fd.estado)?`<div class="fstate">${[fd.dest==='vend'?'Vendida':fd.dest==='ven'?'Para venda':fd.dest==='col'?'Coleção':'',{expo:'Exposição',novo:'Nova',usado:'Usada'}[fd.estado]||'',fd.int?'nº '+fd.int:'',fd.loc?'Local: '+fd.loc:''].filter(Boolean).map(esc).join(' · ')}${fd.cons?` · <span class="st" title="Conservação ${fd.cons}/5">${'★'.repeat(fd.cons)}${'☆'.repeat(5-fd.cons)}</span>`:''}</div>`:'';
  return `<div class="fcard" data-fid="${esc(f.id)}"><div class="fph" data-zoom="${esc(f.img||'')}">${figImg(f.img)}</div><div style="flex:1;min-width:0">
@@ -634,8 +682,8 @@ function figCardHTML(f){
   ${setsHTML}
  </div></div>`;
 }
-function refreshFigCard(id){const el=document.querySelector(`.fcard[data-fid="${CSS.escape(id)}"]`),f=figAgg.get(id);if(!el||!f)return;el.outerHTML=figCardHTML(f);
- const n=document.querySelector(`.fcard[data-fid="${CSS.escape(id)}"] .fph img`);if(n)n.onerror=()=>{n.parentNode.innerHTML=FIG}}
+function refreshFigCard(id){[...figAgg.keys()].filter(k=>k===id||refOf(k)===id).forEach(k=>{const el=document.querySelector(`.fcard[data-fid="${CSS.escape(k)}"]`),f=figAgg.get(k);if(!el||!f)return;el.outerHTML=figCardHTML(f);
+ const n=document.querySelector(`.fcard[data-fid="${CSS.escape(k)}"] .fph img`);if(n)n.onerror=()=>{n.parentNode.innerHTML=FIG}})}
 /* vai buscar aos poucos em que sets aparece cada minifigura (1 por segundo, guardado 30 dias) */
 let figQ=[],figQBusy=false;
 async function fetchFigSets(id){
@@ -673,14 +721,15 @@ function renderFigs(){
  let list=[...map.values()];
  if(q)list=list.filter(f=>(f.name+' '+f.id+' '+((figData[f.id]||{}).bl||'')).toLowerCase().includes(q));
  const nn=v=>parseInt(String(v).replace(/\D/g,''))||0;
- list.sort({name:(a,b)=>(a.name||'').localeCompare(b.name||'','pt'),qty:(a,b)=>b.have-a.have||(a.name||'').localeCompare(b.name||'','pt'),code:(a,b)=>nn(a.id)-nn(b.id)}[so]);
+ list.sort({name:(a,b)=>(a.name||'').localeCompare(b.name||'','pt'),qty:(a,b)=>b.have-a.have||(a.name||'').localeCompare(b.name||'','pt'),code:(a,b)=>nn(refOf(a.id))-nn(refOf(b.id))||String(a.id).localeCompare(String(b.id))}[so]);
  const pend=sets.filter(s=>owned(s)&&!Array.isArray(s.minifigs)&&normNum(s.num)).length;
  const bar=$('#figBar');bar.classList.toggle('hide',!pend);
  if(pend)$('#figBarT').textContent=`${pend} set${pend>1?'s':''} ainda sem lista de minifiguras.`+(key?'':' Primeiro põe a chave do Rebrickable nas Definições.');
  figAgg=new Map(list.map(f=>[f.id,f]));
- if(TEST)figPrefetch(list.map(f=>f.id));
+ const preIds=[...new Set(list.map(f=>refOf(f.id)))].filter(id=>/^fig-/i.test(id));
+ if(TEST)figPrefetch(preIds);
  $('#grid').innerHTML=list.map(figCardHTML).join('');
- if(!TEST)figPrefetch(list.map(f=>f.id));
+ if(!TEST)figPrefetch(preIds);
  const e=$('#empty');
  if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?'Nenhuma minifigura corresponde à procura.':'Ainda não há minifiguras. Procura os sets no Rebrickable, usa <b>Ir buscar minifiguras</b> ou toca em <b>+ Adicionar minifigura</b>.')+'</p>'}
  else e.classList.add('hide');
@@ -696,7 +745,7 @@ $('#btnFigAll').onclick=async()=>{
  const ids=new Set();const fromSet={};
  sets.filter(s=>Array.isArray(s.minifigs)).forEach(s=>s.minifigs.forEach(m=>{ids.add(m.id);if(!fromSet[m.id]||owned(s)&&!owned(fromSet[m.id].s))fromSet[m.id]={s,m}}));
  Object.keys(figData).forEach(id=>ids.add(id));
- const L=[...ids].filter(id=>/^fig-/i.test(id));
+ const L=[...new Set([...ids].map(refOf))].filter(id=>/^fig-/i.test(id));
  if(!L.length){flash('Não há minifiguras com referência Rebrickable para atualizar.','err');return}
  if(!await ask('Atualizar todas as minifiguras?',`Vou buscar ao Rebrickable os dados de ${L.length} minifigura${L.length>1?'s':''} (cerca de ${Math.ceil(L.length*2.3/60)} min). Podes parar a qualquer momento.`,'Atualizar'))return;
  figAllRun=true;figAllStop=false;btn.textContent='Parar';
@@ -710,14 +759,17 @@ $('#btnFigAll').onclick=async()=>{
    if(!TEST){for(let t=0;t<3;t++){try{det=await rbGet(`/lego/minifigs/${encodeURIComponent(id)}/`);break}catch(e){if(e.message==='rate'){await wait(6000);continue}throw e}}await wait(1100)}
    let list=null;if(TEST)list=DEMO_FIGSETS[id]||[];else for(let t=0;t<3;t++){try{list=await fetchFigSets(id);break}catch(e){if(e.message==='rate'){await wait(6000);continue}throw e}}
    if(TEST&&list){figSetsCache[id]={t:Date.now(),list}}
-   const o={...(figData[id]||{})},src=fromSet[id];
-   if(det){if(det.name)o.name=det.name;if(det.set_img_url)o.img=det.set_img_url;if(det.num_parts)o.parts=det.num_parts}
-   if(!o.name&&src)o.name=src.m.name||'';if(!o.img&&src&&src.m.img)o.img=src.m.img;
-   const a=fcAutoFromSets(id);['theme','sub','year'].forEach(k=>{if((o[k]==null||o[k]==='')&&a[k])o[k]=a[k]});
-   if(!o.dest)o.dest=src?(src.s.dest==='vend'?'vend':src.s.dest==='col'?'col':'ven'):'ven';
-   if(!o.estado)o.estado=src&&src.s.estado?src.s.estado:'usado';
-   if(!o.loose&&!src)o.loose=true;
-   o.updated=Date.now();figData[id]=o;saveFigs();ok++;
+   const src=fromSet[id],a=fcAutoFromSets(id);
+   const keys=Object.keys(figData).filter(k=>refOf(k)===id);if(!figData[id]&&src)keys.push(id);
+   keys.forEach(key=>{const o={...(figData[key]||{})},kSrc=key===id?src:null;
+    if(det){if(det.name)o.name=det.name;if(det.set_img_url)o.img=det.set_img_url;if(det.num_parts)o.parts=det.num_parts}
+    if(!o.name&&src)o.name=src.m.name||'';if(!o.img&&src&&src.m.img)o.img=src.m.img;
+    ['theme','sub','year'].forEach(k=>{if((o[k]==null||o[k]==='')&&a[k])o[k]=a[k]});
+    if(!o.dest)o.dest=kSrc?(kSrc.s.dest==='vend'?'vend':kSrc.s.dest==='col'?'col':'ven'):'ven';
+    if(!o.estado)o.estado=kSrc&&kSrc.s.estado?kSrc.s.estado:'usado';
+    if(!o.loose&&!kSrc)o.loose=true;
+    o.updated=Date.now();figData[key]=o});
+   saveFigs();ok++;
    if(tab==='figs')refreshFigCard(id);
   }catch(e){fail++;if(e.message==='key'){flash(RB_ERR.key,'err');break}}
   await wait(1100);
@@ -758,6 +810,97 @@ $('#figSets').addEventListener('click',e=>{const b=e.target.closest('.fset[data-
  hide('#ovFig');hide('#ovFigCard');openSet(b.dataset.id)});
 $('#figList').addEventListener('click',e=>{const b=e.target.closest('[data-fig]');if(b)openFigSets(b.dataset.fig)});
 
+/* ---------- Montra: slideshow de sets e minifiguras ---------- */
+const KMO='offsets.mont';
+const mLikes=new Map();let mList=[],mIdx=0,mOnRes=false,mOpt={kind:'set',dest:'ven',theme:'',ord:'rnd',price:true,...store.get(KMO,{})};
+function mItems(o){const out=[];
+ if(o.kind!=='fig'){const g=new Map();
+  sets.filter(s=>s.dest==='col'||s.dest==='ven').filter(s=>o.dest==='all'||s.dest===o.dest).forEach(s=>{
+   const est=estOf(s),k=s.int?'s|'+s.id:'s|'+normNum(s.num)+'|'+est+'|'+s.dest;
+   if(g.has(k)){const x=g.get(k);x.ids.push(s.id);if(!x.img&&s.img)x.img=s.img;if(x.price==null&&s.val!=null)x.price=s.val;return}
+   g.set(k,{k,kind:'set',num:normNum(s.num),name:s.name||'',img:s.img||'',est,dest:s.dest,int:s.int||'',theme:s.theme||'',price:s.val,ids:[s.id]})});
+  out.push(...g.values())}
+ if(o.kind!=='set'){const F=new Map();
+  sets.filter(owned).forEach(s=>(s.minifigs||[]).forEach(m=>{if(!F.has(m.id))F.set(m.id,{m,s,ds:new Set()});F.get(m.id).ds.add(s.dest)}));
+  Object.keys(figData).forEach(id=>{if(!F.has(id)&&figData[id].loose)F.set(id,{m:{id,name:figData[id].name,img:figData[id].img},s:null})}); // fichas de sets vendidos/apagados não entram
+  F.forEach(({m,s,ds},id)=>{const d=figData[id]||{};let dest=d.dest;
+   if(!dest){if(!ds||!ds.size)dest='ven';else if(o.dest!=='all'&&ds.has(o.dest))dest=o.dest;else dest=ds.has('ven')?'ven':'col'}
+   if(dest!=='col'&&dest!=='ven')return;if(o.dest!=='all'&&dest!==o.dest)return;
+   out.push({k:'f|'+id,kind:'fig',num:refOf(id),name:d.name||m.name||id,img:d.img||m.img||'',est:EST[d.estado]?d.estado:(s?estOf(s):'usado'),dest,int:d.int||'',theme:d.theme||(s&&s.theme)||'',price:d.val,ids:[id]})})}
+ return out}
+function mFilter(o){let L=mItems(o).filter(x=>x.img);if(o.theme)L=L.filter(x=>x.theme===o.theme);
+ const nn=v=>parseInt(String(v||'').replace(/\D/g,''))||0,byNum=(a,b)=>String(a.num).localeCompare(String(b.num),'pt',{numeric:true});
+ if(o.ord==='rnd'){for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}}
+ else if(o.ord==='int')L.sort((a,b)=>(!a.int)-(!b.int)||(a.kind>b.kind?1:a.kind<b.kind?-1:0)||nn(a.int)-nn(b.int)||byNum(a,b));
+ else if(o.ord==='num')L.sort((a,b)=>(a.kind===b.kind?0:a.kind==='set'?-1:1)||(a.kind==='fig'?nn(a.num)-nn(b.num):byNum(a,b)));
+ else L.sort((a,b)=>(!a.theme)-(!b.theme)||a.theme.localeCompare(b.theme,'pt')||byNum(a,b));
+ return L}
+function mSetupUI(){
+ $$('#ovMont .seg').forEach(g=>{const k=g.dataset.mk;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===mOpt[k])))});
+ const th=[...new Set(mItems({...mOpt,theme:''}).filter(x=>x.img).map(x=>x.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+ if(mOpt.theme&&!th.includes(mOpt.theme))mOpt.theme='';
+ $('#mTheme').innerHTML='<option value="">Todos os temas</option>'+th.map(t=>`<option${t===mOpt.theme?' selected':''}>${esc(t)}</option>`).join('');
+ $('#mPriceL').classList.toggle('hide',mOpt.dest!=='ven');$('#mPrice').checked=!!mOpt.price;
+ const n=mFilter(mOpt).length,ct=$('#mCountT');clearTimeout(mCtT);ct.classList.remove('mbig');
+ if(n)ct.textContent=n===1?'Vai aparecer 1 foto.':`Vão aparecer ${n} fotos.`;
+ else{ct.textContent='Não há nada para mostrar com estas escolhas.';ct.classList.add('mbig');mCtT=setTimeout(()=>{ct.textContent='';ct.classList.remove('mbig')},2000)}
+ $('#mGoBtn').disabled=!n}
+let mCtT=0;
+$$('#ovMont .seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mOpt[g.dataset.mk]=b.dataset.v;if(g.dataset.mk==='dest'&&b.dataset.v==='ven')mOpt.price=true;mSetupUI()}));
+$('#mTheme').addEventListener('change',()=>{mOpt.theme=$('#mTheme').value;mSetupUI()});
+$('#mPrice').addEventListener('change',()=>{mOpt.price=$('#mPrice').checked});
+$('#mGoBtn').onclick=()=>{store.set(KMO,mOpt);mList=mFilter(mOpt);if(!mList.length)return;hide('#ovMont');mIdx=0;$('#mont').classList.add('on');document.body.style.overflow='hidden';mShow()};
+function mOpen(){if(mOpt.dest==='ven')mOpt.price=true;mSetupUI();show('#ovMont')}
+function mTotal(){let t=0;mLikes.forEach(v=>t+=v);return t}
+function mShow(){const it=mList[mIdx];mOnRes=false;$('#mRes').classList.add('hide');$('#mStage').classList.remove('hide');$('#mHint').classList.remove('hide');
+ const c=$('#mCard');c.classList.remove('anim');c.style.transform='';c.style.opacity='';
+ $('#mImg').src=it.img||'';$('#mImg').style.display=it.img?'':'none';$('#mImg').onerror=()=>{$('#mImg').style.display='none';$('#mPh').classList.remove('hide')};$('#mPh').innerHTML=it.kind==='fig'?FIG:BRICK;$('#mPh').classList.toggle('hide',!!it.img);
+ const b=$('#mBadge');b.className='mbadge '+it.est;b.textContent={novo:'N',usado:'U',expo:'E'}[it.est]||'U';b.title=({novo:it.kind==='fig'?'Nova':'Novo (selado)',usado:it.kind==='fig'?'Usada':'Usado',expo:'Exposição'})[it.est]||'';
+ const pr=$('#mPriceT'),sp=mOpt.dest==='ven'&&mOpt.price&&it.price!=null&&it.price!=='';pr.classList.toggle('hide',!sp);if(sp)pr.textContent=eur(it.price);
+ const n=mLikes.get(it.k)||0;$('#mLk').textContent='♥ '+n;$('#mLk').classList.toggle('hide',!n);
+ $('#mCount').textContent=`${mIdx+1} / ${mList.length}`;const t=mTotal();$('#mTot').textContent=t?'♥ '+t:'';
+ const nx=mList[mIdx+1];if(nx&&nx.img){const im=new Image();im.src=nx.img}}
+function mExit(){$('#mont').classList.remove('on');if(!$$('.ov.on').length)document.body.style.overflow=''}
+function mClose(){if(!mOnRes&&mTotal())mResults();else mExit()}
+function mResults(){mOnRes=true;$('#mStage').classList.add('hide');$('#mHint').classList.add('hide');$('#mCount').textContent='Resultado';
+ const all=mList.reduce((m,x)=>(m.set(x.k,x),m),new Map());
+ const R=[...mLikes.entries()].filter(([k,v])=>v>0&&all.has(k)).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({...all.get(k),n:v}));
+ $('#mRes').innerHTML=`<h3>Os mais gostados</h3><p>${R.length?`${mTotal()} gosto${mTotal()!==1?'s':''} em ${R.length} foto${R.length!==1?'s':''}. Toca numa para abrir a ficha.`:'Ainda ninguém deu um gosto. Faz toque duplo numa foto para gostar.'}</p>`+
+  R.map((x,i)=>`<button type="button" class="mrow" data-${x.kind==='fig'?'fig':'id'}="${esc(x.ids[0])}"><span class="mpos">${i+1}</span><span class="mt${x.kind==='fig'?' fig':''}">${x.img?`<img src="${esc(x.img)}" alt="">`:(x.kind==='fig'?FIG:BRICK)}</span><span><b>${esc(x.kind==='fig'?(x.name||x.num):x.num.replace(/-1$/,''))}${x.int?' - nº'+esc(String(x.int).replace(/^M/i,x.kind==='fig'?'M':'')):''}</b><small>${esc(x.kind==='fig'?x.num:x.name)} · ${({novo:'Novo',usado:'Usado',expo:'Exposição'})[x.est]||''}${x.ids.length>1?' · '+x.ids.length+' exemplares':''}${x.dest==='ven'&&x.price!=null?' · '+eur(x.price):''}</small></span><span class="mn">♥ ${x.n}</span></button>`).join('')+
+  `<div class="macts"><button type="button" class="btn y" id="mAgain">Ver outra vez</button>${R.length?'<button type="button" class="btn" id="mClear">Limpar gostos</button>':''}<button type="button" class="btn p" id="mOut">Sair</button></div>`;
+ $('#mRes').classList.remove('hide');$('#mRes').scrollTop=0;$('#mTot').textContent=''}
+$('#mRes').addEventListener('click',e=>{
+ if(e.target.closest('#mAgain')){mList=mFilter(mOpt);mIdx=0;mShow();return}
+ if(e.target.closest('#mClear')){mLikes.clear();mResults();return}
+ if(e.target.closest('#mOut')){mExit();return}
+ const r=e.target.closest('.mrow[data-id]');if(r){mExit();openSet(r.dataset.id);return}
+ const f=e.target.closest('.mrow[data-fig]');if(f){mExit();openFigCard(f.dataset.fig)}});
+$('#btnMont').onclick=mOpen;$('#mClose').onclick=mClose;
+function mLike(){const it=mList[mIdx];if(!it)return;mLikes.set(it.k,(mLikes.get(it.k)||0)+1);
+ const h=$('#mHeart');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');
+ const n=mLikes.get(it.k);$('#mLk').textContent='♥ '+n;$('#mLk').classList.remove('hide');$('#mTot').textContent='♥ '+mTotal();
+ if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
+function mGo(d){const c=$('#mCard');
+ if(d>0&&mIdx>=mList.length-1){c.classList.add('anim');c.style.transform='translateX(-120%) rotate(-12deg)';c.style.opacity='0';setTimeout(mResults,250);return}
+ if(d<0&&mIdx===0){c.classList.add('anim');c.style.transform='';return}
+ c.classList.add('anim');c.style.transform=`translateX(${d>0?-120:120}%) rotate(${d>0?-12:12}deg)`;c.style.opacity='0';
+ setTimeout(()=>{mIdx+=d;mShow();c.style.transform=`translateX(${d>0?40:-40}%)`;c.style.opacity='0';requestAnimationFrame(()=>{c.classList.add('anim');c.style.transform='';c.style.opacity=''})},230)}
+(()=>{const st=$('#mStage'),c=$('#mCard');let sx=0,sy=0,dx=0,dy=0,down=false,lastTap=0,moved=false;
+ st.addEventListener('pointerdown',e=>{if(mOnRes)return;down=true;moved=false;sx=e.clientX;sy=e.clientY;dx=dy=0;c.classList.remove('anim');try{st.setPointerCapture(e.pointerId)}catch(_){}});
+ st.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-sx;dy=e.clientY-sy;if(Math.abs(dx)>8||Math.abs(dy)>8)moved=true;
+  if(dy>0&&Math.abs(dy)>Math.abs(dx))c.style.transform=`translateY(${dy}px) scale(${Math.max(.85,1-dy/1500)})`;else c.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`});
+ const end=()=>{if(!down)return;down=false;const W=st.clientWidth;
+  if(moved){
+   if(dy>110&&dy>Math.abs(dx)){c.classList.add('anim');c.style.transform='translateY(120%)';c.style.opacity='0';setTimeout(mClose,220);return}
+   if(Math.abs(dx)>Math.min(90,W*.22)){mGo(dx<0?1:-1);return}
+   c.classList.add('anim');c.style.transform='';return}
+  const now=Date.now();if(now-lastTap<320){lastTap=0;mLike()}else lastTap=now};
+ st.addEventListener('pointerup',end);st.addEventListener('pointercancel',()=>{down=false;c.classList.add('anim');c.style.transform=''});
+ document.addEventListener('keydown',e=>{if(!$('#mont').classList.contains('on'))return;
+  if(e.key==='ArrowRight'){e.stopPropagation();if(!mOnRes)mGo(1)}else if(e.key==='ArrowLeft'){e.stopPropagation();if(!mOnRes)mGo(-1)}
+  else if(e.key==='Escape'){e.stopImmediatePropagation();mClose()}else if((e.key===' '||e.key==='l')&&!mOnRes){e.preventDefault();mLike()}},true);
+})();
+
 /* ---------- imagem em ecrã inteiro ---------- */
 function zoomImg(src){if(!src)return;$('#imgFullI').src=src;$('#imgFull').classList.add('on')}
 $('#imgFull').addEventListener('click',()=>{$('#imgFull').classList.remove('on');$('#imgFullI').removeAttribute('src')});
@@ -768,6 +911,18 @@ const mInt=v=>{const n=parseInt(String(v||'').replace(/\D/g,''));return n?'M'+n:
 Object.values(figData).forEach(f=>{if(f.int&&!/^M/i.test(String(f.int)))f.int=mInt(f.int)});
 function nextFigInt(){let m=0;Object.values(figData).forEach(f=>{const x=parseInt(String(f.int||'').replace(/\D/g,''));if(x)m=Math.max(m,x)});return 'M'+(m+1)}
 const saveFigs=()=>{if(!store.set(KM,figData))toast('Não foi possível guardar neste navegador.')};
+// todas as fichas/exemplares que tens desta minifigura (soltas e nos teus sets)
+function figCopies(ref){const out=Object.keys(figData).filter(k=>refOf(k)===ref&&figData[k].dest!=='vend');
+ if(!figData[ref]&&sets.some(s=>owned(s)&&(s.minifigs||[]).some(m=>m.id===ref)))out.push(ref);return out}
+// set vendido: as minifiguras que só estavam nesse set passam a "Vendida"; se a venda for anulada, voltam ao que eram
+function figSyncSold(before,after){
+ const was=before&&before.dest==='vend',now=after&&after.dest==='vend';if(was===now)return;
+ const ids=new Set(((after||before).minifigs||[]).map(m=>m.id));let ch=0;
+ ids.forEach(id=>{const d=figData[id];if(!d||d.loose)return;
+  const elsewhere=sets.some(s=>s.id!==after.id&&owned(s)&&(s.minifigs||[]).some(m=>m.id===id));
+  if(now&&!elsewhere&&d.dest!=='vend'){d.autoVend=d.dest||'ven';d.dest='vend';if(!d.dateSold)d.dateSold=today();ch++}
+  else if(!now&&d.autoVend){d.dest=d.autoVend;delete d.autoVend;if(d.sold==null)d.dateSold='';ch++}});
+ if(ch)saveFigs()}
 let fcId=null,fcForm={},fcLocked=true;
 const FC={theme:'#fcTheme',sub:'#fcSub',year:'#fcYear',int:'#fcInt',loc:'#fcLoc',dateIn:'#fcDateIn',paid:'#fcPaid',val:'#fcVal',sold:'#fcSold',dateSold:'#fcDateSold'};
 const FCNUM=['year','int','paid','val','sold'];
@@ -791,16 +946,16 @@ function fcHead(id,name,img){
 }
 let fcNew=false;
 async function openFigCard(id){
- fcNew=!id;fcId=id||null;
- const info=id?figInfo(id):{id:'',name:'',img:''},agg=id?figAgg.get(id):null;
+ fcNew=!id;fcId=id||null;const ref=refOf(id);
+ const info=id?figInfo(ref):{id:'',name:'',img:''},agg=id?figAgg.get(id):null;
  const saved=id?(figData[id]||{}):{};
- fcHead(id,saved.name||info.name,saved.img||info.img);
+ fcHead(ref,saved.name||info.name,saved.img||info.img);
  $('#fcQty').textContent=agg&&!agg.loose?`Nos teus sets: ×${agg.have}${agg.miss?` (${agg.miss} em falta)`:''}`:(saved.loose?'Minifigura solta (fora de sets)':'');
- fcForm={dest:'ven',estado:'usado',...(id?fcAutoFromSets(id):{}),...saved};
+ fcForm={dest:'ven',estado:'usado',...(id?fcAutoFromSets(ref):{}),...saved};
  if(!fcForm.name)fcForm.name=info.name||'';if(!fcForm.img)fcForm.img=info.img||'';
  for(const[k,s]of Object.entries(FC))$(s).value=fcForm[k]??'';
  $('#fcInt').value=String(fcForm.int||'').replace(/\D/g,'');
- $('#fcNameIn').value=fcForm.name||'';$('#fcRbRef').value=id&&/^fig-/i.test(id)?id:(fcForm.rb||'');$('#fcBl').value=fcForm.bl||'';
+ $('#fcNameIn').value=fcForm.name||'';$('#fcRbRef').value=id&&/^fig-/i.test(ref)?ref:(fcForm.rb||'');$('#fcBl').value=fcForm.bl||'';
  fcSeg('dest',fcForm.dest);fcSeg('estado',fcForm.estado);fcRenderStars();$('#fcIntMsg').textContent='';
  $('#fcLookBox').classList.toggle('hide',!fcNew);$('#fcChoices').innerHTML='';$('#fcRefIn').value='';
  $('#fcParts').disabled=$('#fcSets').disabled=fcNew;
@@ -808,26 +963,26 @@ async function openFigCard(id){
  if(fcNew){$('#fcTitle').textContent='Nova minifigura';$('#fcInt').placeholder=nextFigInt().slice(1)}
  else $('#fcInt').placeholder='';
  $('#fcDel').classList.toggle('hide',fcNew||!saved.loose||fcLocked);
- fcSetsStrip(fcNew?null:id);show('#ovFigCard');
+ fcSetsStrip(fcNew?null:ref);show('#ovFigCard');
  if(fcNew){setTimeout(()=>$('#fcRefIn').focus(),50);return}
  // se ainda não sabemos o tema/ano, vai buscar em que sets aparece
- if(!saved.year&&!saved.theme&&/^fig-/i.test(id)&&!(figSetsCache[id]&&figSetsCache[id].list&&figSetsCache[id].list.length)){
-  try{await fetchFigSets(id);if(fcId!==id)return;const a=fcAutoFromSets(id);
+ if(!saved.year&&!saved.theme&&/^fig-/i.test(ref)&&!(figSetsCache[ref]&&figSetsCache[ref].list&&figSetsCache[ref].list.length)){
+  try{await fetchFigSets(ref);if(fcId!==id)return;const a=fcAutoFromSets(ref);
    ['theme','sub','year'].forEach(k=>{if(!$(FC[k]).value&&a[k])$(FC[k]).value=a[k]})}catch(e){}
  }
- if(/^fig-/i.test(id)&&!(figSetsCache[id]&&figSetsCache[id].list)){try{await fetchFigSets(id)}catch(e){}}
- if(fcId===id)fcSetsStrip(id);
+ if(/^fig-/i.test(ref)&&!(figSetsCache[ref]&&figSetsCache[ref].list)){try{await fetchFigSets(ref)}catch(e){}}
+ if(fcId===id)fcSetsStrip(ref);
 }
 /* procurar na NET (Rebrickable) */
 async function fcApply(fig){
  // fig: {set_num,name,set_img_url,num_parts}
  const id=fig.set_num;$('#fcRbRef').value=id;$('#fcNameIn').value=fig.name||'';fcForm.img=fig.set_img_url||'';fcForm.parts=fig.num_parts||null;
  fcHead(id,fig.name,fcForm.img);$('#fcChoices').innerHTML='';
- if(figData[id]&&!figData[id].loose){flash('Esta minifigura já tem ficha. Abri-a.','ok');openFigCard(id);return}
+ const nHave=figCopies(id).length;if(nHave){$('#fcInt').value='';$('#fcInt').placeholder=nextFigInt().slice(1);flash(`Já tens ${nHave===1?'uma ficha':nHave+' fichas'} desta minifigura. Esta fica como mais um exemplar, com outro nº interno.`,'ok')}
  try{await fetchFigSets(id);const a=fcAutoFromSets(id);['theme','sub','year'].forEach(k=>{if(!$(FC[k]).value&&a[k])$(FC[k]).value=a[k]})}catch(e){}
  fcSetsStrip(id);
  $('#fcParts').disabled=$('#fcSets').disabled=false;fcId=id;
- flash('Dados preenchidos a partir do Rebrickable.','ok');
+ if(!nHave)flash('Dados preenchidos a partir do Rebrickable.','ok');
 }
 $('#fcFind').onclick=async()=>{
  const q=$('#fcRefIn').value.trim();if(!q){$('#fcRefIn').focus();return}
@@ -866,20 +1021,26 @@ $('#fFig').addEventListener('submit',e=>{
   id=rb||(o.bl?'bl-'+o.bl:'');
   if(!id&&!o.name){flash('Escreve pelo menos o nome ou uma referência.','err');$('#fcRefIn').focus();return}
   if(!id)id='m-'+Date.now().toString(36);
-  if(figData[id]&&!figData[id].loose){flash('Esta minifigura já tem ficha.','err');return}
-  o.loose=!sets.some(s=>(s.minifigs||[]).some(m=>m.id===id));o.created=Date.now();
+  const inSets=sets.some(s=>owned(s)&&(s.minifigs||[]).some(m=>m.id===id));
+  if(figData[id]||inSets){
+   // já tens esta minifigura: fica como mais um exemplar solto, com chave própria e outro nº interno
+   let n=2;while(figData[id+'~'+n])n++;id=id+'~'+n;
+   if(!$('#fcInt').value.trim())o.int=nextFigInt();
+  }
+  o.loose=true;
+  o.created=Date.now();
  }
  if(o.int){const df=Object.entries(figData).find(([k,f])=>k!==id&&f.int===o.int);
   if(df){$('#fcIntMsg').textContent=`O número ${o.int} já está atribuído à minifigura ${df[1].name||df[0]}.`;$('#fcInt').focus();return}}
  if(o.sold!=null&&+o.sold>0)o.dest='vend';
  if(!o.dateIn)o.dateIn=today();
  if(o.dest==='vend'&&!o.dateSold)o.dateSold=today();
- if(!o.name)o.name=figInfo(id).name||'';o.updated=Date.now();
+ if(!o.name)o.name=figInfo(refOf(id)).name||'';o.updated=Date.now();
  figData[id]=o;saveFigs();hide('#ovFigCard');
  if(tab==='figs'){if(fcNew)render();else refreshFigCard(id)}else render();
  if(fcNew)flash('Minifigura adicionada.','ok');
 });
-$('#fcSets').onclick=$('#fcSetsBox').onclick=()=>openFigSets(fcId);
+$('#fcSets').onclick=$('#fcSetsBox').onclick=()=>openFigSets(refOf(fcId));
 function fcSetsStrip(id){const b=$('#fcSetsBox'),c=id&&figSetsCache[id],L=(c&&c.list)||[];
  if(!L.length){b.classList.add('hide');return}
  const ownSet=new Set(sets.filter(owned).map(s=>normNum(s.num))),own=L.filter(x=>ownSet.has(normNum(x.num))).length;
@@ -887,7 +1048,7 @@ function fcSetsStrip(id){const b=$('#fcSetsBox'),c=id&&figSetsCache[id],L=(c&&c.
 // peças da minifigura (só para ver)
 const figPartsCache={};
 $('#fcParts').onclick=async()=>{
- const id=fcId;pEdit=false;pWork=new Map();pInv=[];
+ const id=refOf(fcId);pEdit=false;pWork=new Map();pInv=[];
  $('#partsTitle').textContent='Peças da minifigura · '+id;$('#partsDone').classList.add('hide');$('#partsCancel').textContent='Fechar';$('#partsTopActs').classList.add('hide');
  $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
@@ -1041,8 +1202,9 @@ function saveForm(){
  if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.sale=null;
  if(o.dest!=='ven'&&o.dest!=='vend')o.cons=null;
  o.updated=Date.now();
+ const before=editId?sets.find(s=>s.id===editId):null;
  if(editId){sets=sets.map(s=>s.id===editId?o:s)}else{o.id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.created=Date.now();sets.push(o)}
- save();render();return o;
+ save();if(typeof figSyncSold==='function')figSyncSold(before,o);render();return o;
 }
 $('#iInt').addEventListener('input',()=>{$('#intMsg').textContent=''});
 $('#fSet').addEventListener('submit',e=>{e.preventDefault();if(locked)return;if(saveForm())hide('#ovSet')});
@@ -1523,6 +1685,7 @@ if(!TEST){
   if(leaving)return;
   armed=false;
   if($('#imgFull').classList.contains('on')){$('#imgFull').click();arm();return}
+  if($('#mont').classList.contains('on')){mClose();arm();return}
   const o=$$('.ov.on').pop();
   if(o){if(o.id==='ovAsk')$('#askNo').click();else hide('#'+o.id);arm();return}
   arm();
