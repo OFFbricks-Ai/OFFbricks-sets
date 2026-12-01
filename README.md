@@ -101,3 +101,14 @@ As escolhas ficam guardadas para a vez seguinte.
 - "N exemplares" e a caixa de exemplares deixam de contar os sets vendidos.
 - Procurar na NET já não apaga o subtema quando o Rebrickable falha.
 - Botão temporário no separador Todos: "Repor temas e subtemas" (preenche só o que está vazio, a partir do Rebrickable).
+
+## V7.12
+- Fichas de minifiguras de sets só gravam destino, estado, tema, subtema e ano quando são diferentes dos do set; assim continuam a seguir o set. As fichas antigas iguais ao set são "soltas" automaticamente ao abrir.
+
+## V7.13
+- Quadro Minifiguras: Nos sets / Soltas – coleção / Soltas – para venda / Total.
+- As minifiguras soltas contam nos valores (investido, atual, para venda; e no separador Vendidos). As dos sets não têm valor próprio.
+- Montra: minifiguras de um set mostram o preço do set ("No set 6086 · 150 €"), a não ser que a ficha tenha valor próprio.
+
+## V7.14
+- Botão temporário no separador Todos: "Verificar Vendido por". Mostra os sets por vender com "Vendido por" preenchido (do tempo do "Preço de venda") e deixa escolher: passar para Valor venda, foi vendido, apagar o valor ou abrir a ficha.
