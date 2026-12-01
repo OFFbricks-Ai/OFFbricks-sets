@@ -4,7 +4,7 @@
 
 const ORIGENS = ['https://offbricks-ai.github.io'];
 const METODOS = ['getSets', 'checkKey'];
-const CACHE_DIAS = 30; // as respostas de getSets ficam guardadas para poupar pesquisas
+const CACHE_DIAS = 7; // as respostas de getSets ficam guardadas 7 dias para poupar pesquisas
 
 export default {
   async fetch(request, env, ctx) {
@@ -42,7 +42,8 @@ export default {
     // Cache só para getSets (a chave não entra na chave da cache)
     const cache = caches.default;
     const chaveCache = new Request('https://cache.offsets/' + metodo + '?' + (url.searchParams.get('params') || ''));
-    if (metodo === 'getSets') {
+    // fresh=1 (Procurar na NET dentro da ficha): vai sempre ao Brickset, sem usar a cópia guardada
+    if (metodo === 'getSets' && url.searchParams.get('fresh') !== '1') {
       const hit = await cache.match(chaveCache);
       if (hit) return new Response(hit.body, { status: 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     }

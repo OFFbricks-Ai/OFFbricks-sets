@@ -64,6 +64,8 @@ O botão "OFFcolours" no topo abre `cores.html`: lista de todas as cores LEGO (v
 Ao mudar a app, atualizar o número em quatro sítios: `VERSION` no `index.html`, a versão no rodapé de `spares.html` e de `cores.html`, `CACHE` no `sw.js` e `version.json`.
 A app avisa quando há versão nova e propõe atualizar.
 
+Numeração (a partir da V7.2.3): **V grande.média.pequena**. Mudanças grandes sobem o primeiro número (V8.0.0), médias o segundo (V7.3.0) e pequenas o terceiro (V7.2.4). A V7.23 passou a chamar-se V7.2.3.
+
 ## Cópias de segurança
 Definições → Exportar (JSON) para guardar; Importar JSON para repor ou passar para outro dispositivo. Também exporta CSV para Excel.
 
@@ -112,3 +114,57 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.14
 - Botão temporário no separador Todos: "Verificar Vendido por". Mostra os sets por vender com "Vendido por" preenchido (do tempo do "Preço de venda") e deixa escolher: passar para Valor venda, foi vendido, apagar o valor ou abrir a ficha.
+
+## V7.15
+- Vender uma minifigura que veio num set: o set passa a incompleto, a minifigura aparece como "vendida" na ficha do set e deixa de contar. O set fica com o aviso "Rever valor de venda" até guardares a ficha do set.
+- Anular a venda: o set volta a completo se não lhe faltar mais nada; também pede para rever o valor.
+
+## V7.16
+- Vender à parte uma minifigura de um set: no set fica "em falta" (e marcada "vendida" na lista), o set passa a incompleto e pede para rever o valor. A ficha da minifigura passa a registo de venda (solta, vendida, com o nº do set) e conta nos Vendidos.
+- Anular a venda: a minifigura volta ao set. Recuperar a minifigura: na ficha do set, pôr "Tem"; o set volta a completo e pede para confirmar o valor.
+
+## V7.17
+- Apagar um set com minifiguras com ficha: pergunta se fica com as minifiguras como soltas (com os dados todos) ou se apaga tudo. Os registos de vendas antigas ficam sempre.
+- Ao abrir, as fichas esquecidas de sets já apagados são limpas.
+
+## V7.18
+- Aviso vermelho no topo quando a memória do navegador passa ~4 MB (de ~5 MB, partilhados por todas as apps em offbricks-ai.github.io), com botão para exportar a cópia JSON.
+- Se não for possível guardar, o aviso aparece logo (antes só se via nas Definições).
+- Definições: mostra a memória usada.
+
+## V7.19
+- Retirados os botões temporários (Atualizar todas as minifiguras, Repor temas e subtemas, Verificar "Vendido por").
+
+## V7.20
+- O nº interno dos sets aparece sempre como "6086 - nº2" (Peças em falta, exemplares, "Também aparece em", avisos).
+
+## V7.21
+- O ficheiro CSV (Excel) passa a levar também as minifiguras (uma linha por exemplar, dos sets e soltas), numa secção "MINIFIGURAS" a seguir aos sets.
+
+## V7.22
+- "Apagar tudo" ao eliminar um set: segunda confirmação em que é preciso escrever APAGAR.
+- Procurar na NET: se a resposta chegar depois de mudares de ficha, é ignorada (não vai parar ao set errado).
+- Cache das fotos limitada a 1500 (apaga as mais antigas).
+- Pede ao navegador armazenamento persistente e lembra de exportar a cópia JSON de 30 em 30 dias.
+- Brickset: o worker guarda as respostas 7 dias (antes 30) e o Procurar na NET da ficha vai sempre buscar dados frescos (fresh=1). É preciso atualizar o código do worker na Cloudflare.
+
+## V7.23
+- Importar JSON: duas confirmações, a segunda a escrever IMPORTAR (V7.2.4).
+
+## V7.2.3
+- Nova numeração das versões: grande.média.pequena (antes V7.23).
+
+## V7.2.4
+- Importar JSON: a palavra a escrever passa a ser IMPORTAR.
+
+## V7.2.5
+- "Última cópia" nas Definições mostra só cópias verdadeiras (exportar ou copiar dados). O "Mais tarde" do lembrete passa a ser guardado à parte.
+
+## V7.2.6
+- Anular a venda de uma minifigura que não pode voltar ao set (set vendido, apagado, ou já recuperada): a app explica porquê e pergunta se fica como minifigura solta (com nº M se for para venda) ou se continua vendida.
+
+## V7.2.7
+- "Completo": a app lembra-se de quem marcou o set como incompleto (compAuto). Se foi a app, volta a completo sozinha quando já não falta nada; se foste tu (ou não se sabe, nos sets antigos), pergunta antes.
+
+## V7.2.8
+- Miniaturas dos sets nas Minifiguras: se a foto não carregar, aparece o tijolo vermelho (antes ficava o ícone de imagem partida).
