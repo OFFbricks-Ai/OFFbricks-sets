@@ -28,6 +28,9 @@ O intermediário só aceita pedidos de `https://offbricks-ai.github.io` (linha `
 ## Minifiguras
 Ao procurar um set no Rebrickable, a app guarda a lista das minifiguras. Na ficha pode marcar-se as que faltam. O separador Minifiguras mostra todas as minifiguras da coleção, com a quantidade e os sets de onde vêm. Para os sets registados antes, usar "Ir buscar minifiguras" (no separador Minifiguras ou nas Definições).
 
+## Ficha da minifigura
+No separador Minifiguras, tocar no nome ou na referência abre a ficha da minifigura (bloqueada até tocar em Editar): tema, subtema e ano (preenchidos a partir dos sets onde aparece), peças da minifigura, destino (Coleção / Para venda / Vendida), estado, nº interno opcional (a mesma numeração dos sets, sem repetir), localização, preço de compra, valor atual, "Vendida por" e datas. Sem data de aquisição fica a de hoje; a data de venda fica a de hoje ao preencher "Vendida por" ou escolher "Vendida". Tocar na imagem mostra-a em ecrã inteiro. Quando a minifigura só aparece em 1 ou 2 sets, os sets aparecem em caixas lado a lado; com mais, aparece "Também aparece em…". As fichas das minifiguras entram na cópia de segurança (JSON).
+
 ## Peças em falta
 Na ficha de cada set, "Ver peças do set" mostra o inventário do Rebrickable. Em Editar, "Marcar peças em falta" permite indicar quantas faltam de cada peça (as sobresselentes ficam de fora). Ao marcar peças em falta, o set passa a "Completo: Não".
 
@@ -49,8 +52,8 @@ Definições → Atualização gradual do Brickset: com a opção ativa, sempre 
 ## OFFspares (dentro do OFFsets)
 O botão "OFFspares" no topo abre a página `spares.html`: descobrir de que set vêm peças extra a partir de uma foto (Brickognize + Rebrickable) e ver as peças extra de um set. Usa a chave do Rebrickable das Definições do OFFsets e não altera nada na coleção; só mostra "Tens este set!" quando um set encontrado já está registado. "← OFFsets" volta à app.
 
-## Cores LEGO
-O botão "Cores" no topo abre `cores.html`: lista de todas as cores LEGO (vinda do Rebrickable, guardada 30 dias no telemóvel), com amostra, nome BrickLink/Rebrickable em destaque, nome oficial LEGO e número, nome em português e código hexadecimal. Tem pesquisa, filtro (sólidas, transparentes, metálicas/especiais) e ordenação; tocar numa cor copia o código. Usa a chave do Rebrickable do OFFsets.
+## OFFcolours (cores LEGO)
+O botão "OFFcolours" no topo abre `cores.html`: lista de todas as cores LEGO (vinda do Rebrickable, guardada 30 dias no telemóvel), com amostra, nome BrickLink/Rebrickable em destaque, nome oficial LEGO e número, nome em português e código hexadecimal. Tem pesquisa, filtro (sólidas, transparentes, metálicas/especiais) e ordenação; tocar numa cor copia o código. Usa a chave do Rebrickable do OFFsets.
 
 "Identificar cor pela câmara": modo **Ao vivo** (aponta-se a mira à peça, com flash se o telemóvel o permitir, e a app mostra a cor LEGO mais parecida e duas alternativas) e modo **Fotografia** (tira-se uma foto e toca-se em cada peça). "Calibrar com branco" (apontar a uma folha ou peça branca) corrige a luz e melhora bastante o resultado. Por omissão só compara com cores sólidas comuns; há opções para incluir transparentes e acabamentos especiais. A câmara precisa de autorização do navegador.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cores LEGO · OFFsets</title>
+<title>OFFcolours · OFFsets</title>
 <meta name="theme-color" content="#D01012">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -81,12 +81,23 @@ footer .ver{font-size:12px}
 .copts label{display:flex;gap:8px;align-items:center;min-height:36px}.copts input{width:20px;height:20px;accent-color:#0055BF}
 .calst{font-size:12px;color:var(--mute)}
 @media(max-width:520px){.row{grid-template-columns:48px minmax(0,1fr)}.sw{width:48px;height:48px}.hex{grid-column:2;justify-self:start}}
+
+/* ---- mesmo aspeto do OFFsets ---- */
+.top{background:#FFCF00;color:#1b1b1b;padding:18px max(4vw,14px) 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-start;
+ background-image:radial-gradient(circle at 12px 12px,rgba(0,0,0,.07) 7px,transparent 8px);background-size:28px 28px}
+.top .logo{height:50px;width:auto;flex:none}
+.top h1{font:700 30px Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;color:#1b1b1b}
+.top p{margin:2px 0 0;font-size:14px;font-weight:700;opacity:.75;max-width:60ch;color:#1b1b1b}
+.top .back{flex:none;height:44px;min-height:44px;border-radius:12px;background:rgba(0,0,0,.1);color:#1b1b1b;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap;align-self:center}
+@media(max-width:560px){.top h1{font-size:25px}.top>div{flex:1 1 calc(100% - 72px)!important}.top .back{order:3;margin-left:62px}}
+footer .pw{margin-left:auto!important;margin-right:0!important}
 </style>
 </head>
 <body>
 <header class="top">
+ <img class="logo" src="logo-off.png" alt="">
+ <div style="flex:1"><h1>OFFcolours</h1><p>Todas as cores LEGO, com o nome BrickLink, o nome LEGO, o nome em português e o código hexadecimal. Toca numa cor para copiar o código.</p></div>
  <a class="back" id="backBtn" href="./" aria-label="Voltar ao OFFsets">← OFFsets</a>
- <div style="flex:1"><h1>Cores LEGO</h1><p>Todas as cores, com o nome BrickLink, o nome LEGO, o nome em português e o código hexadecimal. Toca numa cor para copiar o código.</p></div>
 </header>
 
 <main class="wrap">
@@ -137,7 +148,7 @@ footer .ver{font-size:12px}
 </div>
 
 <footer>
- <span class="ver" id="ver">Versão V5.5</span>
+ <span class="ver" id="ver">Versão V6.2</span>
  <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="Off Bricks"></picture></span>
 </footer>
 
