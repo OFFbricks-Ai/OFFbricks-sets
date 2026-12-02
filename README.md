@@ -168,3 +168,20 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.2.8
 - Miniaturas dos sets nas Minifiguras: se a foto não carregar, aparece o tijolo vermelho (antes ficava o ícone de imagem partida).
+
+## V7.3.0 – Catálogo para clientes
+- No separador Para venda: "📤 Criar catálogo". Gera um link para catalogo.html com os sets para venda (número, nome, tema, preço, peças, estado/conservação, caixa, instruções, completo e foto). Os dados vão comprimidos dentro do link (depois do #): não há servidor e quem abre não vê o resto da coleção.
+- Opções: título, texto, WhatsApp (botão "Tenho interesse" em cada set), tema, novos/usados/exposição, mostrar preços.
+- catalogo.html tem de ir para o GitHub junto com os outros ficheiros.
+
+## V7.3.1
+- Catálogo: botão "Descarregar ficheiro HTML" cria um único ficheiro .html com os sets já desenhados (abre em qualquer navegador, mesmo sem JavaScript; as fotos vêm do Rebrickable). Pode ser enviado como documento.
+
+## V7.3.2
+- Set novo: destino e estado começam por escolher (o destino é obrigatório). Coleção = Exposição (fixo, sem outras opções). Para venda = Novo (selado) ou Usado, obrigatório escolher. Os sets de coleção antigos com outro estado passam a Exposição quando forem guardados.
+- O botão tocado logo a seguir a escrever o número do set já não "foge".
+
+## V7.3.3
+- OFFcolours: o nome BrickLink é sempre o principal (sem nome BrickLink, usa o nome Rebrickable, que segue o BrickLink); o nome LEGO e o português ficam por baixo.
+- "Novo (selado)" passa a "Novo".
+- Sets para venda (novos ou usados) têm sempre de ter nº interno.

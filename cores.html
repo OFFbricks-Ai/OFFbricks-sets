@@ -148,7 +148,7 @@ footer .pw{margin-left:auto!important;margin-right:0!important}
 </div>
 
 <footer>
- <span class="ver" id="ver">Versão V7.2.8</span>
+ <span class="ver" id="ver">Versão V7.3.3</span>
  <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="Off Bricks"></picture></span>
 </footer>
 
@@ -260,7 +260,7 @@ const hue=hex=>{const n=parseInt(hex,16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n
  let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;const deg=((h*60)+360)%360;return deg>345?deg-360:deg};
 function render(){
  const q=$('#q').value.trim().toLowerCase(),k=$('#kind').value,so=$('#sort').value;
- let L=colors.map(c=>{const pt=ptName(c.name),bl=c.bl===undefined?c.name:c.bl;const src=bl?'bl':c.legoName?'lego':'pt';return {...c,pt,src,title:src==='bl'?bl:src==='lego'?c.legoName:pt}});
+ let L=colors.map(c=>{const pt=ptName(c.name),bl=c.bl||c.name;return {...c,pt,src:'bl',title:bl}}); // o nome BrickLink é sempre o principal (sem nome BrickLink, usa o do Rebrickable, que segue o BrickLink)
  if(k==='trans')L=L.filter(c=>c.trans);else if(k==='spec')L=L.filter(c=>!c.trans&&isSpec(c));else if(k==='solid')L=L.filter(c=>!c.trans&&!isSpec(c));
  if(q){const qq=q.replace(/^#/,'');L=L.filter(c=>[c.title,c.pt,c.name,c.legoName,c.rgb,c.lego,c.id].join(' ').toLowerCase().includes(qq))}
  const cmp={bl:(a,b)=>a.title.localeCompare(b.title,'en'),pt:(a,b)=>a.pt.localeCompare(b.pt,'pt'),lg:(a,b)=>(a.legoName||a.name).localeCompare(b.legoName||b.name,'en'),hue:(a,b)=>hue(a.rgb)-hue(b.rgb),num:(a,b)=>(a.lego??1e9)-(b.lego??1e9)}[so];
@@ -268,8 +268,8 @@ function render(){
  if(colors.length&&!TEST){$('#msg').className='msg';$('#msg').textContent=`${L.length} de ${colors.length} cores.`}
  $('#list').innerHTML=L.map(c=>`<button type="button" class="row" data-hex="#${esc(c.rgb)}"><span class="sw"><i style="background:#${esc(c.rgb)}${c.trans?';opacity:.65':''}"></i></span>
   <span><span class="pt">${esc(c.title)}${c.trans&&!/trans/i.test(c.title)?'<span class="chip">transparente</span>':''}</span>
-  ${c.src!=='lego'&&c.legoName?`<span class="lg">LEGO: ${esc(c.legoName)}${c.lego!=null?' · nº '+esc(c.lego):''}</span>`:c.src==='lego'&&c.lego!=null?`<span class="lg">LEGO nº ${esc(c.lego)} · sem nome BrickLink</span>`:''}
-  ${c.src!=='pt'?`<span class="alt">Português: ${esc(c.pt)}</span>`:'<span class="alt">Sem nome BrickLink nem LEGO</span>'}</span>
+  ${c.legoName?`<span class="lg">LEGO: ${esc(c.legoName)}${c.lego!=null?' · nº '+esc(c.lego):''}</span>`:c.lego!=null?`<span class="lg">LEGO nº ${esc(c.lego)}</span>`:''}
+  <span class="alt">Português: ${esc(c.pt)}</span></span>
   <span class="hex">#${esc(String(c.rgb).toUpperCase())}</span></button>`).join('')||'<p class="msg">Nenhuma cor corresponde à procura.</p>';
 }
 ['#q','#kind','#sort'].forEach(s=>$(s).addEventListener('input',render));
@@ -298,7 +298,7 @@ let cand=[];
 function buildCand(){
  const T=$('#optTrans').checked,S=$('#optSpec').checked;
  cand=colors.filter(c=>/^[0-9a-f]{6}$/i.test(c.rgb||'')&&(T||!c.trans)&&(S||!EXOTIC.test(c.name))).map(c=>{const n=parseInt(c.rgb,16);
-  const bl=c.bl===undefined?c.name:c.bl;return {...c,title:bl||c.legoName||ptName(c.name),pt:ptName(c.name),lab:lab(n>>16&255,n>>8&255,n&255)}});
+  const bl=c.bl||c.name;return {...c,title:bl,pt:ptName(c.name),lab:lab(n>>16&255,n>>8&255,n&255)}});
 }
 ['#optTrans','#optSpec'].forEach(s=>$(s).addEventListener('change',()=>{buildCand();if(lastRGB)showLive(lastRGB);renderPicks()}));
 let gain=(()=>{const g=ls.get('cores.wb',null);return Array.isArray(g)&&g.length===3?g:[1,1,1]})();

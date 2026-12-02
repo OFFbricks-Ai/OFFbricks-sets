@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo Lego</title>
+<meta name="description" content="Sets Lego à venda">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--y:#FFCF00;--r:#D01012;--b:#0055BF;--ink:#1b1b1b;--mute:#666;--line:#e7e1d3;--bg:#faf7ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:var(--y);padding:16px 16px 14px;background-image:radial-gradient(circle at 10px 10px,rgba(0,0,0,.06) 6px,transparent 7px);background-size:24px 24px}
+.hd{max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:24px;line-height:1.15}
+.sub{margin-top:4px;font-weight:600;white-space:pre-line}
+.bar{max-width:1100px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.bar input{flex:1 1 100%}.bar select{flex:1 1 120px;min-width:0}
+.bar input,.bar select{min-height:42px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;background:#fff}
+.cnt{max-width:1100px;margin:8px auto 0;padding:0 16px;color:var(--mute);font-size:13px}
+main{max-width:1100px;margin:10px auto;padding:0 12px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+@media(max-width:560px){main{grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 16px}.bd{padding:8px 9px 10px;gap:4px}.nm{font-size:14px}.pr{font-size:17px}.ln{flex-wrap:wrap;gap:0 6px}.chip{font-size:11px;padding:2px 7px}.wa{font-size:13px;padding:8px 4px}.ph .st{font-size:11px;padding:1px 6px}.stars{font-size:12px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;cursor:zoom-in;border-bottom:1px solid var(--line)}
+.ph img{max-width:92%;max-height:92%;object-fit:contain}
+.ph .no{position:absolute;left:8px;top:8px;background:var(--r);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px}
+.ph .st{position:absolute;right:8px;top:8px;background:#1f9d55;color:#fff;font-weight:700;font-size:12px;border-radius:8px;padding:2px 8px}
+.ph .st.u{background:#e07b00}.ph .st.e{background:#6a3da8}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{font-weight:800;font-size:16px;line-height:1.2}
+.th{color:var(--mute);font-size:13px}
+.ln{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pr{font-size:20px;font-weight:800;color:var(--r)}
+.pc{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#e9f6ee;color:#1d6b3c}
+.chip.no{background:#f3f3f3;color:#888;text-decoration:line-through}
+.stars{color:#f5b301;letter-spacing:1px;font-size:14px}
+.ref{font-size:12px;color:var(--mute)}
+.wa{margin-top:auto;display:block;text-align:center;background:#25D366;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:9px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:10px 10px 24px}
+footer img{height:26px;vertical-align:middle;margin-left:4px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-width:96vw;max-height:92vh;background:#fff;border-radius:12px}
+</style></head><body>
+<header><div class="hd"><h1 id="tt">Catálogo Lego</h1><div class="sub" id="ct"></div></div></header>
+<div class="bar"><input id="q" type="search" placeholder="Procurar por nome, número ou tema" aria-label="Procurar"><select id="th" aria-label="Tema"><option value="">Todos os temas</option></select><select id="so" aria-label="Ordenar"><option value="num">Número</option><option value="pa">Preço: mais baratos</option><option value="pd">Preço: mais caros</option><option value="nm">Nome</option></select></div>
+<div class="cnt" id="cnt"></div>
+<main id="g"></main>
+<footer id="ft">Catálogo criado com OFFsets · Powered by <img src="logo-offbricks.png" alt="Off Bricks" onerror="this.remove()"></footer>
+<div class="zoom" id="zm"><img alt=""></div>
+<script>
+// Catálogo OFFsets: os dados vêm todos no próprio link (depois do #), comprimidos. Não usa servidor nem guarda nada.
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>v==null||v===''?'':(+v).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+const RB='https://cdn.rebrickable.com/media/';
+async function decode(h){
+ const k=h.slice(0,1),b=h.slice(1).replace(/-/g,'+').replace(/_/g,'/');const bin=Uint8Array.from(atob(b+'==='.slice((b.length+3)%4)),c=>c.charCodeAt(0));
+ if(k==='z'){const s=new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(s).text())}
+ return JSON.parse(new TextDecoder().decode(bin))}
+let D=null,L=[];
+function imgOf(x){const i=x[10];if(i==null||i==='')return RB+'sets/'+x[0]+'.jpg';return /^https?:/.test(i)?i:RB+i}
+function card(x){
+ // x: [num, nome, tema, preço, peças, caixa, instruções, completo, estado, conservação, imagem, ref]
+ const num=String(x[0]).replace(/-1$/,''),est=x[8],yn=(v,t)=>v==null?'':`<span class="chip${v?'':' no'}">${t}</span>`;
+ const stT={novo:['Novo',''],usado:['Usado','u'],expo:['Exposição','e']}[est]||['',''];
+ const wa=D.w?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${D.w}?text=${encodeURIComponent(`Olá! Tenho interesse no set ${num} ${x[1]}${x[11]?' (ref. '+x[11]+')':''}${x[3]!=null?' – '+eur(x[3]):''}.`)}">💬 Tenho interesse</a>`:'';
+ return `<div class="card"><div class="ph" data-z="${esc(imgOf(x))}"><img src="${esc(imgOf(x))}" alt="${esc(num)}" loading="lazy" onerror="this.style.display='none'"><span class="no">${esc(num)}</span>${stT[0]?`<span class="st ${stT[1]}">${stT[0]}</span>`:''}</div>
+ <div class="bd"><div class="nm">${esc(x[1])}</div><div class="th">${esc(x[2]||'')}${x[11]?` · <span class="ref">Ref. ${esc(x[11])}</span>`:''}</div>
+ <div class="ln"><span class="pr">${D.p&&x[3]!=null?eur(x[3]):(D.p?'Preço sob consulta':'')}</span><span class="pc">${x[4]?(+x[4]).toLocaleString('pt-PT')+' peças':''}</span></div>
+ ${x[9]?`<div><span class="stars" title="Estado de conservação ${x[9]}/5">${'★'.repeat(x[9])}${'☆'.repeat(5-x[9])}</span> <span class="pc">${['','Mau','Razoável','Bom','Muito bom','Como novo'][x[9]]}</span></div>`:''}
+ <div class="chips">${yn(x[5],'Caixa')}${yn(x[6],'Instruções')}${yn(x[7],'Completo')}</div>${wa}</div></div>`}
+function render(){
+ const q=$('#q').value.trim().toLowerCase(),th=$('#th').value,so=$('#so').value;
+ let R=L.filter(x=>(!th||x[2]===th)&&(!q||(x[0]+' '+x[1]+' '+(x[2]||'')).toLowerCase().includes(q)));
+ const n=v=>v==null?Infinity:+v;
+ R.sort({num:(a,b)=>String(a[0]).localeCompare(String(b[0]),'pt',{numeric:true}),pa:(a,b)=>n(a[3])-n(b[3]),pd:(a,b)=>(b[3]??-1)-(a[3]??-1),nm:(a,b)=>String(a[1]).localeCompare(String(b[1]),'pt')}[so]);
+ $('#g').innerHTML=R.length?R.map(card).join(''):'<div class="empty">Nenhum set encontrado.</div>';
+ $('#cnt').textContent=`${R.length} set${R.length!==1?'s':''}${R.length!==L.length?' de '+L.length:''}`}
+(async()=>{
+ if(window.CAT_DATA)D=window.CAT_DATA; // ficheiro HTML descarregado: os dados vêm dentro do ficheiro
+ else{const h=location.hash.replace(/^#d=/,'');
+  if(!h){$('#g').innerHTML='<div class="empty">Este link não tem catálogo. Pede um link novo a quem to enviou.</div>';return}
+  try{D=await decode(h)}catch(e){$('#g').innerHTML='<div class="empty">Não foi possível abrir este catálogo. O link pode estar incompleto: pede um link novo.</div>';return}}
+ L=D.s||[];document.title=D.t||'Catálogo Lego';$('#tt').textContent=D.t||'Catálogo Lego';$('#ct').textContent=D.c||'';
+ if(D.d&&!$('#ft').dataset.d){$('#ft').dataset.d=1;$('#ft').insertAdjacentText('afterbegin',`Atualizado em ${D.d} · `)}
+ if($('#th').options.length<2)[...new Set(L.map(x=>x[2]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')).forEach(t=>$('#th').insertAdjacentHTML('beforeend',`<option>${esc(t)}</option>`));
+ if(!D.p){$('#so').querySelectorAll('[value=pa],[value=pd]').forEach(o=>o.remove())}
+ render();['#q','#th','#so'].forEach(s=>$(s).addEventListener('input',render));
+})();
+$('#g').addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z){$('#zm img').src=z.dataset.z;$('#zm').classList.add('on')}});
+$('#zm').addEventListener('click',()=>$('#zm').classList.remove('on'));
+</script>
+</body></html>

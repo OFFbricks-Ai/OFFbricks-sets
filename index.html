@@ -279,6 +279,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="tools hide" id="missTools">
   <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
  </div>
+ <div class="figbar hide" id="catBar"><span style="flex:1;min-width:180px">Mostra os teus sets à venda a clientes: um link leve para enviar por WhatsApp, Messenger ou outra rede social.</span><button type="button" class="btn y" id="btnCat">📤 Criar catálogo</button></div>
  <div class="figbar hide" id="figBar"><span id="figBarT"></span><button type="button" class="btn y" id="btnFigUpd">Ir buscar minifiguras</button></div>
  <div class="grid" id="grid"></div>
  <div class="empty hide" id="empty"></div>
@@ -325,7 +326,8 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
   <div class="sec"><h4>O meu exemplar</h4>
    <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-k="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button><button type="button" data-v="vend">Vendido</button></div></fieldset>
-   <fieldset><legend>Estado</legend><div class="seg" data-k="estado"><button type="button" data-v="expo">Exposição</button><button type="button" data-v="novo">Novo (selado)</button><button type="button" data-v="usado">Usado</button></div></fieldset>
+   <fieldset><legend>Estado</legend><div class="seg" data-k="estado"><button type="button" data-v="expo">Exposição</button><button type="button" data-v="novo">Novo</button><button type="button" data-v="usado">Usado</button></div></fieldset>
+   <p class="msg err" id="destMsg" style="margin:6px 0 0"></p>
    <label class="f usedOnly" style="margin-top:10px"><span>Número interno<span id="intReq"> *</span></span><input id="iInt" type="number" inputmode="numeric" min="1"></label>
    <div class="msg err usedOnly" id="intMsg"></div>
    <div class="row3">
@@ -485,7 +487,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <fieldset style="margin:0"><legend>Listas a importar</legend><div id="impLists" class="flist"></div></fieldset>
    <div class="row" style="margin-top:12px;grid-template-columns:minmax(0,1fr)">
     <label class="f">Destino<select id="impDest"><option value="col">Coleção particular</option><option value="ven">Para venda</option></select></label>
-    <label class="f">Estado<select id="impEst"><option value="novo">Novo (selado)</option><option value="expo">Exposição</option><option value="usado">Usado</option></select></label>
+    <label class="f">Estado<select id="impEst"><option value="novo">Novo</option><option value="expo">Exposição</option><option value="usado">Usado</option></select></label>
    </div>
    <p class="hint" id="impUsedHint">Os usados recebem números internos seguidos, a partir do próximo livre.</p>
    <label class="chk"><input type="checkbox" id="impLost" checked> Importar também as peças perdidas</label>
@@ -498,6 +500,20 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <!-- Imagem em ecrã inteiro -->
+<div class="ov" id="ovCat" role="dialog" aria-modal="true" aria-labelledby="catT">
+ <div class="dlg">
+  <h2><span id="catT">📤 Catálogo para clientes</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
+  <p class="hint" style="margin-top:0">Cria um link com os teus sets para venda: número, nome, tema, preço, peças, estado, caixa, instruções e completo. Os dados vão dentro do próprio link; quem o abre não vê mais nada da tua coleção.</p>
+  <label class="f">Título<input id="catTitle" maxlength="60" placeholder="Sets Lego à venda"></label>
+  <label class="f">Texto por baixo do título (opcional)<textarea id="catTxt" rows="2" maxlength="200" placeholder="Ex.: Entrega em mão em Lisboa ou envio por CTT"></textarea></label>
+  <label class="f">WhatsApp para contacto (opcional)<input id="catWa" inputmode="tel" placeholder="Ex.: 351912345678"><span class="hint">Com indicativo do país, sem + nem espaços. Cada set fica com um botão "Tenho interesse".</span></label>
+  <label class="f">Tema<select id="catTheme" class="msel"></select></label>
+  <fieldset><legend>Incluir</legend><label class="mchk" style="margin-top:4px"><input type="checkbox" id="catNovo"> Novos</label><label class="mchk" style="margin-top:6px"><input type="checkbox" id="catUsado"> Usados</label><label class="mchk" style="margin-top:6px"><input type="checkbox" id="catExpo"> Exposição</label></fieldset>
+  <label class="mchk"><input type="checkbox" id="catPrice"> Mostrar os preços (Valor venda)</label>
+  <p class="hint" id="catInfo" style="margin-top:12px"></p>
+  <div class="acts" style="flex-wrap:wrap"><button type="button" class="btn" id="catView">Ver catálogo</button><button type="button" class="btn" id="catCopy">Copiar link</button><button type="button" class="btn" id="catFile">Descarregar ficheiro HTML</button><span class="sp"></span><button type="button" class="btn p" id="catShare">Partilhar</button></div>
+ </div>
+</div>
 <div class="ov" id="ovMont" role="dialog" aria-modal="true" aria-labelledby="mSetT">
  <div class="dlg">
   <h2><span id="mSetT">▶ Montra: o que mostrar?</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
@@ -531,7 +547,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.2.8';
+const VERSION='V7.3.3';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -614,7 +630,7 @@ function render(){
  $('#tools').classList.toggle('hide',!tab||tab==='figs'||tab==='miss');
  $('#missTools').classList.toggle('hide',tab!=='miss');
  $('#figTools').classList.toggle('hide',tab!=='figs');
- $('#fab').textContent=tab==='figs'?'+ Adicionar minifigura':'+ Adicionar set';$('#figBar').classList.add('hide');
+ $('#fab').textContent=tab==='figs'?'+ Adicionar minifigura':'+ Adicionar set';$('#figBar').classList.add('hide');$('#catBar').classList.toggle('hide',tab!=='ven');
  if(tab==='figs'){renderFigs();return}
  if(tab==='miss'){renderMissAll();return}
  if(!tab){$('#grid').innerHTML='';const e=$('#empty');e.classList.remove('hide');
@@ -799,6 +815,55 @@ $('#figSets').addEventListener('click',e=>{const b=e.target.closest('.fset[data-
  hide('#ovFig');hide('#ovFigCard');openSet(b.dataset.id)});
 $('#figList').addEventListener('click',e=>{const b=e.target.closest('[data-fig]');if(b)openFigSets(b.dataset.fig)});
 
+/* ---------- Catálogo para clientes (catalogo.html com os dados no link) ---------- */
+const KCAT='offsets.cat',RBM='https://cdn.rebrickable.com/media/';
+let catOpt={title:'Sets Lego à venda',txt:'',wa:'',theme:'',novo:true,usado:true,expo:true,price:true,...store.get(KCAT,{})};
+function catSets(){return sets.filter(s=>s.dest==='ven'&&catOpt[estOf(s)]&&(!catOpt.theme||s.theme===catOpt.theme))}
+const yn01=v=>v===1?1:v===0?0:null;
+function catData(){const L=catSets(),cnt={};L.forEach(s=>{const n=normNum(s.num);cnt[n]=(cnt[n]||0)+1});
+ const rows=L.map(s=>{const n=normNum(s.num),im=s.img||'';
+  const img=!im||im===RBM+'sets/'+n+'.jpg'?null:im.startsWith(RBM)?im.slice(RBM.length):im;
+  return [n,s.name||'',s.theme||'',catOpt.price&&s.val!=null&&s.val!==''?+s.val:null,s.parts||null,yn01(s.caixa),yn01(s.instr),yn01(s.completo),estOf(s),s.cons||null,img,cnt[n]>1&&s.int?'nº'+s.int:null]});
+ return {t:catOpt.title||'Sets Lego à venda',c:catOpt.txt||'',w:(catOpt.wa||'').replace(/\D/g,''),p:catOpt.price?1:0,d:new Date().toLocaleDateString('pt-PT'),s:rows}}
+async function catEncode(obj){const txt=JSON.stringify(obj);const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+ try{if(typeof CompressionStream==='function'){const st=new Blob([txt]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}
+ return 'j'+b64(new TextEncoder().encode(txt))}
+async function catLink(){return new URL('catalogo.html',location.href).href.replace(/#.*$/,'')+'#d='+await catEncode(catData())}
+function catRead(){catOpt={title:$('#catTitle').value.trim(),txt:$('#catTxt').value.trim(),wa:$('#catWa').value.trim(),theme:$('#catTheme').value,
+ novo:$('#catNovo').checked,usado:$('#catUsado').checked,expo:$('#catExpo').checked,price:$('#catPrice').checked};store.set(KCAT,catOpt)}
+let catT=0;
+async function catInfo(){catRead();const n=catSets().length;$('#catView').disabled=$('#catCopy').disabled=$('#catShare').disabled=$('#catFile').disabled=!n;
+ if(!n){$('#catInfo').textContent='Não há sets para venda com estas escolhas.';return}
+ clearTimeout(catT);catT=setTimeout(async()=>{const l=(await catLink()).length;
+  $('#catInfo').textContent=`${n} set${n!==1?'s':''} no catálogo · link com ${l.toLocaleString('pt-PT')} caracteres`+(l>8000?' (é grande: alguns sites podem cortá-lo; experimenta escolher um tema).':'.')+(catOpt.price&&catSets().some(s=>s.val==null||s.val==='')?' Os sets sem Valor venda aparecem como "Preço sob consulta".':'')},150)}
+$('#btnCat').onclick=()=>{
+ const th=[...new Set(sets.filter(s=>s.dest==='ven').map(s=>s.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+ if(catOpt.theme&&!th.includes(catOpt.theme))catOpt.theme='';
+ $('#catTheme').innerHTML='<option value="">Todos os temas</option>'+th.map(t=>`<option${t===catOpt.theme?' selected':''}>${esc(t)}</option>`).join('');
+ $('#catTitle').value=catOpt.title;$('#catTxt').value=catOpt.txt;$('#catWa').value=catOpt.wa;
+ $('#catNovo').checked=catOpt.novo;$('#catUsado').checked=catOpt.usado;$('#catExpo').checked=catOpt.expo;$('#catPrice').checked=catOpt.price;
+ show('#ovCat');catInfo()};
+['#catTitle','#catTxt','#catWa','#catTheme','#catNovo','#catUsado','#catExpo','#catPrice'].forEach(s=>$(s).addEventListener('input',catInfo));
+$('#catView').onclick=async()=>{catRead();window.open(await catLink(),'_blank','noopener')};
+$('#catCopy').onclick=async()=>{catRead();const l=await catLink();try{await navigator.clipboard.writeText(l);flash('Link do catálogo copiado. Cola-o no WhatsApp, Messenger…','ok')}catch(e){prompt('Copia o link:',l)}};
+// ficheiro HTML único (já com os sets desenhados): abre em qualquer navegador, mesmo sem internet para o texto; as fotos vêm do Rebrickable
+$('#catFile').onclick=async()=>{catRead();const btn=$('#catFile');btn.disabled=true;const old=btn.textContent;btn.textContent='A preparar…';
+ try{const data=catData(),fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-9999px;width:800px;height:600px';
+  fr.src=await catLink();document.body.appendChild(fr);
+  await new Promise((ok,ko)=>{let n=0;const t=setInterval(()=>{try{const d=fr.contentDocument;if(d&&d.querySelector('#g .card, #g .empty')){clearInterval(t);ok()}}catch(e){}if(++n>100){clearInterval(t);ko(new Error('tempo'))}},100)});
+  const doc=fr.contentDocument.documentElement.cloneNode(true);fr.remove();
+  doc.querySelectorAll('img[src]').forEach(im=>{const s=im.getAttribute('src');if(s&&!/^(https?:|data:)/.test(s))im.setAttribute('src',new URL(s,location.href).href)});
+  doc.querySelectorAll('link[href]').forEach(l=>{const s=l.getAttribute('href');if(s&&!/^(https?:|data:)/.test(s))l.setAttribute('href',new URL(s,location.href).href)});
+  const sc=doc.ownerDocument.createElement('script');sc.textContent='window.CAT_DATA='+JSON.stringify(data).replace(/</g,'\\u003c')+';';
+  const main=doc.querySelector('body script');main.parentNode.insertBefore(sc,main);
+  const name=(data.t||'catalogo').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'catalogo';
+  download(`${name}.html`,'<!DOCTYPE html>\n'+doc.outerHTML,'text/html');flash('Ficheiro do catálogo descarregado. Envia-o como documento (WhatsApp → Documento).','ok')}
+ catch(e){flash('Não foi possível criar o ficheiro do catálogo.','err')}
+ btn.disabled=false;btn.textContent=old};
+$('#catShare').onclick=async()=>{catRead();const l=await catLink();
+ if(navigator.share){try{await navigator.share({title:catOpt.title||'Sets Lego à venda',text:(catOpt.title||'Sets Lego à venda')+': vê o catálogo',url:l});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(l);flash('Este navegador não partilha diretamente: o link foi copiado.','ok')}catch(e){prompt('Copia o link:',l)}};
+
 /* ---------- Montra: slideshow de sets e minifiguras ---------- */
 const KMO='offsets.mont';
 const mLikes=new Map();let mList=[],mIdx=0,mOnRes=false,mOpt={kind:'set',dest:'ven',theme:'',ord:'rnd',price:true,...store.get(KMO,{})};
@@ -841,7 +906,7 @@ function mTotal(){let t=0;mLikes.forEach(v=>t+=v);return t}
 function mShow(){const it=mList[mIdx];mOnRes=false;$('#mRes').classList.add('hide');$('#mStage').classList.remove('hide');$('#mHint').classList.remove('hide');
  const c=$('#mCard');c.classList.remove('anim');c.style.transform='';c.style.opacity='';
  $('#mImg').src=it.img||'';$('#mImg').style.display=it.img?'':'none';$('#mImg').onerror=()=>{$('#mImg').style.display='none';$('#mPh').classList.remove('hide')};$('#mPh').innerHTML=it.kind==='fig'?FIG:BRICK;$('#mPh').classList.toggle('hide',!!it.img);
- const b=$('#mBadge');b.className='mbadge '+it.est;b.textContent={novo:'N',usado:'U',expo:'E'}[it.est]||'U';b.title=({novo:it.kind==='fig'?'Nova':'Novo (selado)',usado:it.kind==='fig'?'Usada':'Usado',expo:'Exposição'})[it.est]||'';
+ const b=$('#mBadge');b.className='mbadge '+it.est;b.textContent={novo:'N',usado:'U',expo:'E'}[it.est]||'U';b.title=({novo:it.kind==='fig'?'Nova':'Novo',usado:it.kind==='fig'?'Usada':'Usado',expo:'Exposição'})[it.est]||'';
  const pr=$('#mPriceT'),sp=mOpt.dest==='ven'&&mOpt.price&&it.price!=null&&it.price!=='';pr.classList.toggle('hide',!sp);if(sp)pr.textContent=(it.inSet?'No set '+it.inSet+' · ':'')+eur(it.price);
  const n=mLikes.get(it.k)||0;$('#mLk').textContent='♥ '+n;$('#mLk').classList.toggle('hide',!n);
  $('#mCount').textContent=`${mIdx+1} / ${mList.length}`;const t=mTotal();$('#mTot').textContent=t?'♥ '+t:'';
@@ -1183,14 +1248,17 @@ function setSeg(k,v){if(k==='dest'&&v==='vend'&&form.dest&&form.dest!=='vend')fo
 const CONS=['','Mau','Razoável','Bom','Muito bom','Como novo'];
 function renderStars(){const n=+form.cons||0;$$('#stars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n));$('#starsT').textContent=n?`${n}/5 · ${CONS[n]}`:'Toca para classificar'}
 $('#stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||locked)return;const n=+b.dataset.n;form.cons=(+form.cons===n)?null:n;renderStars()});
-function vis(){
+// Coleção = Exposição (fixo); Para venda = Novo ou Usado; sem destino ainda não se escolhe o estado
+function estRule(){const d=form.dest,ok={col:['expo'],ven:['novo','usado'],vend:['expo','novo','usado']}[d]||[];
+ $$('.seg[data-k="estado"] button').forEach(b=>b.disabled=locked||!ok.includes(b.dataset.v))}
+function vis(){estRule();
  const used=form.estado==='usado',need=used||form.dest==='ven'||form.dest==='vend';
  $$('.usedOnly').forEach(e=>e.classList.toggle('hide',!need));
  $$('.saleOnly').forEach(e=>e.classList.toggle('hide',!need));
  $$('.venOnly').forEach(e=>e.classList.toggle('hide',form.dest!=='ven'&&form.dest!=='vend'));
  $('#iInt').placeholder='Próximo livre: '+nextInt();
- $('#intReq').classList.toggle('hide',!used);
- if(!used)$('#intMsg').textContent='';
+ const req=used||form.dest==='ven';$('#intReq').classList.toggle('hide',!req);
+ if(!req)$('#intMsg').textContent='';
 }
 function preview(){
  const img=form.img,p=$('#prev');
@@ -1205,7 +1273,7 @@ let locked=false;
 function setLock(on){
  locked=on;$('#fSet').classList.toggle('locked',on);
  $$('#fSet input,#fSet textarea').forEach(i=>i.readOnly=on);
- $$('#fSet .seg button,#stars button,#figList select').forEach(b=>b.disabled=on);
+ $$('#fSet .seg button,#stars button,#figList select').forEach(b=>b.disabled=on);estRule();
  $('#btnLook').classList.toggle('hide',on);
  $('#btnEdit').classList.toggle('hide',!on);$('#btnEdit2').classList.toggle('hide',!on);$('#btnSave').classList.toggle('hide',on);$('#setTopActs').classList.toggle('hide',on);
  $('#btnDel').classList.toggle('hide',on||!editId);
@@ -1217,9 +1285,9 @@ function setLock(on){
 $('#btnEdit').onclick=$('#btnEdit2').onclick=()=>{setLock(false)};
 function openSet(id){
  editId=id;const s=id?sets.find(x=>x.id===id):null;
- form=s?{...s}:{dest:'ven',estado:'usado',caixa:1,instr:1,completo:1,date:today(),valDate:today()};
+ form=s?{...s}:{dest:null,estado:null,caixa:1,instr:1,completo:1,date:today(),valDate:today()}; // set novo: destino e estado por escolher
  for(const[k,sel]of Object.entries(F))$(sel).value=form[k]??'';
- fillSubs();renderStars();$('#intMsg').textContent='';$('#valChkMsg').textContent='As minifiguras deste set mudaram (vendida ou recuperada): confirma este valor.';$('#valChkMsg').classList.toggle('hide',!(s&&s.valCheck));
+ fillSubs();renderStars();$('#intMsg').textContent='';$('#destMsg').textContent='';$('#valChkMsg').textContent='As minifiguras deste set mudaram (vendida ou recuperada): confirma este valor.';$('#valChkMsg').classList.toggle('hide',!(s&&s.valCheck));
  ['dest','estado','caixa','instr','completo'].forEach(k=>setSeg(k,form[k]));
  $('#btnCopy2').classList.toggle('hide',!s);
  setLock(!!s);
@@ -1229,11 +1297,15 @@ function openSet(id){
  preview();show('#ovSet');
  if(!s)setTimeout(()=>$('#iNum').focus(),50);
 }
-$$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;if(k==='completo')delete form.compAuto;setSeg(k,['caixa','instr','completo'].includes(k)?+b.dataset.v:b.dataset.v)}));
+$$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;if(k==='completo')delete form.compAuto;
+ if(k==='dest'){$('#destMsg').textContent='';if(b.dataset.v==='col')setSeg('estado','expo');else if(b.dataset.v==='ven'&&!['novo','usado'].includes(form.estado))setSeg('estado',null)}
+ if(k==='estado')$('#destMsg').textContent='';
+ setSeg(k,['caixa','instr','completo'].includes(k)?+b.dataset.v:b.dataset.v)}));
 let numT=0;
 $('#iNum').addEventListener('input',()=>{clearTimeout(numT);numT=setTimeout(numChanged,200)});
-$('#iNum').addEventListener('change',()=>{clearTimeout(numT);numChanged()});
-function numChanged(){const n=normNum($('#iNum').value);const d=n?copiesOf(n,editId).length:0;$('#dupMsg').textContent=d&&!editId?`Já tens ${d} ficha${d>1?'s':''} deste set. Esta fica como mais um exemplar, com o seu preço e características.`:'';copiesBox();renderInfo();renderMissParts()}
+$('#iNum').addEventListener('change',()=>{clearTimeout(numT);if($('#iNum').value!==numLast)numT=setTimeout(numChanged,350)}); // só depois do toque, para o botão tocado não fugir
+let numLast=null;
+function numChanged(){numLast=$('#iNum').value;const n=normNum($('#iNum').value);const d=n?copiesOf(n,editId).length:0;$('#dupMsg').textContent=d&&!editId?`Já tens ${d} ficha${d>1?'s':''} deste set. Esta fica como mais um exemplar, com o seu preço e características.`:'';copiesBox();renderInfo();renderMissParts()}
 $('#iNum').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!locked)lookup()}});
 $('#iVal').addEventListener('input',()=>{$('#iValDate').value=today()});
 $('#iSale').addEventListener('input',()=>{const v=$('#iSale').value.trim();if(v!==''&&+v>0){if(form.dest!=='vend')setSeg('dest','vend')}else if(form.dest==='vend')setSeg('dest',form.prevDest||'ven')});
@@ -1242,11 +1314,16 @@ function saveForm(){
  for(const[k,sel]of Object.entries(F)){let v=$(sel).value.trim();o[k]=NUMS.includes(k)?(v===''?null:+v):v}
  o.num=normNum(o.num);
  if(!o.num){$('#iNum').focus();return null}
+ const dm=$('#destMsg');dm.textContent='';
+ if(!o.dest&&!(o.sale!=null&&o.sale!==''&&+o.sale>0)){dm.textContent='Escolhe o destino do set: Coleção ou Para venda.';dm.scrollIntoView({block:'center',behavior:'smooth'});return null}
+ if(o.dest==='col')o.estado='expo'; // coleção é sempre exposição
+ if(o.dest==='ven'&&!['novo','usado'].includes(o.estado)){dm.textContent='Escolhe o estado: Novo ou Usado.';dm.scrollIntoView({block:'center',behavior:'smooth'});return null}
+ if(!o.estado)o.estado=o.prevDest==='col'?'expo':'usado';
  if(o.sale!=null&&o.sale!==''&&+o.sale>0){if(o.dest!=='vend'){o.prevDest=o.dest;o.dest='vend'}}else if(o.dest==='vend'&&(o.sale==null||o.sale===''))o.dest=o.prevDest||'ven';
  if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.int='';
  o.int=o.int?String(parseInt(o.int)||''):'';
  const im=$('#intMsg');im.textContent='';
- if(o.estado==='usado'&&!o.int){im.textContent='Um set usado tem de ter número interno.';$('#iInt').focus();return null}
+ if((o.estado==='usado'||o.dest==='ven')&&!o.int){im.textContent=o.dest==='ven'?'Um set para venda tem de ter número interno.':'Um set usado tem de ter número interno.';$('#iInt').focus();return null}
  const dupI=o.int&&sets.find(s=>s.id!==editId&&String(s.int)===o.int);
  if(dupI){im.textContent=`O número ${o.int} já está atribuído ao set ${dupI.num}${dupI.name?' ('+dupI.name+')':''}.`;$('#iInt').focus();return null}
  if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.sale=null;
