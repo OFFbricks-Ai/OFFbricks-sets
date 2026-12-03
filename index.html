@@ -558,7 +558,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.4.12';
+const VERSION='V7.4.13';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1457,11 +1457,13 @@ const PART='<svg viewBox="0 0 40 30"><rect x="8" y="2" width="9" height="6" rx="
 const invCache={};
 async function getInventory(n){
  if(invCache[n])return invCache[n];
- if(TEST&&typeof DEMO_INV!=='undefined'&&DEMO_INV[n])return invCache[n]=DEMO_INV[n];
+ if(TEST&&typeof DEMO_INV!=='undefined'&&DEMO_INV[n])return invCache[n]=invMerge(DEMO_INV[n]);
  if(!key)throw new Error('key');
  const rows=await rbAll(`/lego/sets/${encodeURIComponent(n)}/parts/?page_size=1000`);
- return invCache[n]=rows.map(x=>({k:x.part.part_num+'|'+x.color.id,part:x.part.part_num,name:x.part.name,img:x.part.part_img_url||'',colorId:x.color.id,color:x.color.name,rgb:x.color.rgb||'',qty:x.quantity,spare:!!x.is_spare}));
+ return invCache[n]=invMerge(rows.map(x=>({k:x.part.part_num+'|'+x.color.id,part:x.part.part_num,name:x.part.name,img:x.part.part_img_url||'',colorId:x.color.id,color:x.color.name,rgb:x.color.rgb||'',qty:x.quantity,spare:!!x.is_spare})));
 }
+// o Rebrickable às vezes lista a mesma peça e cor em mais de uma linha (códigos de elemento diferentes): junta-as numa só, somando as quantidades
+function invMerge(L){const M=new Map();L.forEach(p=>{const id=p.k+(p.spare?'#s':''),o=M.get(id);if(o){o.qty+=p.qty;if(!o.img&&p.img)o.img=p.img}else M.set(id,{...p})});return [...M.values()]}
 const missTotal=s=>(s.missParts||[]).reduce((a,p)=>a+(+p.missing||0),0);
 const partImg=src=>src?`<img src="${esc(src)}" alt="" loading="lazy">`:PART;
 const colorTxt=p=>`${p.rgb?`<span class="sw" style="background:#${esc(p.rgb)}"></span>`:''}${esc(p.color||'')}`;
@@ -1480,7 +1482,7 @@ function renderMissParts(){
 let pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map(),pRecount=false;
 async function openParts(){
  const n=normNum($('#iNum').value);if(!n)return;
- pEdit=!locked;pRecount=false;pMissOld=new Map((form.missParts||[]).map(p=>[p.k,+p.missing||0]));pInv=[];pF=new Map();
+ pEdit=!locked;pRecount=false;pMissOld=new Map();(form.missParts||[]).forEach(p=>pMissOld.set(p.k,Math.max(pMissOld.get(p.k)||0,+p.missing||0)));pInv=[];pF=new Map();
  const chk=new Set(form.partsChecked||[]);pValMode=chk.size>0; // a validação só começa se já tinha começado, com um ✓ ou a contar com +
  $('#partsTitle').textContent=(pEdit?'Marcar peças em falta · ':'Gestor de peças do set · ')+n.replace(/-1$/,'');
  $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';$('#partsTopActs').classList.toggle('hide',!pEdit);
@@ -1522,7 +1524,7 @@ $('#partsList').addEventListener('click',e=>{
  if(!pEdit)return;
  const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;
  const row=btn.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;const f=pF.get(k);
- if(btn.dataset.chk!==undefined){pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
+ if(btn.dataset.chk!==undefined){if(f==null)pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
  else if(+btn.dataset.d>0){if(f==null){pValMode=true;pF.set(k,1)}else pF.set(k,Math.min(p.qty,f+1))} // + : contar as que tens
  else{if(f==null)pF.set(k,Math.max(0,p.qty-1));else pF.set(k,Math.max(0,f-1))} // − : falta uma
  rowState(row,p);const sm=row.querySelector('small');sm.innerHTML=`${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pMiss(p)?` · <b style="display:inline">falta${pMiss(p)>1?'m '+pMiss(p):' 1'}</b>`:''}`;

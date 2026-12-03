@@ -230,3 +230,7 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.4.12
 - "Recomeçar validação" passa a "Recomeçar contagem": apaga toda a contagem do set, incluindo as peças em falta (todas voltam a "–").
 - Depois de recomeçar, o "Completo" do set depende só da nova contagem: tudo contado → Completo Sim; peças por contar ficam em falta → Completo Não.
+
+## V7.4.13
+- Correção: quando o Rebrickable lista a mesma peça e cor em mais de uma linha, essas linhas são agora juntas numa só (quantidades somadas). Antes misturavam-se, e o ✓ ou o + numa peça em falta podia ser ignorado (chegava a aparecer "faltam -19").
+- Correção: o ✓ numa peça já contada (por exemplo, uma em falta) já não arranca a contagem do set inteiro, por isso as restantes peças não passam a ficar em falta sem querer.
