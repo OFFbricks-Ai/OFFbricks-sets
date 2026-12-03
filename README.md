@@ -234,3 +234,9 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.4.13
 - Correção: quando o Rebrickable lista a mesma peça e cor em mais de uma linha, essas linhas são agora juntas numa só (quantidades somadas). Antes misturavam-se, e o ✓ ou o + numa peça em falta podia ser ignorado (chegava a aparecer "faltam -19").
 - Correção: o ✓ numa peça já contada (por exemplo, uma em falta) já não arranca a contagem do set inteiro, por isso as restantes peças não passam a ficar em falta sem querer.
+
+## V7.4.14
+- A linha de progresso do Gestor de peças passa a mostrar "Tenho X de Y · N por contar · M em falta". As três partes somam sempre o total, em vez de aparecer só um "faltam 1" que não batia certo.
+
+## V7.4.15
+- Novo texto da confirmação de "Recomeçar contagem".

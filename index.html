@@ -558,7 +558,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.4.13';
+const VERSION='V7.4.15';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1498,7 +1498,8 @@ async function openParts(){
 const pMiss=p=>{const f=pF.get(p.k);return f==null?0:p.qty-f};
 function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!p.spare),n=main.filter(p=>pF.has(p.k)).length,falta=main.reduce((a,p)=>a+pMiss(p),0);
  const tot=main.reduce((a,p)=>a+p.qty,0),tenho=main.reduce((a,p)=>a+(pF.get(p.k)||0),0); // peças que tens (as por contar contam 0)
- el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${falta?` · <span style="color:var(--r)">faltam ${falta}</span>`:''}</span><span class="bar"><i style="width:${tot?Math.round(tenho/tot*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
+ const pc=main.filter(p=>!pF.has(p.k)).reduce((a,p)=>a+p.qty,0); // tenho + por contar + em falta = total
+ el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${pc&&(tenho||falta)?` · ${pc.toLocaleString('pt-PT')} por contar`:''}${falta?` · <span style="color:var(--r)">${falta.toLocaleString('pt-PT')} em falta</span>`:''}</span><span class="bar"><i style="width:${tot?Math.round(tenho/tot*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
 function rowState(row,p){const f=pF.get(p.k),full=f===p.qty;
  row.classList.toggle('ok',full);row.classList.toggle('miss',f!=null&&!full);
  row.querySelector('.step span').textContent=f==null?'–':f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
@@ -1531,7 +1532,7 @@ $('#partsList').addEventListener('click',e=>{
  pValTxt();if($('#pFilter').value==='todo'&&pF.has(k))row.remove();
 });
 $('#partsMsg').addEventListener('click',async e=>{if(!e.target.closest('#pValReset'))return;
- if(!await ask('Recomeçar contagem?','Apaga toda a contagem deste set, incluindo as peças em falta: todas as peças voltam a "–" (por contar). No fim, as que não contares ficam em falta e o "Completo" do set passa a depender desta nova contagem.','Recomeçar'))return;
+ if(!await ask('Recomeçar contagem?','Apaga toda a contagem deste set e todas as peças voltam a "0". No fim, as que não contares ficam em falta e o "Completo"/"Incompleto" passa a depender dessa nova contagem.','Recomeçar'))return;
  pF.clear();pValMode=true;pRecount=true;pValTxt();renderParts()});
 $('#partsDone').onclick=$('#partsDone2').onclick=async()=>{
  const main=pInv.filter(p=>!p.spare),todo=main.filter(p=>!pF.has(p.k));
