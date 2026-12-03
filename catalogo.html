@@ -69,7 +69,7 @@ function card(x){
  <div class="bd"><div class="nm">${esc(x[1])}</div><div class="th">${esc(x[2]||'')}${x[11]?` · <span class="ref">Ref. ${esc(x[11])}</span>`:''}</div>
  <div class="ln"><span class="pr">${D.p&&x[3]!=null?eur(x[3]):(D.p?'Preço sob consulta':'')}</span><span class="pc">${x[4]?(+x[4]).toLocaleString('pt-PT')+' peças':''}</span></div>
  ${x[9]?`<div><span class="stars" title="Estado de conservação ${x[9]}/5">${'★'.repeat(x[9])}${'☆'.repeat(5-x[9])}</span> <span class="pc">${['','Mau','Razoável','Bom','Muito bom','Como novo'][x[9]]}</span></div>`:''}
- <div class="chips">${yn(x[5],'Caixa')}${yn(x[6],'Instruções')}${yn(x[7],'Completo')}</div>${wa}</div></div>`}
+ <div class="chips">${yn(x[5],'Caixa')}${yn(x[6],'Instruções')}${x[7]===2?'<span class="chip" style="background:#237841;border-color:#237841;color:#fff">Completo+</span>':yn(x[7],'Completo')}</div>${wa}</div></div>`}
 function render(){
  const q=$('#q').value.trim().toLowerCase(),th=$('#th').value,so=$('#so').value;
  let R=L.filter(x=>(!th||x[2]===th)&&(!q||(x[0]+' '+x[1]+' '+(x[2]||'')).toLowerCase().includes(q)));

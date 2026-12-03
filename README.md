@@ -248,3 +248,26 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.4.17
 - A linha de progresso passa a "Tenho X de Y · faltam F/Y": quando a contagem começa faltam todas, e cada peça contada sai das faltas.
 - A barra mostra as faltas a vermelho sobre fundo verde: começa toda vermelha e vai ficando verde à medida que contas.
+
+## V7.4.18
+- Novo aviso ao carregar em Concluído com peças por contar: "Ficam a faltar N peças. Se continuares a verificação noutro dia, abre o Gestor de peças e soma com o + as que fores encontrando."
+
+## V7.4.18
+- Novo aviso no fim da contagem: "Ficam a faltar N peças. Podes voltar em qualquer altura…". Conta todas as peças abaixo da quantidade pedida e aparece sempre que, ao carregar em Concluído, falta alguma.
+
+## V7.4.19
+- O botão "Marcar peças em falta" passa a chamar-se "Actualizar peças".
+- No aviso de peças em falta, o botão "Dar como em falta" passa a chamar-se "Gravar".
+
+## V7.4.20
+- Minifiguras do set: o botão de estado fica verde quando tens a minifigura ("Tem" / "Tem todas") e vermelho quando falta ("Falta…" / "Faltam todas"), também em modo escuro e com a ficha bloqueada.
+
+## V7.4.21
+- Gestor de peças: "72 peças (7 tipos)" passa a "72 peças (7 referências)".
+
+## V7.5.0
+- Gestor de peças: no fim da lista há um separador "Peças extra", com as peças sobresselentes do set. Contam-se como as outras (+ / ✓), mas não entram no "Tenho X de Y", nas peças em falta nem no "Completo".
+- Novo estado "Completo+": um set completo, sem peças nem minifiguras em falta e com todas as peças extra contadas. Aparece num distintivo verde no cartão, ao lado de "Completo" na ficha, no catálogo para clientes e no CSV ("Sim (Completo+)").
+
+## V7.5.1
+- Na ficha do set, tocar numa minifigura (foto ou nome) abre a imagem em grande. Os botões "Sets" e Tem/Falta funcionam como antes.
