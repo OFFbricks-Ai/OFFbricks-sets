@@ -240,3 +240,11 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.4.15
 - Novo texto da confirmação de "Recomeçar contagem".
+
+## V7.4.16
+- No Gestor de peças, as peças por contar mostram "0" em vez de "–". Quando a contagem começa, está tudo a zero.
+- O − numa peça a 0 já não faz nada.
+
+## V7.4.17
+- A linha de progresso passa a "Tenho X de Y · faltam F/Y": quando a contagem começa faltam todas, e cada peça contada sai das faltas.
+- A barra mostra as faltas a vermelho sobre fundo verde: começa toda vermelha e vai ficando verde à medida que contas.

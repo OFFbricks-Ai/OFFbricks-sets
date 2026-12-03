@@ -222,7 +222,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .pchk[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .frow.prow.ok{border-color:light-dark(#9fd3b0,#2f6b45);background:light-dark(#eef8f1,#18291f)}
 .pval{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-weight:800}
-.pval .bar{flex:1 1 120px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pval .bar i{display:block;height:100%;background:var(--g)}
+.pval .bar{flex:1 1 120px;height:8px;border-radius:99px;background:var(--g);overflow:hidden}.pval .bar i{display:block;height:100%;background:var(--r);transition:width .2s}
 .pval button{border:0;background:none;color:var(--b);font-weight:800;text-decoration:underline;padding:0;font-size:13px}
 .pmiss{font-weight:800;color:var(--r);white-space:nowrap}
 .ibox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
@@ -558,7 +558,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.4.15';
+const VERSION='V7.4.17';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1498,13 +1498,13 @@ async function openParts(){
 const pMiss=p=>{const f=pF.get(p.k);return f==null?0:p.qty-f};
 function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!p.spare),n=main.filter(p=>pF.has(p.k)).length,falta=main.reduce((a,p)=>a+pMiss(p),0);
  const tot=main.reduce((a,p)=>a+p.qty,0),tenho=main.reduce((a,p)=>a+(pF.get(p.k)||0),0); // peças que tens (as por contar contam 0)
- const pc=main.filter(p=>!pF.has(p.k)).reduce((a,p)=>a+p.qty,0); // tenho + por contar + em falta = total
- el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${pc&&(tenho||falta)?` · ${pc.toLocaleString('pt-PT')} por contar`:''}${falta?` · <span style="color:var(--r)">${falta.toLocaleString('pt-PT')} em falta</span>`:''}</span><span class="bar"><i style="width:${tot?Math.round(tenho/tot*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
+ const fl=tot-tenho; // ao começar faltam todas; cada peça contada sai das faltas
+ el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${fl?` · <span style="color:var(--r)">faltam ${fl.toLocaleString('pt-PT')}/${tot.toLocaleString('pt-PT')}</span>`:''}</span><span class="bar" title="Vermelho: peças que faltam"><i style="width:${tot?Math.round(fl/tot*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
 function rowState(row,p){const f=pF.get(p.k),full=f===p.qty;
  row.classList.toggle('ok',full);row.classList.toggle('miss',f!=null&&!full);
- row.querySelector('.step span').textContent=f==null?'–':f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
+ row.querySelector('.step span').textContent=f==null?0:f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
 function partRow(p){const f=pF.get(p.k),full=f===p.qty,ms=pEdit?pMiss(p):(pMissOld.get(p.k)||0);
- return `<div class="frow prow${pEdit?(f==null?'':full?' ok':' miss'):(ms?' miss':'')}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pEdit&&ms?` · <b style="display:inline">falta${ms>1?'m '+ms:' 1'}</b>`:''}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span title="Quantas tens">${f==null?'–':f}</span><button type="button" data-d="1" aria-label="Mais">+</button><button type="button" class="pchk" data-chk aria-pressed="${full}" aria-label="Tenho todas" title="Tenho todas (validada)">✓</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:' 1'}</span>`:'')}</div>`}
+ return `<div class="frow prow${pEdit?(f==null?'':full?' ok':' miss'):(ms?' miss':'')}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pEdit&&ms?` · <b style="display:inline">falta${ms>1?'m '+ms:' 1'}</b>`:''}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span title="Quantas tens">${f==null?0:f}</span><button type="button" data-d="1" aria-label="Mais">+</button><button type="button" class="pchk" data-chk aria-pressed="${full}" aria-label="Tenho todas" title="Tenho todas (validada)">✓</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:' 1'}</span>`:'')}</div>`}
 function renderParts(){
  const q=$('#qp').value.trim().toLowerCase(),fl=$('#pFilter').value;
  let L=pInv.filter(p=>!p.spare);
@@ -1527,7 +1527,7 @@ $('#partsList').addEventListener('click',e=>{
  const row=btn.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;const f=pF.get(k);
  if(btn.dataset.chk!==undefined){if(f==null)pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
  else if(+btn.dataset.d>0){if(f==null){pValMode=true;pF.set(k,1)}else pF.set(k,Math.min(p.qty,f+1))} // + : contar as que tens
- else{if(f==null)pF.set(k,Math.max(0,p.qty-1));else pF.set(k,Math.max(0,f-1))} // − : falta uma
+ else{if(f==null)return;pF.set(k,Math.max(0,f-1))} // − : tira uma (por contar já está a 0)
  rowState(row,p);const sm=row.querySelector('small');sm.innerHTML=`${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pMiss(p)?` · <b style="display:inline">falta${pMiss(p)>1?'m '+pMiss(p):' 1'}</b>`:''}`;
  pValTxt();if($('#pFilter').value==='todo'&&pF.has(k))row.remove();
 });
