@@ -192,7 +192,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .fph.big{width:96px;height:120px;background:#fff;border-radius:10px;border:1px solid var(--line)}
 .fvals input,#fFig input{text-align:center}#fFig #fcLoc,#fFig #fcTheme,#fFig #fcSub{text-align:center}
 .fstate{font-size:12px;font-weight:800;margin-top:4px;color:var(--mute)}
-.mcard .fph{width:64px;height:64px}
+.mpc .fph{width:64px;height:64px}.mpc h3{color:var(--ink)}
 .mset{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--field)}
 .mset .fset{border:0;border-radius:0;background:transparent}
 .mset .ok{border:0;border-left:1px solid var(--line);background:#e3f4e8;color:#1d5e33;font-weight:800;min-width:40px;min-height:32px;font-size:15px}
@@ -291,8 +291,9 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
  <div class="tools hide" id="missTools">
   <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
+  <select id="missSort" aria-label="Ordenar peças em falta"><option value="ref">Ordenar por referência</option><option value="cor">Ordenar por cor</option><option value="qtd">Ordenar por quantidade</option></select>
  </div>
- <div class="figbar hide" id="valAllBar" style="background:#e8f0fe;color:#123a7a"><span id="valAllT" style="flex:1;min-width:180px">Temporário: no Gestor de peças, dá como validadas (contadas) todas as peças dos sets incompletos. Depois vais a cada um e tiras as que faltam.</span><button type="button" class="btn p" id="btnValAll">Validar peças dos incompletos</button></div>
+ <div class="figbar hide" id="valAllBar" style="background:#e8f0fe;color:#123a7a"><span id="valAllT" style="flex:1;min-width:180px">Temporário: no Gestor de peças, dá como validadas (contadas) todas as peças dos sets incompletos. Depois vais a cada um e tiras as que faltam.</span><button type="button" class="btn p" id="btnValAll">Validar peças dos incompletos</button><button type="button" class="btn" id="btnAllComp" style="background:#237841;border-color:#237841;color:#fff">Tudo encontrado → completos</button></div>
  <div class="figbar hide" id="catBar"><span style="flex:1;min-width:180px">Mostra os teus sets à venda a clientes: um link leve para enviar por WhatsApp, Messenger ou outra rede social.</span><button type="button" class="btn y" id="btnCat">📤 Criar catálogo</button></div>
  <div class="figbar hide" id="figBar"><span id="figBarT"></span><button type="button" class="btn y" id="btnFigUpd">Ir buscar minifiguras</button></div>
  <div class="grid" id="grid"></div>
@@ -561,7 +562,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.5.1';
+const VERSION='V7.5.3';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -679,8 +680,9 @@ function renderMissAll(){
  }));
  let list=[...map.values()];
  if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')).join(' ')).toLowerCase().includes(q));
- list.sort((a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'})||String(a.color||'').localeCompare(String(b.color||''),'pt'));
- $('#grid').innerHTML=list.map(g=>`<div class="fcard mcard"><div class="fph">${partImg(g.img)}</div><div style="flex:1;min-width:0">
+ const ref=(a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'}),cor=(a,b)=>String(a.color||'').localeCompare(String(b.color||''),'pt'),so=$('#missSort').value;
+ list.sort(so==='cor'?(a,b)=>cor(a,b)||ref(a,b):so==='qtd'?(a,b)=>b.total-a.total||ref(a,b):(a,b)=>ref(a,b)||cor(a,b));
+ $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc"><div class="fph">${partImg(g.img)}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
   <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>
   <div class="fsets">${g.from.map(f=>`<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}" data-id="${esc(f.id)}">${esc(String(f.num).replace(/-1$/,''))}${f.int?' - nº'+esc(f.int):''}${f.n>1?' ×'+f.n:''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" aria-label="Peça encontrada neste set">✓</button></span>`).join('')}</div>
@@ -691,6 +693,7 @@ function renderMissAll(){
  else e.classList.add('hide');
 }
 $('#qm').addEventListener('input',render);
+$('#missSort').value=store.get('offsets.msort','ref')||'ref';$('#missSort').addEventListener('input',()=>{store.set('offsets.msort',$('#missSort').value);render()});
 /* "Completo": a app só volta a pôr completo sozinha se foi ela que o pôs incompleto (compAuto);
    se foste tu, pergunta primeiro */
 async function autoComplete(obj,apply){if(obj.completo===1)return false;
@@ -831,6 +834,19 @@ $('#figList').addEventListener('click',e=>{const b=e.target.closest('[data-fig]'
  if(e.target.closest('select,button'))return;const r=e.target.closest('.frow'),im=r&&r.querySelector('.fph img');if(im)zoomImg(im.getAttribute('src'))}); // toque na minifigura: imagem grande
 
 /* TEMPORÁRIO: dar como validadas todas as peças dos sets incompletos (sem pedidos ao Rebrickable) */
+$('#btnAllComp').onclick=async()=>{ // temporário: todo o inventário com peças e minifiguras encontradas, sets completos
+ const L=sets.filter(s=>s.dest!=='vend');if(!L.length){$('#valAllT').textContent='Não há sets.';return}
+ const soldOf=s=>{const c={};Object.values(figData).forEach(d=>{if(d.loose&&d.dest==='vend'&&d.fromSet===s.id)c[d.ref]=(c[d.ref]||0)+1});return c};
+ const nP=L.filter(s=>missTotal(s)).length,nF=L.filter(s=>figMiss(s)).length,nI=L.filter(s=>s.completo!==1).length;
+ if(!await ask('Dar tudo como encontrado?',`${L.length} set${L.length>1?'s':''} (todos menos os vendidos):\n• todas as peças ficam contadas e encontradas (${nP} set${nP!==1?'s':''} com peças em falta ficam sem faltas)\n• todas as minifiguras ficam "Tem" (${nF} set${nF!==1?'s':''} com minifiguras em falta)\n• todos passam a Completo (${nI} ainda não estão)\n\nAs minifiguras que vendeste de um set continuam em falta nesse set. Faz um backup antes. Escreve COMPLETAR para confirmar.`,'Completar',null,'COMPLETAR'))return;
+ let keep=0;
+ L.forEach(s=>{const sold=soldOf(s);s.missParts=[];s.partsAllOk=true;s.partsCheckedDate=today();
+  (s.minifigs||[]).forEach(m=>{const v=Math.min(+m.qty||1,sold[m.id]||0);m.missing=v});
+  if(figMiss(s)){keep++;s.completo=0;s.compAuto=true}else{s.completo=1;delete s.compAuto}
+  s.updated=Date.now()});
+ save();render();
+ $('#valAllT').textContent=`Feito: ${L.length-keep} set${L.length-keep!==1?'s':''} completo${L.length-keep!==1?'s':''}, com todas as peças e minifiguras encontradas.${keep?` ${keep} ${keep>1?'ficaram':'ficou'} incompleto${keep>1?'s':''} por ter minifiguras vendidas.`:''}`;
+ flash('Inventário todo dado como encontrado.','ok')};
 $('#btnValAll').onclick=async()=>{
  const L=sets.filter(s=>s.dest!=='vend'&&s.completo===0);
  if(!L.length){$('#valAllT').textContent='Não há sets incompletos.';return}

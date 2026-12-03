@@ -271,3 +271,10 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.5.1
 - Na ficha do set, tocar numa minifigura (foto ou nome) abre a imagem em grande. Os botões "Sets" e Tem/Falta funcionam como antes.
+
+## V7.5.2
+- Botão temporário "Tudo encontrado → completos" (separador Todos), com confirmação escrevendo COMPLETAR. Em todos os sets que não estão vendidos, dá todas as peças como contadas e encontradas, põe todas as minifiguras como "Tem" e passa os sets a Completo. As minifiguras vendidas de um set continuam em falta nesse set.
+
+## V7.5.3
+- Separador "Peças em falta": nova escolha para ordenar por referência, por cor ou por quantidade. A app guarda a última escolha.
+- Correção: no modo escuro, os cartões das peças em falta tinham fundo branco com letra clara (a referência quase não se lia). Agora seguem as cores do tema.
