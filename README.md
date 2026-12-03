@@ -205,3 +205,18 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.4.4
 - Botão temporário no separador Todos: "Validar peças dos incompletos". Marca os sets incompletos (não vendidos) para que, no Gestor de peças, todas as peças apareçam validadas (as faltas já registadas ficam). Não faz pedidos ao Rebrickable nem muda o "Completo".
+
+## V7.4.5
+- Botão flutuante azul "↑ Topo" ao lado do "+ Adicionar set": volta ao topo da página.
+
+## V7.4.6
+- Gestor de peças: ordenar por cor, referência ou quantidade (a escolha fica guardada).
+
+## V7.4.7
+- Quando falta uma peça aparece "falta 1" (antes só "falta").
+
+## V7.4.8
+- Fecho do Gestor de peças com peças por contar: as três opções passam a "Dar como em falta", "Guardar só o contado" e "Voltar à contagem", com a explicação de cada uma. Com peças por contar, a app já não dá o set como completo sozinha.
+
+## V7.4.9
+- Gestor de peças: "82 peças (46 tipos) + 2 extra" e o progresso passa a "Tenho X de 82", com a barra calculada pelas peças que tens.
