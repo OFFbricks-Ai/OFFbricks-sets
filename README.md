@@ -185,3 +185,20 @@ As escolhas ficam guardadas para a vez seguinte.
 - OFFcolours: o nome BrickLink é sempre o principal (sem nome BrickLink, usa o nome Rebrickable, que segue o BrickLink); o nome LEGO e o português ficam por baixo.
 - "Novo (selado)" passa a "Novo".
 - Sets para venda (novos ou usados) têm sempre de ter nº interno.
+
+## V7.3.4
+- Modo escuro: as peças e minifiguras marcadas em falta passam a ter fundo escuro avermelhado (antes ficava uma barra clara que escondia o texto).
+
+## V7.4.0 – Validar peças
+- Em "Marcar peças em falta", cada peça tem um botão ✓ para a dar como validada (vista). Mexer em + ou − também a valida. Mostra o progresso (Validadas X de Y), tem o filtro "Por validar" e "Recomeçar validação".
+- Ao tocar em Concluído com a validação a meio, pergunta se as peças por validar ficam como em falta (todas as unidades) ou como estão. O progresso fica guardado no set.
+
+## V7.4.1
+- Lista de peças: toque em qualquer sítio da miniatura amplia a foto. O texto passa a "72 peças + 1 extra".
+
+## V7.4.2 – Contar as peças que tens
+- Em "Marcar peças em falta" o número entre − e + passa a ser quantas tens (– = ainda por contar). ✓ = tenho todas (fica verde com a quantidade completa). + conta as que tens; − tira uma (falta uma). Vermelho quando faltam peças, com "falta N".
+- Usar só o − marca uma peça em falta sem começar a contagem; ao contar (✓ ou + numa peça por contar), Concluído pergunta o que fazer às peças por contar.
+
+## V7.4.3
+- "Ver peças do set" passa a "Gestor de peças do set".

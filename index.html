@@ -71,14 +71,14 @@ button{cursor:pointer}
 .fset{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800;min-height:32px;color:var(--ink)}
 .fset.v{border-color:#8fc7a0}.fset.miss{color:var(--r);border-color:#f0a3a4}
 .qtyb{font:600 20px Fredoka,sans-serif;white-space:nowrap}
-.chip.miss{color:var(--r);border-color:#f0a3a4;background:#fde8e8}
+.chip.miss{color:light-dark(var(--r),#ff9a9a);border-color:light-dark(#f0a3a4,#8a3536);background:light-dark(#fde8e8,#3b1d20)}
 .figbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:#fff3c4;color:#4a3a00;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
 .flist{display:flex;flex-direction:column;gap:6px}
 .frow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 .frow .fph{width:48px;height:60px;border-radius:6px}
 .frow b{display:block;font-size:14px;line-height:1.2}.frow small{color:var(--mute);font-size:12px;font-weight:700}
 .frow select{border:2px solid var(--line);background:var(--card);border-radius:8px;padding:6px;font-size:14px;font-weight:700;min-height:40px;color:var(--ink)}
-.frow.miss{border-color:#f0a3a4;background:#fde8e8}.frow.miss b{color:var(--r)}
+.frow.miss{border-color:light-dark(#f0a3a4,#8a3536);background:light-dark(#fde8e8,#3b1d20)}.frow.miss b{color:light-dark(var(--r),#ff9a9a)} /* no modo escuro: fundo escuro avermelhado, texto legível */
 .frow select:disabled{opacity:1;border-style:dashed;background:transparent;appearance:none;-webkit-appearance:none;text-align:center}
 .card{background:var(--card);border-radius:16px;border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;width:100%}
 .card:hover{border-color:var(--b)}
@@ -214,6 +214,13 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .step{display:flex;align-items:center;gap:4px}
 .step button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:18px;line-height:1;color:var(--ink)}
 .step span{min-width:26px;text-align:center;font-weight:800}
+.pchk{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--mute);font-weight:900;font-size:17px;margin-left:4px}
+.prow .step{gap:3px}.prow .step button,.prow .pchk{width:32px;height:34px;font-size:16px}.prow .step span{min-width:18px}.prow .pchk{margin-left:3px}
+.pchk[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.frow.prow.ok{border-color:light-dark(#9fd3b0,#2f6b45);background:light-dark(#eef8f1,#18291f)}
+.pval{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-weight:800}
+.pval .bar{flex:1 1 120px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pval .bar i{display:block;height:100%;background:var(--g)}
+.pval button{border:0;background:none;color:var(--b);font-weight:800;text-decoration:underline;padding:0;font-size:13px}
 .pmiss{font-weight:800;color:var(--r);white-space:nowrap}
 .ibox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
 .ibox dt{color:var(--mute);font-weight:800}.ibox dd{margin:0;font-weight:700}
@@ -322,7 +329,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <div class="acts" style="margin-top:8px"><a class="btn" id="btnInstr" target="_blank" rel="noopener">Ver instruções (LEGO)</a></div></div>
   <div class="sec hide" id="figSec"><h4>Minifiguras <small id="figSecN"></small></h4><div id="figList" class="flist"></div></div>
   <div class="sec hide" id="partSec"><h4>Peças em falta <small id="partSecN"></small></h4><div id="partMiss" class="flist"></div>
-   <div class="acts" style="margin-top:8px"><button type="button" class="btn" id="btnParts">Ver peças do set</button></div></div>
+   <div class="acts" style="margin-top:8px"><button type="button" class="btn" id="btnParts">Gestor de peças do set</button></div></div>
 
   <div class="sec"><h4>O meu exemplar</h4>
    <fieldset style="margin:0"><legend>Destino</legend><div class="seg" data-k="dest"><button type="button" data-v="col">Coleção</button><button type="button" data-v="ven">Para venda</button><button type="button" data-v="vend">Vendido</button></div></fieldset>
@@ -456,7 +463,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="dlg">
   <h2><span id="partsTitle">Peças do set</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
   <div class="acts" id="partsTopActs" style="margin:0 0 10px"><span class="sp"></span><button type="button" class="btn" data-close id="partsCancel2">Cancelar</button><button type="button" class="btn p" id="partsDone2">Concluído</button></div>
-  <div class="tools" style="margin-top:0"><input id="qp" type="search" autocomplete="off" placeholder="Procurar peça, cor ou número…" aria-label="Procurar peça"><select id="pFilter" aria-label="Filtro"><option value="">Todas</option><option value="miss">Só as em falta</option></select></div>
+  <div class="tools" style="margin-top:0"><input id="qp" type="search" autocomplete="off" placeholder="Procurar peça, cor ou número…" aria-label="Procurar peça"><select id="pFilter" aria-label="Filtro"><option value="">Todas</option><option value="miss">Só as em falta</option><option value="todo">Por contar</option></select></div>
   <div class="msg" id="partsMsg"></div>
   <div id="partsList" class="flist" style="margin-top:10px"></div>
   <div class="acts"><span class="sp"></span><button type="button" class="btn" data-close id="partsCancel">Cancelar</button><button type="button" class="btn p" id="partsDone">Concluído</button></div>
@@ -547,7 +554,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.3.3';
+const VERSION='V7.4.3';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1159,7 +1166,7 @@ function fcSetsStrip(id){const b=$('#fcSetsBox'),c=id&&figSetsCache[id],L=(c&&c.
 // peças da minifigura (só para ver)
 const figPartsCache={};
 $('#fcParts').onclick=async()=>{
- const id=refOf(fcId);pEdit=false;pWork=new Map();pInv=[];
+ const id=refOf(fcId);pEdit=false;pF=new Map();pMissOld=new Map();pInv=[];
  $('#partsTitle').textContent='Peças da minifigura · '+id;$('#partsDone').classList.add('hide');$('#partsCancel').textContent='Fechar';$('#partsTopActs').classList.add('hide');
  $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
@@ -1451,42 +1458,68 @@ function renderMissParts(){
  $('#partSecN').textContent=t?`(${t})`:'';
  $('#partMiss').innerHTML=L.length?L.map(p=>`<div class="frow prow miss"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name||p.part)}</b><small>${esc(p.part)} · ${colorTxt(p)}</small></div><span class="pmiss">falta${+p.missing>1?'m '+p.missing:''}</span></div>`).join(''):'<p class="hint" style="margin:0">Nenhuma peça marcada em falta.</p>';
  $$('#partMiss .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
- $('#btnParts').textContent=locked?'Ver peças do set':'Marcar peças em falta';
+ $('#btnParts').textContent=locked?'Gestor de peças do set':'Marcar peças em falta';
 }
-let pWork=new Map(),pInv=[],pEdit=false;
+// Lista de peças: o número entre − e + é quantas TENS dessa peça (por omissão "–" = ainda não contada).
+// Verde = tens todas (validada); vermelho = faltam algumas; o ✓ dá logo a peça como completa.
+let pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map();
 async function openParts(){
  const n=normNum($('#iNum').value);if(!n)return;
- pEdit=!locked;pWork=new Map((form.missParts||[]).map(p=>[p.k,+p.missing||0]));pInv=[];
- $('#partsTitle').textContent=(pEdit?'Marcar peças em falta · ':'Peças do set · ')+n.replace(/-1$/,'');
+ pEdit=!locked;pMissOld=new Map((form.missParts||[]).map(p=>[p.k,+p.missing||0]));pInv=[];pF=new Map();
+ const chk=new Set(form.partsChecked||[]);pValMode=chk.size>0; // a validação só começa se já tinha começado, com um ✓ ou a contar com +
+ $('#partsTitle').textContent=(pEdit?'Marcar peças em falta · ':'Gestor de peças do set · ')+n.replace(/-1$/,'');
  $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';$('#partsTopActs').classList.toggle('hide',!pEdit);
  $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
  try{pInv=await getInventory(n)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
  const main=pInv.filter(p=>!p.spare),sp=pInv.filter(p=>p.spare);
- m.textContent=`${main.length} tipos de peça · ${main.reduce((a,p)=>a+p.qty,0)} peças`+(sp.length?(n=>` (sem contar ${n} sobresselente${n>1?'s':''})`)(sp.reduce((a,p)=>a+p.qty,0)):'')+'.';
- renderParts();
+ main.forEach(p=>{const ms=pMissOld.get(p.k)||0;if(ms)pF.set(p.k,Math.max(0,p.qty-ms));else if(chk.has(p.k))pF.set(p.k,p.qty)});
+ m.innerHTML=esc(`${main.length} tipos de peça · ${main.reduce((a,p)=>a+p.qty,0)} peças`+(sp.length?(n=>` + ${n} extra${n>1?'s':''}`)(sp.reduce((a,p)=>a+p.qty,0)):''))+(pEdit?'<div class="pval" id="pVal"></div>':'');
+ pValTxt();renderParts();
 }
-function partRow(p){const ms=pWork.get(p.k)||0;
- return `<div class="frow prow${ms?' miss':''}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span>${ms}</span><button type="button" data-d="1" aria-label="Mais">+</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:''}</span>`:'')}</div>`}
+const pMiss=p=>{const f=pF.get(p.k);return f==null?0:p.qty-f};
+function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!p.spare),n=main.filter(p=>pF.has(p.k)).length,falta=main.reduce((a,p)=>a+pMiss(p),0);
+ el.innerHTML=`<span>Contadas ${n} de ${main.length}${falta?` · <span style="color:var(--r)">faltam ${falta}</span>`:''}</span><span class="bar"><i style="width:${main.length?Math.round(n/main.length*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar validação</button>':''}`}
+function rowState(row,p){const f=pF.get(p.k),full=f===p.qty;
+ row.classList.toggle('ok',full);row.classList.toggle('miss',f!=null&&!full);
+ row.querySelector('.step span').textContent=f==null?'–':f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
+function partRow(p){const f=pF.get(p.k),full=f===p.qty,ms=pEdit?pMiss(p):(pMissOld.get(p.k)||0);
+ return `<div class="frow prow${pEdit?(f==null?'':full?' ok':' miss'):(ms?' miss':'')}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pEdit&&ms?` · <b style="display:inline">falta${ms>1?'m '+ms:' 1'}</b>`:''}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span title="Quantas tens">${f==null?'–':f}</span><button type="button" data-d="1" aria-label="Mais">+</button><button type="button" class="pchk" data-chk aria-pressed="${full}" aria-label="Tenho todas" title="Tenho todas (validada)">✓</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:''}</span>`:'')}</div>`}
 function renderParts(){
- const q=$('#qp').value.trim().toLowerCase(),only=$('#pFilter').value==='miss';
+ const q=$('#qp').value.trim().toLowerCase(),fl=$('#pFilter').value;
  let L=pInv.filter(p=>!p.spare);
  if(q)L=L.filter(p=>(p.name+' '+p.part+' '+p.color).toLowerCase().includes(q));
- if(only)L=L.filter(p=>pWork.get(p.k));
+ if(fl==='miss')L=L.filter(p=>pEdit?pMiss(p)>0:(pMissOld.get(p.k)||0)>0);
+ if(fl==='todo')L=L.filter(p=>!pF.has(p.k));
  $('#partsList').innerHTML=L.length?L.map(partRow).join(''):'<p class="hint" style="margin:0">Nenhuma peça.</p>';
  $$('#partsList .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
 }
 ['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
 $('#partsList').addEventListener('click',e=>{
- const zi=e.target.closest('.fph img');if(zi){zoomImg(zi.getAttribute('src'));return}
- const b=e.target.closest('button[data-d]');if(!b||!pEdit)return;
- const row=b.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;
- const v=Math.max(0,Math.min(p.qty,(pWork.get(k)||0)+(+b.dataset.d)));pWork.set(k,v);
- row.classList.toggle('miss',v>0);row.querySelector('.step span').textContent=v;
+ const zf=e.target.closest('.fph'),zi=zf&&zf.querySelector('img');if(zi){zoomImg(zi.getAttribute('src'));return} // toque em qualquer sítio da miniatura
+ if(!pEdit)return;
+ const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;
+ const row=btn.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;const f=pF.get(k);
+ if(btn.dataset.chk!==undefined){pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
+ else if(+btn.dataset.d>0){if(f==null){pValMode=true;pF.set(k,1)}else pF.set(k,Math.min(p.qty,f+1))} // + : contar as que tens
+ else{if(f==null)pF.set(k,Math.max(0,p.qty-1));else pF.set(k,Math.max(0,f-1))} // − : falta uma
+ rowState(row,p);const sm=row.querySelector('small');sm.innerHTML=`${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pMiss(p)?` · <b style="display:inline">falta${pMiss(p)>1?'m '+pMiss(p):' 1'}</b>`:''}`;
+ pValTxt();if($('#pFilter').value==='todo'&&pF.has(k))row.remove();
 });
-$('#partsDone').onclick=$('#partsDone2').onclick=()=>{
- const inv=new Map(pInv.map(p=>[p.k,p]));const out=[];
- pWork.forEach((v,k)=>{if(!v)return;const p=inv.get(k)||(form.missParts||[]).find(x=>x.k===k);if(p)out.push({k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
+$('#partsMsg').addEventListener('click',async e=>{if(!e.target.closest('#pValReset'))return;
+ if(!await ask('Recomeçar validação?','As peças completas voltam a "–" (por contar). As peças em falta ficam como estão.','Recomeçar'))return;
+ pInv.forEach(p=>{if(pF.get(p.k)===p.qty)pF.delete(p.k)});pValMode=false;pValTxt();renderParts()});
+$('#partsDone').onclick=$('#partsDone2').onclick=async()=>{
+ const main=pInv.filter(p=>!p.spare),todo=main.filter(p=>!pF.has(p.k));
+ if(pEdit&&pValMode&&todo.length){ // validação começada e não acabada
+  const np=todo.reduce((a,p)=>a+p.qty,0);
+  const r=await ask('Peças por contar',`Ficaram ${todo.length} tipo${todo.length!==1?'s':''} de peça por contar (${np} peça${np!==1?'s':''}). Se já viste tudo o que tens, estas estão em falta. O que fazer?`,'Marcar como em falta','Deixar como estão');
+  if(!r)return; // cancelar: continua a contar
+  if(r===true)todo.forEach(p=>pF.set(p.k,0))}
+ form.partsChecked=main.filter(p=>pF.get(p.k)===p.qty).map(p=>p.k);form.partsCheckedDate=form.partsChecked.length?today():'';
+ const out=[];
+ main.forEach(p=>{const v=pMiss(p);if(v>0)out.push({k:p.k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
+ (form.missParts||[]).forEach(x=>{if(!main.some(p=>p.k===x.k))out.push(x)}); // peças que já não estão na lista do Rebrickable ficam como estavam
  const had=(form.missParts||[]).length>0;form.missParts=out;
  if(out.length&&form.completo===1){setSeg('completo',0);form.compAuto=true}
  if(!out.length&&had&&!figMiss(form)&&form.completo!==1)autoComplete(form,formDone);
