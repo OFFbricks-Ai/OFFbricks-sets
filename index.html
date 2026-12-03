@@ -286,6 +286,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  <div class="tools hide" id="missTools">
   <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
  </div>
+ <div class="figbar hide" id="valAllBar" style="background:#e8f0fe;color:#123a7a"><span id="valAllT" style="flex:1;min-width:180px">Temporário: no Gestor de peças, dá como validadas (contadas) todas as peças dos sets incompletos. Depois vais a cada um e tiras as que faltam.</span><button type="button" class="btn p" id="btnValAll">Validar peças dos incompletos</button></div>
  <div class="figbar hide" id="catBar"><span style="flex:1;min-width:180px">Mostra os teus sets à venda a clientes: um link leve para enviar por WhatsApp, Messenger ou outra rede social.</span><button type="button" class="btn y" id="btnCat">📤 Criar catálogo</button></div>
  <div class="figbar hide" id="figBar"><span id="figBarT"></span><button type="button" class="btn y" id="btnFigUpd">Ir buscar minifiguras</button></div>
  <div class="grid" id="grid"></div>
@@ -554,7 +555,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.4.3';
+const VERSION='V7.4.4';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -637,7 +638,7 @@ function render(){
  $('#tools').classList.toggle('hide',!tab||tab==='figs'||tab==='miss');
  $('#missTools').classList.toggle('hide',tab!=='miss');
  $('#figTools').classList.toggle('hide',tab!=='figs');
- $('#fab').textContent=tab==='figs'?'+ Adicionar minifigura':'+ Adicionar set';$('#figBar').classList.add('hide');$('#catBar').classList.toggle('hide',tab!=='ven');
+ $('#fab').textContent=tab==='figs'?'+ Adicionar minifigura':'+ Adicionar set';$('#figBar').classList.add('hide');$('#catBar').classList.toggle('hide',tab!=='ven');$('#valAllBar').classList.toggle('hide',tab!=='all');
  if(tab==='figs'){renderFigs();return}
  if(tab==='miss'){renderMissAll();return}
  if(!tab){$('#grid').innerHTML='';const e=$('#empty');e.classList.remove('hide');
@@ -821,6 +822,16 @@ $('#figSets').addEventListener('click',e=>{const b=e.target.closest('.fset[data-
  if($('#ovSet').classList.contains('on')&&!locked){if(!saveForm())return}
  hide('#ovFig');hide('#ovFigCard');openSet(b.dataset.id)});
 $('#figList').addEventListener('click',e=>{const b=e.target.closest('[data-fig]');if(b)openFigSets(b.dataset.fig)});
+
+/* TEMPORÁRIO: dar como validadas todas as peças dos sets incompletos (sem pedidos ao Rebrickable) */
+$('#btnValAll').onclick=async()=>{
+ const L=sets.filter(s=>s.dest!=='vend'&&s.completo===0);
+ if(!L.length){$('#valAllT').textContent='Não há sets incompletos.';return}
+ const comF=L.filter(s=>(s.missParts||[]).length).length;
+ if(!await ask('Validar peças dos sets incompletos?',`${L.length} set${L.length>1?'s':''} incompleto${L.length>1?'s':''}: no Gestor de peças, todas as peças passam a validadas (contadas e completas).${comF?` Em ${comF} já há peças em falta registadas: essas ficam como estão.`:''} O "Completo" dos sets não muda. Depois vais a cada set e tiras com − as peças que faltam.`,'Validar'))return;
+ L.forEach(s=>{s.partsAllOk=true;s.partsCheckedDate=today();s.updated=Date.now()});save();
+ $('#valAllT').textContent=`Feito: ${L.length} set${L.length>1?'s':''} com as peças todas validadas. Abre cada um → Editar → Marcar peças em falta, tira as que faltam e toca em Concluído.`;
+ flash('Peças dos sets incompletos dadas como validadas.','ok')};
 
 /* ---------- Catálogo para clientes (catalogo.html com os dados no link) ---------- */
 const KCAT='offsets.cat',RBM='https://cdn.rebrickable.com/media/';
@@ -1473,7 +1484,8 @@ async function openParts(){
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
  try{pInv=await getInventory(n)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
  const main=pInv.filter(p=>!p.spare),sp=pInv.filter(p=>p.spare);
- main.forEach(p=>{const ms=pMissOld.get(p.k)||0;if(ms)pF.set(p.k,Math.max(0,p.qty-ms));else if(chk.has(p.k))pF.set(p.k,p.qty)});
+ if(form.partsAllOk)pValMode=true; // marcado pelo botão temporário: tudo validado, menos as faltas já registadas
+ main.forEach(p=>{const ms=pMissOld.get(p.k)||0;if(ms)pF.set(p.k,Math.max(0,p.qty-ms));else if(chk.has(p.k)||form.partsAllOk)pF.set(p.k,p.qty)});
  m.innerHTML=esc(`${main.length} tipos de peça · ${main.reduce((a,p)=>a+p.qty,0)} peças`+(sp.length?(n=>` + ${n} extra${n>1?'s':''}`)(sp.reduce((a,p)=>a+p.qty,0)):''))+(pEdit?'<div class="pval" id="pVal"></div>':'');
  pValTxt();renderParts();
 }
@@ -1516,7 +1528,7 @@ $('#partsDone').onclick=$('#partsDone2').onclick=async()=>{
   const r=await ask('Peças por contar',`Ficaram ${todo.length} tipo${todo.length!==1?'s':''} de peça por contar (${np} peça${np!==1?'s':''}). Se já viste tudo o que tens, estas estão em falta. O que fazer?`,'Marcar como em falta','Deixar como estão');
   if(!r)return; // cancelar: continua a contar
   if(r===true)todo.forEach(p=>pF.set(p.k,0))}
- form.partsChecked=main.filter(p=>pF.get(p.k)===p.qty).map(p=>p.k);form.partsCheckedDate=form.partsChecked.length?today():'';
+ delete form.partsAllOk;form.partsChecked=main.filter(p=>pF.get(p.k)===p.qty).map(p=>p.k);form.partsCheckedDate=form.partsChecked.length?today():'';
  const out=[];
  main.forEach(p=>{const v=pMiss(p);if(v>0)out.push({k:p.k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
  (form.missParts||[]).forEach(x=>{if(!main.some(p=>p.k===x.k))out.push(x)}); // peças que já não estão na lista do Rebrickable ficam como estavam

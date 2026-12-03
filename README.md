@@ -202,3 +202,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.4.3
 - "Ver peças do set" passa a "Gestor de peças do set".
+
+## V7.4.4
+- Botão temporário no separador Todos: "Validar peças dos incompletos". Marca os sets incompletos (não vendidos) para que, no Gestor de peças, todas as peças apareçam validadas (as faltas já registadas ficam). Não faz pedidos ao Rebrickable nem muda o "Completo".
