@@ -558,7 +558,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.4.9';
+const VERSION='V7.4.12';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1471,16 +1471,16 @@ function renderMissParts(){
  sec.classList.remove('hide');
  const L=form.missParts||[],t=missTotal(form);
  $('#partSecN').textContent=t?`(${t})`:'';
- $('#partMiss').innerHTML=L.length?L.map(p=>`<div class="frow prow miss"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name||p.part)}</b><small>${esc(p.part)} · ${colorTxt(p)}</small></div><span class="pmiss">falta${+p.missing>1?'m '+p.missing:' 1'}</span></div>`).join(''):'<p class="hint" style="margin:0">Nenhuma peça marcada em falta.</p>';
+ $('#partMiss').innerHTML=L.length?L.map(p=>`<div class="frow prow miss"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name||p.part)}</b><small>${esc(p.part)} · ${colorTxt(p)}${p.qty?' · ×'+p.qty:''}</small></div><span class="pmiss">falta${+p.missing>1?'m '+p.missing:' 1'}</span></div>`).join(''):'<p class="hint" style="margin:0">Nenhuma peça marcada em falta.</p>';
  $$('#partMiss .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  $('#btnParts').textContent=locked?'Gestor de peças do set':'Marcar peças em falta';
 }
 // Lista de peças: o número entre − e + é quantas TENS dessa peça (por omissão "–" = ainda não contada).
 // Verde = tens todas (validada); vermelho = faltam algumas; o ✓ dá logo a peça como completa.
-let pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map();
+let pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map(),pRecount=false;
 async function openParts(){
  const n=normNum($('#iNum').value);if(!n)return;
- pEdit=!locked;pMissOld=new Map((form.missParts||[]).map(p=>[p.k,+p.missing||0]));pInv=[];pF=new Map();
+ pEdit=!locked;pRecount=false;pMissOld=new Map((form.missParts||[]).map(p=>[p.k,+p.missing||0]));pInv=[];pF=new Map();
  const chk=new Set(form.partsChecked||[]);pValMode=chk.size>0; // a validação só começa se já tinha começado, com um ✓ ou a contar com +
  $('#partsTitle').textContent=(pEdit?'Marcar peças em falta · ':'Gestor de peças do set · ')+n.replace(/-1$/,'');
  $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';$('#partsTopActs').classList.toggle('hide',!pEdit);
@@ -1496,7 +1496,7 @@ async function openParts(){
 const pMiss=p=>{const f=pF.get(p.k);return f==null?0:p.qty-f};
 function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!p.spare),n=main.filter(p=>pF.has(p.k)).length,falta=main.reduce((a,p)=>a+pMiss(p),0);
  const tot=main.reduce((a,p)=>a+p.qty,0),tenho=main.reduce((a,p)=>a+(pF.get(p.k)||0),0); // peças que tens (as por contar contam 0)
- el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${falta?` · <span style="color:var(--r)">faltam ${falta}</span>`:''}</span><span class="bar"><i style="width:${tot?Math.round(tenho/tot*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar validação</button>':''}`}
+ el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${falta?` · <span style="color:var(--r)">faltam ${falta}</span>`:''}</span><span class="bar"><i style="width:${tot?Math.round(tenho/tot*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
 function rowState(row,p){const f=pF.get(p.k),full=f===p.qty;
  row.classList.toggle('ok',full);row.classList.toggle('miss',f!=null&&!full);
  row.querySelector('.step span').textContent=f==null?'–':f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
@@ -1529,22 +1529,24 @@ $('#partsList').addEventListener('click',e=>{
  pValTxt();if($('#pFilter').value==='todo'&&pF.has(k))row.remove();
 });
 $('#partsMsg').addEventListener('click',async e=>{if(!e.target.closest('#pValReset'))return;
- if(!await ask('Recomeçar validação?','As peças completas voltam a "–" (por contar). As peças em falta ficam como estão.','Recomeçar'))return;
- pInv.forEach(p=>{if(pF.get(p.k)===p.qty)pF.delete(p.k)});pValMode=false;pValTxt();renderParts()});
+ if(!await ask('Recomeçar contagem?','Apaga toda a contagem deste set, incluindo as peças em falta: todas as peças voltam a "–" (por contar). No fim, as que não contares ficam em falta e o "Completo" do set passa a depender desta nova contagem.','Recomeçar'))return;
+ pF.clear();pValMode=true;pRecount=true;pValTxt();renderParts()});
 $('#partsDone').onclick=$('#partsDone2').onclick=async()=>{
- const main=pInv.filter(p=>!p.spare),todo=main.filter(p=>!pF.has(p.k));let pTodoLeft=false;
+ const main=pInv.filter(p=>!p.spare),todo=main.filter(p=>!pF.has(p.k));
  if(pEdit&&pValMode&&todo.length){ // validação começada e não acabada
   const np=todo.reduce((a,p)=>a+p.qty,0);
-  const r=await ask('Peças por contar',`Ficaram ${todo.length} tipo${todo.length!==1?'s':''} de peça por contar (${np} peça${np!==1?'s':''}).\n\n• Dar como em falta: estas ${np} peça${np!==1?'s ficam':' fica'} em falta no set (usa se já viste tudo o que tens).\n• Guardar só o contado: ficam por contar, sem contar como falta; podes acabar noutro dia.\n• Voltar à contagem: continuas a contar.`,'Dar como em falta','Guardar só o contado',null,'Voltar à contagem');
-  if(!r)return; // voltar: continua a contar
-  if(r===true)todo.forEach(p=>pF.set(p.k,0));else pTodoLeft=true}
+  // o que não contaste é porque não tens: fica em falta (se continuares noutro dia, vais somando com o +)
+  if(!await ask('Peças por contar',`Ficaram ${todo.length} tipo${todo.length!==1?'s':''} de peça por contar (${np} peça${np!==1?'s':''}). Vão ficar em falta no set.\n\nSe continuares a verificação noutro dia, abre o Gestor de peças e soma com o + as que fores encontrando.`,'Dar como em falta',null,null,'Voltar à contagem'))return; // voltar: continua a contar
+  todo.forEach(p=>pF.set(p.k,0))}
  delete form.partsAllOk;form.partsChecked=main.filter(p=>pF.get(p.k)===p.qty).map(p=>p.k);form.partsCheckedDate=form.partsChecked.length?today():'';
  const out=[];
  main.forEach(p=>{const v=pMiss(p);if(v>0)out.push({k:p.k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
  (form.missParts||[]).forEach(x=>{if(!main.some(p=>p.k===x.k))out.push(x)}); // peças que já não estão na lista do Rebrickable ficam como estavam
  const had=(form.missParts||[]).length>0;form.missParts=out;
- if(out.length&&form.completo===1){setSeg('completo',0);form.compAuto=true}
- if(!out.length&&had&&!pTodoLeft&&!figMiss(form)&&form.completo!==1)autoComplete(form,formDone); // com peças por contar não se dá o set como completo
+ if(pRecount){ // contagem recomeçada: o "Completo" passa a depender só desta contagem
+  const ok=!out.length&&!figMiss(form);if(ok!==(form.completo===1)){setSeg('completo',ok?1:0)}if(ok)delete form.compAuto;else form.compAuto=true}
+ else{if(out.length&&form.completo===1){setSeg('completo',0);form.compAuto=true}
+ if(!out.length&&had&&!figMiss(form)&&form.completo!==1)autoComplete(form,formDone)}
  hide('#ovParts');renderMissParts();
 };
 $('#btnParts').onclick=openParts;

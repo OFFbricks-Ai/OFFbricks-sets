@@ -220,3 +220,13 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.4.9
 - Gestor de peças: "82 peças (46 tipos) + 2 extra" e o progresso passa a "Tenho X de 82", com a barra calculada pelas peças que tens.
+
+## V7.4.10
+- Fecho do Gestor de peças: as peças por contar ficam sempre em falta (o que não contaste é porque não tens). A pergunta tem só "Dar como em falta" e "Voltar à contagem". Para continuar noutro dia, soma com o + as que fores encontrando.
+
+## V7.4.11
+- Ficha do set, peças em falta: mostra também quantas dessa peça e cor tem o set (×3), como no Gestor de peças.
+
+## V7.4.12
+- "Recomeçar validação" passa a "Recomeçar contagem": apaga toda a contagem do set, incluindo as peças em falta (todas voltam a "–").
+- Depois de recomeçar, o "Completo" do set depende só da nova contagem: tudo contado → Completo Sim; peças por contar ficam em falta → Completo Não.
