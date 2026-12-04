@@ -307,3 +307,6 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.5.12
 - Nos cartões da lista de sets, além de "N peças em falta", aparece também "1 minifigura em falta" ou "N minifiguras em falta". O set fica incompleto, como já acontecia.
+
+## V7.5.13
+- Retirados os dois botões temporários do separador Todos: "Validar peças dos incompletos" e "Tudo encontrado → completos".
