@@ -4,11 +4,11 @@ App web (GitHub Pages) para gerir os sets Lego da coleção pessoal e os que est
 Os dados ficam guardados no próprio dispositivo (localStorage). Liga-se à API do Rebrickable para preencher automaticamente nome, tema, subtema, ano, número de peças, minifiguras e imagem do set.
 
 ## Publicar
-1. Cria um repositório (ex.: `OFFsets`) na conta OFFbricks-Ai.
+1. Cria um repositório (ex.: `OFFsets`) na conta `offbricks`.
 2. Envia todos os ficheiros deste zip para a raiz do repositório.
 3. O logótipo OFFbricks do rodapé já vem incluído (`logo-offbricks.png` e `logo-offbricks-claro.png` para o modo escuro).
 4. Settings → Pages → Branch `main` / pasta `/ (root)` → Save.
-5. Abre `https://offbricks-ai.github.io/OFFsets/` e, nas Definições (roda dentada), cola a chave da API do Rebrickable.
+5. Abre `https://offbricks.github.io/OFFsets/` e, nas Definições (roda dentada), cola a chave da API do Rebrickable.
 
 ## Preço no lançamento (Brickset, via Cloudflare)
 O Brickset não deixa a app ligar-se diretamente a partir do navegador, por isso usa-se um pequeno intermediário gratuito na Cloudflare (ficheiro `brickset-worker.js`). A chave do Brickset fica guardada na Cloudflare e não na app.
@@ -23,7 +23,7 @@ O Brickset não deixa a app ligar-se diretamente a partir do navegador, por isso
 
 No mesmo pedido, a app guarda também as datas de venda na LEGO (com a indicação "Descontinuado"), a idade recomendada, as dimensões e o peso da caixa e o código de barras. O botão "Ver instruções (LEGO)" abre a página de instruções do set no site da LEGO.
 
-O intermediário só aceita pedidos de `https://offbricks-ai.github.io` (linha `ORIGENS` no início do ficheiro) e guarda as respostas 30 dias para poupar as 100 pesquisas diárias.
+O intermediário só aceita pedidos de `https://offbricks.github.io` (linha `ORIGENS` no início do ficheiro) e guarda as respostas 30 dias para poupar as 100 pesquisas diárias.
 
 ## Minifiguras
 Ao procurar um set no Rebrickable, a app guarda a lista das minifiguras. Na ficha pode marcar-se as que faltam. O separador Minifiguras mostra todas as minifiguras da coleção, com a quantidade e os sets de onde vêm. Para os sets registados antes, usar "Ir buscar minifiguras" (no separador Minifiguras ou nas Definições).
@@ -128,7 +128,7 @@ As escolhas ficam guardadas para a vez seguinte.
 - Ao abrir, as fichas esquecidas de sets já apagados são limpas.
 
 ## V7.18
-- Aviso vermelho no topo quando a memória do navegador passa ~4 MB (de ~5 MB, partilhados por todas as apps em offbricks-ai.github.io), com botão para exportar a cópia JSON.
+- Aviso vermelho no topo quando a memória do navegador passa ~4 MB (de ~5 MB, partilhados por todas as apps em offbricks.github.io), com botão para exportar a cópia JSON.
 - Se não for possível guardar, o aviso aparece logo (antes só se via nas Definições).
 - Definições: mostra a memória usada.
 

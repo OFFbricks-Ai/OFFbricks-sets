@@ -582,14 +582,14 @@ const copiesOf=(n,id)=>sets.filter(s=>s.num===n&&s.id!==id);
 $('#ver').textContent='Versão '+VERSION;
 
 const save=()=>{if(!store.set(KS,sets))saveFail();else memCheck()};
-/* memória do navegador: ~5 MB partilhados por todas as apps em offbricks-ai.github.io; aviso a partir de ~4 MB */
+/* memória do navegador: ~5 MB partilhados por todas as apps em offbricks.github.io; aviso a partir de ~4 MB */
 const MB=1048576,MEM_WARN=4*MB,MEM_MAX=5*MB;
 function memUsed(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return n}
 const mbTxt=n=>(n/MB).toLocaleString('pt-PT',{minimumFractionDigits:1,maximumFractionDigits:1})+' MB';
 let memWarned=false,memT=0;
 function memShow(full){const u=memUsed();
  $('#memTxt').textContent=full?`Não foi possível guardar: a memória do navegador está cheia (${mbTxt(u)} de cerca de 5 MB). A última alteração pode não ter ficado gravada. Exporta uma cópia JSON já.`
-  :`Atenção: a memória do navegador está quase cheia (${mbTxt(u)} de cerca de 5 MB, partilhados com as outras apps em offbricks-ai.github.io). Exporta uma cópia JSON por segurança.`;
+  :`Atenção: a memória do navegador está quase cheia (${mbTxt(u)} de cerca de 5 MB, partilhados com as outras apps em offbricks.github.io). Exporta uma cópia JSON por segurança.`;
  $('#memWarn').classList.remove('hide')}
 function memCheck(){clearTimeout(memT);memT=setTimeout(()=>{if(!memWarned&&memUsed()>=MEM_WARN){memWarned=true;memShow(false)}},300)}
 function saveFail(){memShow(true);flash('Não foi possível guardar neste navegador: a memória está cheia.','err')}
@@ -1760,7 +1760,7 @@ $('#btnBsKey').onclick=async()=>{
 };
 
 /* ---------- definições ---------- */
-$('#btnCfg').onclick=()=>{{const u=memUsed();$('#memUse').textContent=`Memória usada neste navegador: ${mbTxt(u)} de cerca de 5 MB (partilhada com as outras apps em offbricks-ai.github.io).`+(u>=MEM_WARN?' Está quase cheia.':'');$('#memUse').style.color=u>=MEM_WARN?'var(--r)':'';
+$('#btnCfg').onclick=()=>{{const u=memUsed();$('#memUse').textContent=`Memória usada neste navegador: ${mbTxt(u)} de cerca de 5 MB (partilhada com as outras apps em offbricks.github.io).`+(u>=MEM_WARN?' Está quase cheia.':'');$('#memUse').style.color=u>=MEM_WARN?'var(--r)':'';
   const lb=store.get(KBK,0);$('#memUse').textContent+=(persisted===true?' Armazenamento protegido: o navegador não apaga estes dados sozinho.':persisted===false?' O navegador não aceitou proteger os dados: exporta cópias com frequência.':'')+(lb?` Última cópia: ${new Date(lb).toLocaleDateString('pt-PT')}.`:' Ainda não fizeste nenhuma cópia.')}$('#iAutoBs').checked=bsAuto.on;$('#iBsDay').value=bsAuto.perDay;bsStatus();$('#iKey').value=key;$('#iBsKey').value=bsurl;$('#bsKeyMsg').textContent='';$('#keyMsg').textContent='';$('#bkMsg').textContent='';$('#chkMsg').textContent='';show('#ovCfg')};
 
 /* ---------- temas e subtemas (sugestões) ---------- */

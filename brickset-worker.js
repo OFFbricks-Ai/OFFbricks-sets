@@ -2,7 +2,7 @@
 // A chave do Brickset fica guardada na Cloudflare, como segredo com o nome BRICKSET_KEY.
 // Só aceita pedidos da app no GitHub Pages (e testes abertos diretamente no navegador).
 
-const ORIGENS = ['https://offbricks-ai.github.io'];
+const ORIGENS = ['https://offbricks.github.io', 'https://offbricks-ai.github.io'];
 const METODOS = ['getSets', 'checkKey'];
 const CACHE_DIAS = 7; // as respostas de getSets ficam guardadas 7 dias para poupar pesquisas
 
