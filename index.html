@@ -402,7 +402,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <div class="msg" id="bsRunMsg"></div>
   </div>
   <div class="sec"><h4>Cópia de segurança</h4>
-   <p class="hint" style="margin-top:0">Os dados ficam guardados neste dispositivo. Exporta de vez em quando para não os perderes.</p>
+   <p class="hint" style="margin-top:0">Os dados ficam guardados neste dispositivo. Exporta de vez em quando para não os perderes. A cópia JSON leva também a chave do Rebrickable e o endereço do Cloudflare: não a envies a outras pessoas.</p>
    <div class="acts" style="margin-top:8px">
     <button class="btn" id="btnExp">Exportar (JSON)</button>
     <button class="btn" id="btnCsv">Exportar para Excel (CSV)</button>
@@ -560,7 +560,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.5.13';
+const VERSION='V7.5.14';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1839,7 +1839,7 @@ function download(name,text,type){
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Ficheiro exportado: '+name)}
  catch(e){toast('Não foi possível descarregar. Usa "Copiar dados".')}
 }
-const backup=()=>JSON.stringify({app:'OFFsets',version:VERSION,exported:new Date().toISOString(),sets,figs:figData},null,1);
+const backup=()=>JSON.stringify({app:'OFFsets',version:VERSION,exported:new Date().toISOString(),cfg:{rbKey:key||'',bsUrl:bsurl||''},sets,figs:figData},null,1); // cfg: chave do Rebrickable e endereço do intermediário (Cloudflare)
 const KBK='offsets.lastcopy',KBR='offsets.bkremind'; // data real da última cópia; data do próximo lembrete (chave nova: a antiga podia ter datas a fingir)
 const exportBackup=()=>{download(`offsets-${today()}.json`,backup(),'application/json');store.set(KBK,Date.now());store.set(KBR,0);$('#bkWarn').classList.add('hide')};
 $('#btnExp').onclick=exportBackup;
@@ -1879,7 +1879,11 @@ $('#fileImp').onchange=async e=>{
  try{const d=JSON.parse(await file.text());const arr=Array.isArray(d)?d:d.sets;if(!Array.isArray(arr))throw 0;
   const nf=d&&d.figs&&typeof d.figs==='object'?Object.keys(d.figs).length:null;
   if(!await ask('Importar cópia?',`O ficheiro tem ${arr.length} set${arr.length!==1?'s':''}${nf!=null?' e '+nf+' ficha'+(nf!==1?'s':'')+' de minifiguras':''}. Os dados atuais (${sets.length} set${sets.length!==1?'s':''}${nf!=null?' e '+Object.keys(figData).length+' ficha'+(Object.keys(figData).length!==1?'s':'')+' de minifiguras':''}) vão ser substituídos.`,'Continuar'))return;
-  if(await ask('Substituir mesmo tudo?',`Todos os dados atuais vão ser trocados pelos do ficheiro. Isto não se pode desfazer (se tiveres dúvidas, exporta primeiro uma cópia dos dados atuais). Para confirmar, escreve IMPORTAR.`,'Importar',null,'IMPORTAR')){sets=arr;save();if(d&&d.figs&&typeof d.figs==='object'){figData=d.figs;saveFigs()}render();toast(`${arr.length} sets importados.`)}}
+  if(await ask('Substituir mesmo tudo?',`Todos os dados atuais vão ser trocados pelos do ficheiro. Isto não se pode desfazer (se tiveres dúvidas, exporta primeiro uma cópia dos dados atuais). Para confirmar, escreve IMPORTAR.`,'Importar',null,'IMPORTAR')){sets=arr;save();if(d&&d.figs&&typeof d.figs==='object'){figData=d.figs;saveFigs()}
+   const c=d&&d.cfg&&typeof d.cfg==='object'?d.cfg:{},cfgOk=[]; // repõe a chave do Rebrickable e o endereço do Cloudflare, se vierem no ficheiro
+   if(typeof c.rbKey==='string'&&c.rbKey.trim()){key=c.rbKey.trim();store.set(KK,key);$('#iKey').value=key;cfgOk.push('a chave do Rebrickable')}
+   if(typeof c.bsUrl==='string'&&/^https:\/\/[^\s/]+/i.test(c.bsUrl.trim())){bsurl=c.bsUrl.trim();store.set(KB,bsurl);$('#iBsKey').value=bsurl;cfgOk.push('o endereço do Cloudflare')}
+   render();toast(`${arr.length} sets importados`+(cfgOk.length?`, com ${cfgOk.join(' e ')}.`:'.'));if(cfgOk.length&&key)loadThemes(true)}}
  catch(err){toast('O ficheiro não é uma cópia válida do OFFsets.')}
 };
 

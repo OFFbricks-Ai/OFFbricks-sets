@@ -310,3 +310,7 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.5.13
 - Retirados os dois botões temporários do separador Todos: "Validar peças dos incompletos" e "Tudo encontrado → completos".
+
+## V7.5.14
+- A cópia de segurança (Exportar JSON e Copiar dados) passa a levar também a chave do Rebrickable e o endereço do intermediário do Cloudflare. Ao importar a cópia, a app repõe-nos sozinha. As cópias antigas continuam a funcionar (só não trazem estes dois dados).
+- Aviso nas Definições: a cópia JSON tem a chave, por isso não deve ser enviada a outras pessoas.
