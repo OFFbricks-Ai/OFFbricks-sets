@@ -59,3 +59,4 @@ export default {
     return new Response(texto, { status: r.status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
   },
 };
+

@@ -94,7 +94,7 @@ button{cursor:pointer}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cb h3{font-size:18px}
 .meta{font-size:14px;color:var(--mute);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips+.chips{margin-top:5px}
 .chip{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--field);border:1px solid var(--line)}
 .chip.no{color:var(--r);text-decoration:line-through;opacity:.8}
 .chip.cplus{background:var(--g);border-color:var(--g);color:#fff}legend .chip{vertical-align:middle;margin-left:6px}
@@ -182,7 +182,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 #mClear{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
 .imgfull{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:70;display:none;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
 .imgfull.on{display:flex}.imgfull img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:12px;padding:10px}
-.fcard .fph img,#partsList .fph img,#figList .frow{cursor:zoom-in}#figList select,#figList button{cursor:pointer}
+.fcard .fph img,#partsList .fph img,#figList .frow,#prevImg img{cursor:zoom-in}#figList select,#figList button{cursor:pointer}
 .fname{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
 .fname h3{font-size:16px;line-height:1.2}
 .fbox2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
@@ -302,7 +302,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <footer>
  <span class="ver" id="ver"></span>
- <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="Off Bricks"></picture></span>
+ <span class="pw">Powered by: <picture><source srcset="logo-offbricks-claro.png" media="(prefers-color-scheme: dark)"><img src="logo-offbricks.png" alt="OFFbricks"></picture></span>
 </footer>
 
 <div class="fabs"><button class="fab top" id="fabTop" aria-label="Voltar ao topo da página">↑ Topo</button><button class="fab" id="fab">+ Adicionar set</button></div>
@@ -348,7 +348,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
    <div class="row3">
     <fieldset><legend>Caixa</legend><div class="seg yn" data-k="caixa"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></fieldset>
     <fieldset><legend>Instruções</legend><div class="seg yn" data-k="instr"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></fieldset>
-    <fieldset><legend>Completo <span class="chip cplus hide" id="cPlus" title="Todas as peças, minifiguras e peças extra">Completo+</span></legend><div class="seg yn" data-k="completo"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></fieldset>
+    <fieldset><legend>Completo <span class="chip cplus hide" id="cPlus" title="Todas as peças, minifiguras e peças extra">Completo+</span></legend><div class="seg yn" data-k="completo"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div><div class="msg err" id="compMsg" role="alert"></div></fieldset>
    </div>
    <fieldset class="venOnly"><legend>Estado de conservação</legend><div class="stars" id="stars"><button type="button" data-n="1" aria-label="1 estrela">★</button><button type="button" data-n="2" aria-label="2 estrelas">★</button><button type="button" data-n="3" aria-label="3 estrelas">★</button><button type="button" data-n="4" aria-label="4 estrelas">★</button><button type="button" data-n="5" aria-label="5 estrelas">★</button><span id="starsT"></span></div></fieldset>
    <label class="f" style="margin-top:10px">Localização<input id="iLoc" list="dlLocs" placeholder="ex.: Arrumos, caixa 3"></label>
@@ -372,7 +372,6 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <div class="msg" id="dupMsg"></div>
   <div class="acts">
    <button type="button" class="btn r hide" id="btnDel">Eliminar</button>
-   <button type="button" class="btn y hide" id="btnCopy2">+ Outro exemplar</button>
    <span class="sp"></span>
    <button type="button" class="btn" data-close id="btnCancel">Cancelar</button>
    <button type="button" class="btn p hide" id="btnEdit">Editar</button>
@@ -562,7 +561,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.5.3';
+const VERSION='V7.5.10';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -855,6 +854,7 @@ $('#btnValAll').onclick=async()=>{
  L.forEach(s=>{s.partsAllOk=true;s.partsCheckedDate=today();s.updated=Date.now()});save();
  $('#valAllT').textContent=`Feito: ${L.length} set${L.length>1?'s':''} com as peças todas validadas. Abre cada um → Editar → Actualizar peças, tira as que faltam e toca em Concluído.`;
  flash('Peças dos sets incompletos dadas como validadas.','ok')};
+
 
 /* ---------- Catálogo para clientes (catalogo.html com os dados no link) ---------- */
 const KCAT='offsets.cat',RBM='https://cdn.rebrickable.com/media/';
@@ -1277,7 +1277,8 @@ function card(s){
   <div class="ph">${img}<span class="num">${esc(s.num)}</span><span class="dest${s.dest==='ven'?' v':s.dest==='vend'?' s':''}">${destTxt(s)}</span></div>
   <div class="cb"><h3>${esc(s.name||'Sem nome')}</h3>
    <div class="meta">${[s.theme,s.year,s.parts?(+s.parts).toLocaleString('pt-PT')+' peças':''].filter(Boolean).map(esc).join(' · ')}</div>
-   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${s.valCheck&&s.dest!=='vend'?'<span class="chip miss">Rever valor de venda</span>':''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${ynComp(s)}</div>
+   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.valCheck&&s.dest!=='vend'?'<span class="chip miss">Rever valor de venda</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}</div>
+   <div class="chips">${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${ynComp(s)}</div>
    ${s.loc?`<div class="meta">Local: ${esc(s.loc)}</div>`:''}
    <div class="prices"><span>${s.dest==='vend'?'Preço':'Preço no lançamento'}<br><b>${eur(s.rrp)}</b></span><span>Valor venda<br><b>${eur(s.val)}</b></span>${s.dest==='vend'&&s.sale!=null?`<span>Vendido por<br><b>${eur(s.sale)}</b></span>`:''}</div>
   </div></button>`;
@@ -1288,7 +1289,7 @@ const F={num:'#iNum',name:'#iName',theme:'#iTheme',sub:'#iSub',year:'#iYear',par
 const NUMS=['year','parts','figs','paid','rrp','val','sale'];
 function nextInt(){let m=0;sets.forEach(s=>{const x=parseInt(s.int);if(x)m=Math.max(m,x)});return String(m+1)}
 function setSeg(k,v){if(k==='dest'&&v==='vend'&&form.dest&&form.dest!=='vend')form.prevDest=form.dest; // lembra o destino antes de vendido
- form[k]=v;$$(`.seg[data-k="${k}"] button`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));vis();updCPlus()}
+ form[k]=v;$$(`.seg[data-k="${k}"] button`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));vis();updCPlus();if(k==='completo'&&v!==1)$('#compMsg').textContent=''}
 function updCPlus(){const e=$('#cPlus');if(e)e.classList.toggle('hide',!compPlus(form))}
 const CONS=['','Mau','Razoável','Bom','Muito bom','Como novo'];
 function renderStars(){const n=+form.cons||0;$$('#stars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n));$('#starsT').textContent=n?`${n}/5 · ${CONS[n]}`:'Toca para classificar'}
@@ -1311,6 +1312,7 @@ function preview(){
  p.classList.remove('hide');
  $('#prevImg').innerHTML=img?`<img src="${esc(img)}" alt="">`:BRICK;
  const im=$('#prevImg img');if(im)im.onerror=()=>{$('#prevImg').innerHTML=BRICK};
+ $('#prevImg').onclick=()=>{const i=$('#prevImg img');if(i&&i.complete&&i.naturalWidth)zoomImg(i.getAttribute('src'))}; // toque na foto: imagem grande
  $('#prevName').textContent=$('#iName').value||form.num||'';
  const a=$('#prevLink');a.classList.toggle('hide',!form.url);if(form.url)a.href=form.url;
 }
@@ -1332,9 +1334,8 @@ function openSet(id){
  editId=id;const s=id?sets.find(x=>x.id===id):null;
  form=s?{...s}:{dest:null,estado:null,caixa:1,instr:1,completo:1,date:today(),valDate:today()}; // set novo: destino e estado por escolher
  for(const[k,sel]of Object.entries(F))$(sel).value=form[k]??'';
- fillSubs();renderStars();$('#intMsg').textContent='';$('#destMsg').textContent='';$('#valChkMsg').textContent='As minifiguras deste set mudaram (vendida ou recuperada): confirma este valor.';$('#valChkMsg').classList.toggle('hide',!(s&&s.valCheck));
+ fillSubs();renderStars();$('#compMsg').textContent='';$('#intMsg').textContent='';$('#destMsg').textContent='';$('#valChkMsg').textContent='As minifiguras deste set mudaram (vendida ou recuperada): confirma este valor.';$('#valChkMsg').classList.toggle('hide',!(s&&s.valCheck));
  ['dest','estado','caixa','instr','completo'].forEach(k=>setSeg(k,form[k]));
- $('#btnCopy2').classList.toggle('hide',!s);
  setLock(!!s);
  renderFigList();renderInfo();renderMissParts();
  copiesBox();
@@ -1364,6 +1365,11 @@ function saveForm(){
  if(o.dest==='col')o.estado='expo'; // coleção é sempre exposição
  if(o.dest==='ven'&&!['novo','usado'].includes(o.estado)){dm.textContent='Escolhe o estado: Novo ou Usado.';dm.scrollIntoView({block:'center',behavior:'smooth'});return null}
  if(!o.estado)o.estado=o.prevDest==='col'?'expo':'usado';
+ const cm=$('#compMsg');cm.textContent='';
+ if(o.completo===1&&(missTotal(o)||figMiss(o))){ // com peças ou minifiguras em falta não pode ficar completo (as peças extra não contam)
+  const np=missTotal(o),nf=(o.minifigs||[]).reduce((a,m)=>a+(+m.missing||0),0);
+  cm.textContent=`Este set não pode ficar Completo: falta${np+nf>1?'m':''} ${[np?`${np} peça${np>1?'s':''}`:'',nf?`${nf} minifigura${nf>1?'s':''}`:''].filter(Boolean).join(' e ')}. Escolhe "Não" em Completo, ou atualiza as peças e as minifiguras.`;
+  cm.scrollIntoView({block:'center',behavior:'smooth'});return null}
  if(o.sale!=null&&o.sale!==''&&+o.sale>0){if(o.dest!=='vend'){o.prevDest=o.dest;o.dest='vend'}}else if(o.dest==='vend'&&(o.sale==null||o.sale===''))o.dest=o.prevDest||'ven';
  if(!(o.estado==='usado'||o.dest==='ven'||o.dest==='vend'))o.int='';
  o.int=o.int?String(parseInt(o.int)||''):'';
@@ -1418,21 +1424,6 @@ function copiesBox(){
  $('#copiesL').innerHTML=list.map(s=>`<button type="button" data-id="${esc(s.id)}" class="${s.id===me?'me':''}"><span>${destTxt(s)} · ${EST[estOf(s)]}${s.int?' · '+esc(String(s.num).replace(/-1$/,''))+' - nº'+esc(s.int):''}${s.id===me?' (esta ficha)':''}</span><b>${eur(s.dest==='vend'?s.sale:s.val)}</b></button>`).join('');
 }
 $('#copiesL').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||b.dataset.id===editId)return;if(locked){openSet(b.dataset.id);return}const o=saveForm();if(o)openSet(b.dataset.id)});
-$('#btnCopy2').onclick=()=>{
- const o=locked?sets.find(s=>s.id===editId):saveForm();if(!o)return;
- openSet(null);
- const keep=['num','name','theme','sub','year','parts','figs'];
- keep.forEach(k=>$(F[k]).value=o[k]??'');
- form.img=o.img;form.url=o.url;form.rbUpdated=o.rbUpdated;
- form.minifigs=Array.isArray(o.minifigs)?o.minifigs.map(m=>({...m,missing:0})):undefined;renderFigList();
- form.bsi=o.bsi?{...o.bsi}:undefined;form.man=o.man?{...o.man}:undefined;renderInfo();
- form.missParts=[];renderMissParts();
- form.cons=null;setSeg('dest','ven');setSeg('estado','usado');renderStars();
- $('#iInt').value='';vis();
- $('#setTitle').textContent='Novo exemplar';
- preview();copiesBox();$('#dupMsg').textContent='';
- setTimeout(()=>$('#iInt').focus(),50);
-};
 $('#btnDel').onclick=async()=>{
  const sid=editId,s=sets.find(x=>x.id===sid);if(!s)return;
  const keys=Object.keys(figData).filter(k=>k.includes('@'+sid+'#')),withData=keys.filter(k=>Object.keys(figData[k]||{}).length);

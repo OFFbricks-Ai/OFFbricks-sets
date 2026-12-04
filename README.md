@@ -6,7 +6,7 @@ Os dados ficam guardados no próprio dispositivo (localStorage). Liga-se à API 
 ## Publicar
 1. Cria um repositório (ex.: `OFFsets`) na conta OFFbricks-Ai.
 2. Envia todos os ficheiros deste zip para a raiz do repositório.
-3. O logótipo Off Bricks do rodapé já vem incluído (`logo-offbricks.png` e `logo-offbricks-claro.png` para o modo escuro).
+3. O logótipo OFFbricks do rodapé já vem incluído (`logo-offbricks.png` e `logo-offbricks-claro.png` para o modo escuro).
 4. Settings → Pages → Branch `main` / pasta `/ (root)` → Save.
 5. Abre `https://offbricks-ai.github.io/OFFsets/` e, nas Definições (roda dentada), cola a chave da API do Rebrickable.
 
@@ -278,3 +278,26 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.5.3
 - Separador "Peças em falta": nova escolha para ordenar por referência, por cor ou por quantidade. A app guarda a última escolha.
 - Correção: no modo escuro, os cartões das peças em falta tinham fundo branco com letra clara (a referência quase não se lia). Agora seguem as cores do tema.
+
+## V7.5.4
+- O nome passa a ser escrito "OFFbricks" em toda a app (texto alternativo do logótipo no rodapé e no catálogo).
+
+## V7.5.5
+- O botão temporário passa a ser um só, verde: "Validar peças → todos completos". Em todos os sets que não estão vendidos, dá todas as peças e minifiguras como encontradas e passa os sets a Completo. Pede para escrever COMPLETAR.
+
+## V7.5.6
+- Desfeita a V7.5.5: voltam os dois botões temporários como estavam na V7.5.4, "Validar peças dos incompletos" e "Tudo encontrado → completos".
+
+
+## V7.5.7
+- Volta à linha de produção (sem os preços do BrickLink da V20 temporária).
+- Na ficha do set, tocar na foto do set abre a imagem em grande.
+
+## V7.5.8
+- Retirado o botão "+ Outro exemplar" da ficha do set. Para juntar outro exemplar, usa "+ Adicionar set" com o mesmo número.
+
+## V7.5.9
+- Um set com peças ou minifiguras em falta já não pode ficar Completo (as peças extra não contam). Se marcares Completo à mão, a app não deixa gravar e pede para escolheres "Não" em Completo, ou para atualizares as peças e as minifiguras.
+
+## V7.5.10
+- Nos cartões da lista de sets, as características aparecem por esta ordem: nº interno, estado, estrelas, Descontinuado, nº de exemplares (e os avisos de peças em falta ou de rever o valor). Numa linha própria, no fim: Caixa, Instruções e Completo.
