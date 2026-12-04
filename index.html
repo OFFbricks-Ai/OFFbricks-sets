@@ -469,7 +469,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="ov" id="ovParts" role="dialog" aria-modal="true" aria-labelledby="partsTitle">
  <div class="dlg">
   <h2><span id="partsTitle">Peças do set</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
-  <div class="acts" id="partsTopActs" style="margin:0 0 10px"><span class="sp"></span><button type="button" class="btn" data-close id="partsCancel2">Cancelar</button><button type="button" class="btn p" id="partsDone2">Concluído</button></div>
+  <div class="acts" id="partsTopActs" style="margin:0 0 10px"><span class="sp"></span><button type="button" class="btn y hide" id="partsEdit">Editar</button><button type="button" class="btn" data-close id="partsCancel2">Cancelar</button><button type="button" class="btn p" id="partsDone2">Concluído</button></div>
   <div class="tools" style="margin-top:0"><input id="qp" type="search" autocomplete="off" placeholder="Procurar peça, cor ou número…" aria-label="Procurar peça"><select id="pFilter" aria-label="Filtro"><option value="">Todas</option><option value="miss">Só as em falta</option><option value="todo">Por contar</option></select><select id="pSort" aria-label="Ordenar"><option value="">Ordem do set</option><option value="cor">Ordenar por cor</option><option value="ref">Ordenar por referência</option><option value="qtd">Ordenar por quantidade</option></select></div>
   <div class="msg" id="partsMsg"></div>
   <div id="partsList" class="flist" style="margin-top:10px"></div>
@@ -561,7 +561,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.5.10';
+const VERSION='V7.5.12';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -670,6 +670,7 @@ function flash(t,kind){const el=document.createElement('div');el.className='toas
 
 /* ---------- peças em falta: listagem geral ---------- */
 const figMiss=s=>(s.minifigs||[]).some(m=>+m.missing>0);
+const figMissN=s=>(s.minifigs||[]).reduce((a,m)=>a+(+m.missing||0),0); // quantas minifiguras faltam no set
 function renderMissAll(){
  const q=$('#qm').value.trim().toLowerCase(),map=new Map();
  sets.filter(s=>owned(s)&&(s.missParts||[]).length).forEach(s=>s.missParts.forEach(p=>{
@@ -1277,7 +1278,7 @@ function card(s){
   <div class="ph">${img}<span class="num">${esc(s.num)}</span><span class="dest${s.dest==='ven'?' v':s.dest==='vend'?' s':''}">${destTxt(s)}</span></div>
   <div class="cb"><h3>${esc(s.name||'Sem nome')}</h3>
    <div class="meta">${[s.theme,s.year,s.parts?(+s.parts).toLocaleString('pt-PT')+' peças':''].filter(Boolean).map(esc).join(' · ')}</div>
-   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.valCheck&&s.dest!=='vend'?'<span class="chip miss">Rever valor de venda</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}</div>
+   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.valCheck&&s.dest!=='vend'?'<span class="chip miss">Rever valor de venda</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}${figMissN(s)?`<span class="chip miss">${figMissN(s)} minifigura${figMissN(s)>1?'s':''} em falta</span>`:''}</div>
    <div class="chips">${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${ynComp(s)}</div>
    ${s.loc?`<div class="meta">Local: ${esc(s.loc)}</div>`:''}
    <div class="prices"><span>${s.dest==='vend'?'Preço':'Preço no lançamento'}<br><b>${eur(s.rrp)}</b></span><span>Valor venda<br><b>${eur(s.val)}</b></span>${s.dest==='vend'&&s.sale!=null?`<span>Vendido por<br><b>${eur(s.sale)}</b></span>`:''}</div>
@@ -1499,7 +1500,8 @@ async function openParts(){
  pEdit=!locked;pRecount=false;pMissOld=new Map();(form.missParts||[]).forEach(p=>pMissOld.set(p.k,Math.max(pMissOld.get(p.k)||0,+p.missing||0)));pInv=[];pF=new Map();
  const chk=new Set(form.partsChecked||[]);pValMode=chk.size>0; // a validação só começa se já tinha começado, com um ✓ ou a contar com +
  $('#partsTitle').textContent=(pEdit?'Actualizar peças · ':'Gestor de peças do set · ')+n.replace(/-1$/,'');
- $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';$('#partsTopActs').classList.toggle('hide',!pEdit);
+ $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';$('#partsTopActs').classList.remove('hide');
+ $('#partsEdit').classList.toggle('hide',pEdit);$('#partsCancel2').textContent=pEdit?'Cancelar':'Fechar';$('#partsDone2').classList.toggle('hide',!pEdit);
  $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
  try{pInv=await getInventory(n)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
@@ -1552,6 +1554,7 @@ $('#partsList').addEventListener('click',e=>{
 $('#partsMsg').addEventListener('click',async e=>{if(!e.target.closest('#pValReset'))return;
  if(!await ask('Recomeçar contagem?','Apaga toda a contagem deste set e todas as peças voltam a "0". No fim, as que não contares ficam em falta e o "Completo"/"Incompleto" passa a depender dessa nova contagem.','Recomeçar'))return;
  pF.clear();pValMode=true;pRecount=true;pValTxt();renderParts()});
+$('#partsEdit').onclick=()=>{setLock(false);openParts()}; // do Gestor de peças (só ver) passa logo a Actualizar peças, sem voltar à ficha
 $('#partsDone').onclick=$('#partsDone2').onclick=async()=>{
  const main=pInv.filter(p=>!p.spare),todo=main.filter(p=>!pF.has(p.k));
  const flt=main.reduce((a,p)=>a+p.qty-(pF.get(p.k)||0),0); // tudo o que está abaixo da quantidade pedida (as por contar contam 0)

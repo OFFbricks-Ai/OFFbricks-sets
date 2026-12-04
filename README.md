@@ -301,3 +301,9 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.5.10
 - Nos cartões da lista de sets, as características aparecem por esta ordem: nº interno, estado, estrelas, Descontinuado, nº de exemplares (e os avisos de peças em falta ou de rever o valor). Numa linha própria, no fim: Caixa, Instruções e Completo.
+
+## V7.5.11
+- No "Gestor de peças do set" (só para ver), há agora um botão "Editar" no topo, que passa logo a "Actualizar peças" sem voltar à ficha. No topo aparecem só "Editar" e "Fechar"; ao editar, "Cancelar" e "Concluído".
+
+## V7.5.12
+- Nos cartões da lista de sets, além de "N peças em falta", aparece também "1 minifigura em falta" ou "N minifiguras em falta". O set fica incompleto, como já acontecia.
