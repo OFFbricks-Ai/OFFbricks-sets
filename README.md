@@ -314,3 +314,12 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.5.14
 - A cópia de segurança (Exportar JSON e Copiar dados) passa a levar também a chave do Rebrickable e o endereço do intermediário do Cloudflare. Ao importar a cópia, a app repõe-nos sozinha. As cópias antigas continuam a funcionar (só não trazem estes dois dados).
 - Aviso nas Definições: a cópia JSON tem a chave, por isso não deve ser enviada a outras pessoas.
+
+## V7.6.0 – Gavetas
+- Novo separador "Gavetas" para as peças soltas (que não pertencem a nenhum set), arrumadas em gavetas numeradas.
+- Cada gaveta tem um número e uma descrição (ex.: 54 · Brick 1 x 1). Botão "+ Nova gaveta".
+- Dentro da gaveta, "+ Adicionar peça": escreve o número da peça (do Rebrickable ou do BrickLink) ou o nome, escolhe a cor e põe a quantidade. "Muitas (999)" = muitas, não contadas. "Guardar e outra cor" guarda e deixa logo escolher a cor seguinte da mesma peça.
+- Na gaveta, a quantidade de cada peça muda com − e +, ou escrevendo o número. 🗑 tira a peça da gaveta.
+- Procura no separador Gavetas: por número da peça, nome, cor ou número da gaveta (ex.: 3005, 1x1 red, 54). Mostra em grande a gaveta onde está cada peça.
+- No separador "Peças em falta", as peças que tens nas gavetas mostram "📦 Gaveta 54 · 37" (toca para abrir a gaveta). Nova escolha "Só as que tenho nas gavetas".
+- As gavetas vão na cópia de segurança (JSON) e voltam ao importar.
