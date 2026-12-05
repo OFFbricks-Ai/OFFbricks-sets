@@ -246,14 +246,6 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 .clist{display:flex;flex-direction:column;gap:6px}.clist button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:2px solid var(--line);background:var(--field);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}.clist button:hover{border-color:var(--b)}.clist .me{border-color:var(--b);cursor:default}
 .chip.n{background:var(--b);color:#fff;border-color:var(--b)}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-.gcard,.gitem{cursor:pointer;color:var(--ink)}.gcard{align-items:center}.gt{display:block;font-size:16px;line-height:1.2;font-weight:800}.gitem .meta,.gcard .meta{display:block}
-.gno{flex:none;width:76px;height:76px;border-radius:14px;background:var(--y);color:#1b1b1b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 30px Fredoka,sans-serif;line-height:1}.gno small{font:800 11px system-ui,sans-serif;text-transform:uppercase;margin-bottom:2px}
-.gth{display:flex;gap:4px;margin-top:6px}.gth i{width:34px;height:34px;background:#fff;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}.gth img{max-width:100%;max-height:100%;object-fit:contain}.gth svg{width:70%;opacity:.5}
-.gbig{display:inline-block;margin-top:6px;background:var(--y);color:#1b1b1b;border-radius:8px;padding:3px 9px;font:600 17px Fredoka,sans-serif}.gbig small{font:700 12px system-ui,sans-serif}
-.ghits{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.ghit{border:0;background:var(--y);color:#1b1b1b;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;min-height:32px;cursor:pointer}
-.gprow{grid-template-columns:48px minmax(0,1fr)}.gprow .gq{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.gq .btn{min-height:40px;padding:6px 12px}.gq input{width:80px;min-height:40px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 8px;font-size:16px;font-weight:700;color:var(--ink);text-align:center}.gmany.on{background:var(--y);border-color:#e0b400;color:#1b1b1b}
-.gcols{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:320px;overflow-y:auto}.gcol{border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;min-height:38px;cursor:pointer;text-align:left}.gcol.on{border-color:var(--b);background:light-dark(#e8f0fe,#1d2b44)}.gcol b{color:var(--g)}.gcol small{color:var(--mute)}
-
 @media(max-width:560px){.bar .sp{display:none}.bar>div:nth-child(2){flex:1}#btnCfg{order:2}.hlinks{order:3;flex-basis:100%;padding-left:58px;gap:6px;flex-wrap:nowrap}.spbtn{padding:0 9px;font-size:14px;height:40px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab{padding:8px 10px;font-size:14px;white-space:nowrap}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.bar h1{font-size:25px}.stat b{font-size:19px}.fab{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -283,7 +275,6 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
   <button class="tab" data-t="vend" aria-pressed="false">Vendidos <small id="cVend"></small></button>
   <button class="tab" data-t="figs" aria-pressed="false">Minifiguras <small id="cFigs"></small></button>
   <button class="tab" data-t="miss" aria-pressed="false">Peças em falta <small id="cMiss"></small></button>
-  <button class="tab" data-t="gav" aria-pressed="false">Stock de peças <small id="cGav"></small></button>
  </div>
  <div class="tools hide" id="tools">
   <input id="q" type="search" autocomplete="off" placeholder="Procurar por número, nome, tema, localização…" aria-label="Procurar">
@@ -300,10 +291,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
  </div>
  <div class="tools hide" id="missTools">
   <input id="qm" type="search" autocomplete="off" placeholder="Procurar por referência, nome, cor ou set…" aria-label="Procurar peça em falta">
-  <select id="missSort" aria-label="Ordenar peças em falta"><option value="ref">Ordenar por referência</option><option value="cor">Ordenar por cor</option><option value="qtd">Ordenar por quantidade</option></select><select id="missGav" aria-label="Gavetas"><option value="">Todas as peças em falta</option><option value="have">Só as que tenho no stock</option></select>
- </div>
- <div class="tools hide" id="gavTools">
-  <input id="qg" type="search" autocomplete="off" placeholder="Procurar peça, cor ou gaveta (ex.: 3005, 1 x 1 red, 54)…" aria-label="Procurar no stock de peças">
+  <select id="missSort" aria-label="Ordenar peças em falta"><option value="ref">Ordenar por referência</option><option value="cor">Ordenar por cor</option><option value="qtd">Ordenar por quantidade</option></select>
  </div>
  <div class="figbar hide" id="catBar"><span style="flex:1;min-width:180px">Mostra os teus sets à venda a clientes: um link leve para enviar por WhatsApp, Messenger ou outra rede social.</span><button type="button" class="btn y" id="btnCat">📤 Criar catálogo</button></div>
  <div class="figbar hide" id="figBar"><span id="figBarT"></span><button type="button" class="btn y" id="btnFigUpd">Ir buscar minifiguras</button></div>
@@ -560,44 +548,6 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 <div class="imgfull" id="imgFull" role="dialog" aria-label="Imagem ampliada (toca para fechar)"><img id="imgFullI" alt=""></div>
 
 <!-- Confirmação -->
-<!-- Gaveta -->
-<div class="ov" id="ovGav" role="dialog" aria-modal="true" aria-labelledby="gvTitle">
- <div class="dlg">
-  <h2><span id="gvTitle">Gaveta</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
-  <div class="row"><label class="f">Nº da gaveta<input id="gvNo" inputmode="numeric" autocomplete="off"></label><label class="f">O que lá está<input id="gvName" autocomplete="off" placeholder="ex.: Brick 1 x 1"></label></div>
-  <div class="acts" style="margin-top:10px"><button type="button" class="btn r hide" id="gvDel">Eliminar gaveta</button><span class="sp"></span><button type="button" class="btn p" id="gvSave">Guardar</button></div>
-  <div class="msg" id="gvMsg"></div>
-  <div id="gvItemsBox" class="sec hide">
-   <h4>Peças nesta gaveta</h4>
-   <p class="hint" id="gvSum" style="margin:0 0 8px"></p>
-   <div class="tools" style="margin-top:0"><input id="gvQ" type="search" autocomplete="off" placeholder="Procurar nesta gaveta…" aria-label="Procurar nesta gaveta"><button type="button" class="btn y" id="gvAdd">+ Adicionar peça</button></div>
-   <p class="hint">Quantidade 999 (botão "Muitas") = muitas, não contadas.</p>
-   <div id="gvItems" class="flist" style="margin-top:10px"></div>
-  </div>
- </div>
-</div>
-
-<!-- Peça para a gaveta -->
-<div class="ov" id="ovGp" role="dialog" aria-modal="true" aria-labelledby="gpTitle">
- <div class="dlg">
-  <h2><span id="gpTitle">Peça para a gaveta</span><span style="flex:1"></span><button type="button" class="ibtn" data-close aria-label="Fechar">✕</button></h2>
-  <div class="look"><label class="f">Número da peça (Rebrickable ou BrickLink) ou nome<input id="gpIn" autocomplete="off" placeholder="ex.: 3005 ou brick 1 x 1"></label><button type="button" class="btn y" id="gpFind">Procurar</button></div>
-  <div class="msg" id="gpMsg"></div>
-  <div id="gpChoices" class="flist" style="margin-top:8px"></div>
-  <div id="gpBox" class="hide">
-   <div class="fchead" id="gpHead" style="margin-top:10px"></div>
-   <div class="sec"><h4>Escolhe a cor</h4>
-    <input id="gpCq" type="search" class="msel" autocomplete="off" placeholder="Procurar cor (ex.: red, blue, gray)…" aria-label="Procurar cor">
-    <div id="gpColors" class="gcols"></div>
-   </div>
-   <div id="gpQtyBox" class="sec hide">
-    <label class="f"><span id="gpQtyL">Quantidade</span><input id="gpQty" type="number" inputmode="numeric" min="0" max="999" placeholder="ex.: 37"></label>
-    <div class="acts" style="margin-top:8px"><button type="button" class="btn" id="gpMany">Muitas (999)</button><span class="sp"></span><button type="button" class="btn" id="gpSaveMore">Guardar e outra cor</button><button type="button" class="btn p" id="gpSave">Guardar</button></div>
-   </div>
-  </div>
- </div>
-</div>
-
 <div class="ov" id="ovAsk" role="alertdialog" aria-modal="true">
  <div class="dlg" style="max-width:420px;margin-top:20vh">
   <h2 id="askT">Tens a certeza?</h2><p id="askP" style="white-space:pre-line"></p>
@@ -610,7 +560,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.6.0';
+const VERSION='V7.5.14';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -653,9 +603,6 @@ function stats(list){
  let tiles;
  if(tab==='miss'){
   tiles=[['Valor investido',eur(0)],['Valor atual',eur(0)],['Valorização',sgn(0)],['Valor para venda',eur(0)]];
- }else if(tab==='gav'){
-  const P=gav.p.filter(p=>gOf(p.g));
-  tiles=[['Gavetas',gav.d.length.toLocaleString('pt-PT')],['Peças diferentes',new Set(P.map(p=>p.part)).size.toLocaleString('pt-PT')],['Peças e cores',P.length.toLocaleString('pt-PT')],['Unidades',gSum(P)]];
  }else if(tab==='vend'){
   const LF=Object.values(figData).filter(f=>f.loose&&f.dest==='vend');
   const paid=sum(list,'paid')+sum(LF,'paid'),sold=sum(list,'sale')+sum(LF,'sold');
@@ -682,7 +629,7 @@ function stats(list){
 
 function render(){
  const c=t=>sets.filter(s=>t==='all'||s.dest===t).length;
- $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');$('#cVend').textContent=c('vend');$('#cMiss').textContent=sets.filter(owned).reduce((a,s)=>a+missTotal(s),0);$('#cGav').textContent=gav.d.length||'';
+ $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');$('#cVend').textContent=c('vend');$('#cMiss').textContent=sets.filter(owned).reduce((a,s)=>a+missTotal(s),0);
  $('#cFigs').textContent=sets.filter(owned).reduce((a,s)=>a+figsOwned(s),0)+Object.values(figData).filter(d=>d.loose&&d.dest!=='vend').length;
  const themes=[...new Set(sets.map(s=>s.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  const ft=$('#fTheme'),cur=ft.value;
@@ -693,13 +640,12 @@ function render(){
  const q=$('#q').value.trim().toLowerCase();
  let list=sets.filter(s=>!tab||tab==='all'||tab==='figs'||tab==='miss'||s.dest===tab);
  stats(list);
- $('#tools').classList.toggle('hide',!tab||tab==='figs'||tab==='miss'||tab==='gav');
- $('#missTools').classList.toggle('hide',tab!=='miss');$('#gavTools').classList.toggle('hide',tab!=='gav');
+ $('#tools').classList.toggle('hide',!tab||tab==='figs'||tab==='miss');
+ $('#missTools').classList.toggle('hide',tab!=='miss');
  $('#figTools').classList.toggle('hide',tab!=='figs');
- $('#fab').textContent=tab==='figs'?'+ Adicionar minifigura':tab==='gav'?'+ Nova gaveta':'+ Adicionar set';$('#figBar').classList.add('hide');$('#catBar').classList.toggle('hide',tab!=='ven');
+ $('#fab').textContent=tab==='figs'?'+ Adicionar minifigura':'+ Adicionar set';$('#figBar').classList.add('hide');$('#catBar').classList.toggle('hide',tab!=='ven');
  if(tab==='figs'){renderFigs();return}
  if(tab==='miss'){renderMissAll();return}
- if(tab==='gav'){renderGav();return}
  if(!tab){$('#grid').innerHTML='';const e=$('#empty');e.classList.remove('hide');
   e.innerHTML=sets.length?'<p>Toca em <b>Todos</b>, <b>Coleção particular</b> ou <b>Para venda</b> para ver os sets, ou em <b>Minifiguras</b> para ver as minifiguras.</p>':BRICK.replace('<svg','<svg aria-hidden="true"')+'<h3>A prateleira está vazia</h3><p>Toca em <b>+ Adicionar set</b> e escreve o número do set para ir buscar os dados ao Rebrickable.</p>';return}
  if(ft.value)list=list.filter(s=>s.theme===ft.value);
@@ -733,20 +679,19 @@ function renderMissAll(){
  }));
  let list=[...map.values()];
  if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')).join(' ')).toLowerCase().includes(q));
- if($('#missGav').value==='have')list=list.filter(g=>gHits(g.k).length);
  const ref=(a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'}),cor=(a,b)=>String(a.color||'').localeCompare(String(b.color||''),'pt'),so=$('#missSort').value;
  list.sort(so==='cor'?(a,b)=>cor(a,b)||ref(a,b):so==='qtd'?(a,b)=>b.total-a.total||ref(a,b):(a,b)=>ref(a,b)||cor(a,b));
  $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc"><div class="fph">${partImg(g.img)}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
-  <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>${gHits(g.k).length?'<div class="ghits">'+gHitTxt(g.k)+'</div>':''}
+  <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>
   <div class="fsets">${g.from.map(f=>`<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}" data-id="${esc(f.id)}">${esc(String(f.num).replace(/-1$/,''))}${f.int?' - nº'+esc(f.int):''}${f.n>1?' ×'+f.n:''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" aria-label="Peça encontrada neste set">✓</button></span>`).join('')}</div>
  </div></div>`).join('');
  $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  const e=$('#empty');
- if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?($('#missGav').value==='have'?'Nenhuma das peças em falta está registada no stock de peças.':'Nenhuma peça corresponde à procura.'):'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+'</p>'}
+ if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?'Nenhuma peça corresponde à procura.':'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+'</p>'}
  else e.classList.add('hide');
 }
-$('#qm').addEventListener('input',render);$('#missGav').addEventListener('input',render);
+$('#qm').addEventListener('input',render);
 $('#missSort').value=store.get('offsets.msort','ref')||'ref';$('#missSort').addEventListener('input',()=>{store.set('offsets.msort',$('#missSort').value);render()});
 /* "Completo": a app só volta a pôr completo sozinha se foi ela que o pôs incompleto (compAuto);
    se foste tu, pergunta primeiro */
@@ -1894,7 +1839,7 @@ function download(name,text,type){
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Ficheiro exportado: '+name)}
  catch(e){toast('Não foi possível descarregar. Usa "Copiar dados".')}
 }
-const backup=()=>JSON.stringify({app:'OFFsets',version:VERSION,exported:new Date().toISOString(),cfg:{rbKey:key||'',bsUrl:bsurl||''},sets,figs:figData,gav},null,1); // cfg: chave do Rebrickable e endereço do intermediário (Cloudflare)
+const backup=()=>JSON.stringify({app:'OFFsets',version:VERSION,exported:new Date().toISOString(),cfg:{rbKey:key||'',bsUrl:bsurl||''},sets,figs:figData},null,1); // cfg: chave do Rebrickable e endereço do intermediário (Cloudflare)
 const KBK='offsets.lastcopy',KBR='offsets.bkremind'; // data real da última cópia; data do próximo lembrete (chave nova: a antiga podia ter datas a fingir)
 const exportBackup=()=>{download(`offsets-${today()}.json`,backup(),'application/json');store.set(KBK,Date.now());store.set(KBR,0);$('#bkWarn').classList.add('hide')};
 $('#btnExp').onclick=exportBackup;
@@ -1935,170 +1880,12 @@ $('#fileImp').onchange=async e=>{
   const nf=d&&d.figs&&typeof d.figs==='object'?Object.keys(d.figs).length:null;
   if(!await ask('Importar cópia?',`O ficheiro tem ${arr.length} set${arr.length!==1?'s':''}${nf!=null?' e '+nf+' ficha'+(nf!==1?'s':'')+' de minifiguras':''}. Os dados atuais (${sets.length} set${sets.length!==1?'s':''}${nf!=null?' e '+Object.keys(figData).length+' ficha'+(Object.keys(figData).length!==1?'s':'')+' de minifiguras':''}) vão ser substituídos.`,'Continuar'))return;
   if(await ask('Substituir mesmo tudo?',`Todos os dados atuais vão ser trocados pelos do ficheiro. Isto não se pode desfazer (se tiveres dúvidas, exporta primeiro uma cópia dos dados atuais). Para confirmar, escreve IMPORTAR.`,'Importar',null,'IMPORTAR')){sets=arr;save();if(d&&d.figs&&typeof d.figs==='object'){figData=d.figs;saveFigs()}
-   if(d&&d.gav&&Array.isArray(d.gav.d)&&Array.isArray(d.gav.p)){gav=d.gav;saveGav()}
    const c=d&&d.cfg&&typeof d.cfg==='object'?d.cfg:{},cfgOk=[]; // repõe a chave do Rebrickable e o endereço do Cloudflare, se vierem no ficheiro
    if(typeof c.rbKey==='string'&&c.rbKey.trim()){key=c.rbKey.trim();store.set(KK,key);$('#iKey').value=key;cfgOk.push('a chave do Rebrickable')}
    if(typeof c.bsUrl==='string'&&/^https:\/\/[^\s/]+/i.test(c.bsUrl.trim())){bsurl=c.bsUrl.trim();store.set(KB,bsurl);$('#iBsKey').value=bsurl;cfgOk.push('o endereço do Cloudflare')}
    render();toast(`${arr.length} sets importados`+(cfgOk.length?`, com ${cfgOk.join(' e ')}.`:'.'));if(cfgOk.length&&key)loadThemes(true)}}
  catch(err){toast('O ficheiro não é uma cópia válida do OFFsets.')}
 };
-
-
-/* ---------- Gavetas: peças soltas arrumadas em gavetas numeradas ---------- */
-// guardado em offsets.gav: d = gavetas {id,no,name}; p = peças {id,g(gaveta),part,bl,name,img,colorId,color,rgb,qty}
-// a chave de cada peça (part|colorId) é a mesma das peças em falta dos sets; 999 = muitas, não contadas
-const KG='offsets.gav',MUITAS=999;
-let gav=store.get(KG,null);if(!gav||!Array.isArray(gav.d)||!Array.isArray(gav.p))gav={d:[],p:[]};
-// lista inicial: uma gaveta por categoria de peças do BrickLink (sem as Decorated, nem Brick, Braille, Brick, Promotional, Tile, Promotional, Cardboard Sleeve, Homemaker, Track System, Soft Bricks, Sticker Sheet e Stickered Assembly, nem DUPLO, minifiguras, Micro/Mini Doll, Minitalia, Fabuland, Scala e Modulex)
-const GAV_CATS=["(Other)", "Aircraft", "Animal, Accessory", "Animal, Air", "Animal, Body Part", "Animal, Dinosaur", "Animal, Land", "Animal, Water", "Antenna", "Arch", "Arm", "Ball", "Bar", "Baseplate", "Baseplate, Raised", "Baseplate, Road", "Belville", "Belville, Figure Accessory", "BIONICLE", "BIONICLE, Kanohi Mask", "Boat", "Bracket", "Brick", "Brick, Modified", "Brick, Round", "Chain", "Classic", "Clikits", "Clikits, Icon", "Clikits, Icon Accent", "Cloth", "Cockpit", "Cone", "Container", "Conveyor", "Crane", "Cylinder", "Dish", "Door", "Door, Frame", "Electric", "Electric, Battery Box", "Electric, Light & Sound", "Electric, Motor", "Electric, Programmable", "Electric, Train", "Electric, Wire & Connector", "Electronics", "Energy Effect", "Explore", "Felt", "Fence", "Flag", "Foam", "Food & Drink", "Friends", "Galidor", "Garage", "Hero Factory", "Hinge", "HO 1:87 Vehicles", "Hook", "Hose", "Hose, Pneumatic 4mm D.", "Hose, Ribbed 7mm D.", "Hose, Rigid 3mm D.", "Hose, Soft 3mm D.", "Hose, Soft Axle", "Human Jewelry", "Human Tool", "Jumbo Bricks", "Ladder", "Large Figure Part", "Magnet", "Monorail", "Motor, Non-Electric", "Panel", "Paper", "Plant", "Plant, Tree", "Plastic", "Plate", "Plate, Modified", "Plate, Round", "Pneumatic", "Primo", "Projectile Launcher", "Propeller", "Quatro", "Riding Cycle", "Ring", "Road Sign", "Rock", "Roof", "Rubber Band & Belt", "Slide", "Slope", "Slope, Curved", "Slope, Curved, Inverted", "Slope, Inverted", "Special Assembly", "Sports", "Spring", "Stairs", "String & Net", "String Reel & Winch", "Support", "Tail", "Tap", "Technic", "Technic, Axle", "Technic, Brick", "Technic, Connector", "Technic, Disk", "Technic, Figure Accessory", "Technic, Flex Cable", "Technic, Gear", "Technic, Liftarm", "Technic, Link", "Technic, Panel", "Technic, Pin", "Technic, Plate", "Technic, Shock Absorber", "Technic, Steering", "Throwing Disk", "Tile", "Tile, Modified", "Tile, Round", "Town Plan", "Train", "Train, Track", "Turntable", "Vehicle", "Vehicle, Base", "Vehicle, Mudguard", "Wedge", "Wedge, Plate", "Wheel", "Wheel & Tire Assembly", "Wheel, Accessory", "Wheel, Tire & Tread", "Window", "Window, Glass & Shutter", "Windscreen", "Wing", "Znap"];
-if(!gav.filled&&!gav.d.length&&!gav.p.length){gav.d=GAV_CATS.map((c,i)=>({id:'c'+(i+1),no:String(i+1),name:c}));gav.filled=1;store.set(KG,gav)}
-const saveGav=()=>{if(!store.set(KG,gav))saveFail();else memCheck()};
-const gid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const gNo=g=>g?String(g.no):'?';
-const gByNo=n=>gav.d.find(g=>String(g.no)===String(n));
-const gOf=id=>gav.d.find(g=>g.id===id);
-const qtyTxt=q=>+q>=MUITAS?'muitas':String(+q||0);
-const gKey=p=>p.part+'|'+p.colorId;
-const gHits=k=>gav.p.filter(p=>gKey(p)===k&&gOf(p.g)).sort((a,b)=>String(gNo(gOf(a.g))).localeCompare(String(gNo(gOf(b.g))),'pt',{numeric:true}));
-const gSort=(a,b)=>String(a.no).localeCompare(String(b.no),'pt',{numeric:true});
-const gItemSort=(a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true})||String(a.color||'').localeCompare(String(b.color||''),'pt');
-const gSum=L=>{const n=L.filter(p=>+p.qty<MUITAS).reduce((a,p)=>a+(+p.qty||0),0),m=L.some(p=>+p.qty>=MUITAS);return n.toLocaleString('pt-PT')+(m?' + muitas':'')};
-const gHitTxt=k=>gHits(k).map(p=>`<button type="button" class="ghit" data-gav="${esc(p.g)}">📦 Gaveta ${esc(gNo(gOf(p.g)))} · ${esc(qtyTxt(p.qty))}</button>`).join('');
-// cores do Rebrickable: usa a mesma lista guardada pelo OFFcolours (cores.list2)
-let gColors=null;
-async function gColorMap(){if(gColors)return gColors;const c=store.get('cores.list2',null);let L=c&&Array.isArray(c.v)?c.v:null;
- if(!L||Date.now()-c.t>30*864e5){try{const j=await rbGet('/lego/colors/?page_size=1000');
-   L=(j.results||[]).filter(x=>x.id>=0).map(x=>{const E=x.external_ids||{},Lg=E.LEGO||{},B=E.BrickLink||{};return {id:x.id,name:x.name,rgb:x.rgb,trans:!!x.is_trans,lego:(Lg.ext_ids||[])[0]??null,legoName:((Lg.ext_descrs||[])[0]||[])[0]||'',bl:((B.ext_descrs||[])[0]||[])[0]||''}});
-   store.set('cores.list2',{t:Date.now(),v:L})}catch(e){if(!L)L=[]}}
- gColors=new Map(L.map(x=>[x.id,x]));return gColors}
-
-function renderGav(){
- const q=$('#qg').value.trim().toLowerCase(),e=$('#empty');
- if(!q){
-  const L=[...gav.d].sort(gSort);
-  $('#grid').innerHTML=L.map(g=>{const P=gav.p.filter(p=>p.g===g.id).sort(gItemSort),parts=new Set(P.map(p=>p.part));
-   return `<div role="button" tabindex="0" class="fcard gcard" data-gav="${esc(g.id)}"><span class="gno"><small>Gaveta</small>${esc(g.no)}</span><span style="flex:1;min-width:0;text-align:left">
-    <b class="gt">${esc(g.name||'Sem descrição')}</b>
-    <span class="meta">${parts.size} peça${parts.size!==1?'s':''} · ${P.length} cor${P.length!==1?'es':''} · ${gSum(P)} unid.</span>
-    <span class="gth">${[...new Map(P.map(p=>[p.part,p])).values()].slice(0,5).map(p=>`<i>${partImg(p.img)}</i>`).join('')}</span></span></div>`}).join('');
-  if(!L.length){e.classList.remove('hide');e.innerHTML=PART.replace('<svg','<svg aria-hidden="true" style="width:80px"')+'<h3>Ainda não tens gavetas</h3><p>Toca em <b>+ Nova gaveta</b>, põe o número e o que lá está (por exemplo, 54 · Brick 1 x 1). Depois junta as peças e as cores.</p>'}
-  else e.classList.add('hide');
-  return}
- const words=q.split(/\s+/),num=/^(?:gaveta\s*)?(\d+)$/.exec(q);
- const L=gav.p.filter(p=>{const g=gOf(p.g);if(!g)return false;if(num&&String(g.no)===num[1])return true;
-  const t=[p.part,p.bl,p.name,p.color,p.blColor,'gaveta '+g.no,g.name].join(' ').toLowerCase().replace(/\s+x\s+/g,'x');
-  return words.every(w=>t.includes(w.replace(/\s+x\s+/g,'x')))}).sort((a,b)=>gSort(gOf(a.g),gOf(b.g))||gItemSort(a,b));
- $('#grid').innerHTML=L.map(p=>{const g=gOf(p.g);return `<div role="button" tabindex="0" class="fcard mpc gitem" data-gav="${esc(g.id)}"><span class="fph">${partImg(p.img)}</span><span style="flex:1;min-width:0;text-align:left">
-  <span style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b class="gt">${esc(p.part)}</b><span class="qtyb">${+p.qty>=MUITAS?'muitas':'×'+(+p.qty||0)}</span></span>
-  <span class="meta">${esc(p.name||'')}</span><span class="meta">${colorTxt(p)}</span>
-  <span class="gbig">📦 Gaveta ${esc(g.no)}${g.name?' <small>· '+esc(g.name)+'</small>':''}</span></span></div>`}).join('');
- if(!L.length){e.classList.remove('hide');e.innerHTML='<p>Nenhuma peça corresponde à procura.</p>'}else e.classList.add('hide');
-}
-$('#qg').addEventListener('input',render);
-
-/* ficha da gaveta */
-let gCur=null;
-function openGav(id){
- gCur=id?gOf(id):null;
- $('#gvTitle').textContent=gCur?'Gaveta '+gCur.no:'Nova gaveta';
- $('#gvNo').value=gCur?gCur.no:(gav.d.reduce((m,g)=>Math.max(m,parseInt(g.no)||0),0)+1);
- $('#gvName').value=gCur?gCur.name||'':'';$('#gvMsg').textContent='';
- $('#gvItemsBox').classList.toggle('hide',!gCur);$('#gvDel').classList.toggle('hide',!gCur);$('#gvSave').textContent=gCur?'Guardar':'Criar gaveta';
- renderGavItems();show('#ovGav');if(!gCur)setTimeout(()=>$('#gvName').focus(),50);
-}
-function renderGavItems(){
- if(!gCur){$('#gvItems').innerHTML='';return}
- const P=gav.p.filter(p=>p.g===gCur.id).sort(gItemSort),q=$('#gvQ').value.trim().toLowerCase();
- const L=q?P.filter(p=>[p.part,p.bl,p.name,p.color,p.blColor].join(' ').toLowerCase().includes(q)):P;
- $('#gvSum').textContent=P.length?(n=>`${n} peça${n!==1?'s diferentes':''}, `)(new Set(P.map(p=>p.part)).size)+`${P.length} cor${P.length!==1?'es':''}, ${gSum(P)} unidades.`:'';
- $('#gvItems').innerHTML=L.map(p=>`<div class="frow gprow" data-pid="${esc(p.id)}"><div class="fph">${partImg(p.img)}</div>
-  <div style="min-width:0"><b>${esc(p.part)}${p.bl&&p.bl!==p.part?' <small>(BrickLink '+esc(p.bl)+')</small>':''}</b><small>${esc(p.name||'')}</small><small style="display:block">${colorTxt(p)}</small></div>
-  <div class="gq"><button type="button" class="btn" data-dec aria-label="Menos uma">−</button><input type="number" inputmode="numeric" min="0" value="${+p.qty||0}" aria-label="Quantidade" data-qty><button type="button" class="btn" data-inc aria-label="Mais uma">+</button><button type="button" class="btn gmany${+p.qty>=MUITAS?' on':''}" data-many title="999 = muitas, não contadas">Muitas</button><button type="button" class="btn" data-del aria-label="Tirar da gaveta">🗑</button></div></div>`).join('')
-  ||`<p class="hint">${P.length?'Nenhuma peça corresponde à procura.':'Esta gaveta ainda não tem peças. Toca em <b>+ Adicionar peça</b>.'}</p>`;
-}
-$('#gvQ').addEventListener('input',renderGavItems);
-$('#gvItems').addEventListener('click',async e=>{const r=e.target.closest('.gprow');if(!r)return;const p=gav.p.find(x=>x.id===r.dataset.pid);if(!p)return;
- const im=e.target.closest('.fph img');if(im){zoomImg(im.getAttribute('src'));return}
- if(e.target.closest('[data-del]')){if(!await ask('Tirar esta peça da gaveta?',`${p.part} ${p.color||''} (${p.name||''}) deixa de estar registada na gaveta ${gCur.no}.`,'Tirar'))return;gav.p=gav.p.filter(x=>x!==p)}
- else if(e.target.closest('[data-inc]'))p.qty=+p.qty>=MUITAS?MUITAS:(+p.qty||0)+1;
- else if(e.target.closest('[data-dec]'))p.qty=+p.qty>=MUITAS?MUITAS:Math.max(0,(+p.qty||0)-1);
- else if(e.target.closest('[data-many]'))p.qty=+p.qty>=MUITAS?0:MUITAS;
- else return;
- p.upd=Date.now();saveGav();renderGavItems();render()});
-$('#gvItems').addEventListener('change',e=>{const i=e.target.closest('[data-qty]');if(!i)return;const p=gav.p.find(x=>x.id===i.closest('.gprow').dataset.pid);if(!p)return;
- p.qty=Math.max(0,Math.min(MUITAS,parseInt(i.value)||0));p.upd=Date.now();saveGav();renderGavItems();render()});
-$('#gvSave').onclick=()=>{
- const no=$('#gvNo').value.trim(),name=$('#gvName').value.trim(),m=$('#gvMsg');m.className='msg err';
- if(!no){m.textContent='Põe o número da gaveta.';return}
- const other=gByNo(no);if(other&&other!==gCur){m.textContent=`Já existe a gaveta ${no}${other.name?' ('+other.name+')':''}.`;return}
- if(gCur){gCur.no=no;gCur.name=name;$('#gvTitle').textContent='Gaveta '+no;m.className='msg ok';m.textContent='Guardado.'}
- else{gCur={id:gid(),no,name};gav.d.push(gCur);$('#gvTitle').textContent='Gaveta '+no;$('#gvItemsBox').classList.remove('hide');$('#gvDel').classList.remove('hide');$('#gvSave').textContent='Guardar';m.className='msg ok';m.textContent='Gaveta criada. Agora junta as peças.';renderGavItems()}
- saveGav();render()};
-$('#gvDel').onclick=async()=>{if(!gCur)return;const n=gav.p.filter(p=>p.g===gCur.id).length;
- if(!await ask(`Eliminar a gaveta ${gCur.no}?`,n?`A gaveta tem ${n} peça${n!==1?'s':''} registada${n!==1?'s':''}, que também desaparece${n!==1?'m':''} da app. Isto não se pode desfazer. Para confirmar, escreve ELIMINAR.`:'A gaveta está vazia.','Eliminar',null,n?'ELIMINAR':null))return;
- gav.p=gav.p.filter(p=>p.g!==gCur.id);gav.d=gav.d.filter(g=>g!==gCur);gCur=null;saveGav();hide('#ovGav');render();flash('Gaveta eliminada.','ok')};
-
-/* juntar uma peça à gaveta: número (Rebrickable ou BrickLink) ou nome → escolher a cor → quantidade */
-let gpPart=null,gpColor=null,gpColors=[];
-$('#gvAdd').onclick=()=>{if(!gCur)return;gpPart=null;gpColor=null;gpColors=[];$('#gpIn').value='';$('#gpMsg').textContent='';$('#gpChoices').innerHTML='';$('#gpBox').classList.add('hide');
- $('#gpTitle').textContent='Peça para a gaveta '+gCur.no;show('#ovGp');setTimeout(()=>$('#gpIn').focus(),50)};
-const gpErr=t=>{const m=$('#gpMsg');m.className='msg err';m.textContent=t};
-async function gpFind(){
- const v=$('#gpIn').value.trim(),m=$('#gpMsg');$('#gpChoices').innerHTML='';$('#gpBox').classList.add('hide');
- if(!v){gpErr('Escreve o número da peça (ex.: 3005) ou o nome (ex.: brick 1 x 1).');return}
- if(!key){gpErr('Falta a chave da API do Rebrickable. Vai às Definições (roda dentada).');return}
- m.className='msg';m.textContent='A procurar…';
- try{
-  let part=null;
-  if(!/\s/.test(v)){try{part=await rbGet(`/lego/parts/${encodeURIComponent(v)}/`)}catch(e){if(e.message!=='nf')throw e}
-   if(!part){const j=await rbGet(`/lego/parts/?bricklink_id=${encodeURIComponent(v)}&page_size=5`);if((j.results||[]).length)part=j.results[0]}}
-  if(part){m.textContent='';gpPick(part);return}
-  const j=await rbGet(`/lego/parts/?search=${encodeURIComponent(v)}&page_size=40`),L=j.results||[];
-  if(!L.length){gpErr('Não encontrei nenhuma peça com esse número ou nome.');return}
-  m.textContent=L.length===1?'':`Encontrei ${j.count>L.length?'mais de '+L.length:L.length} peças. Toca na certa:`;
-  if(L.length===1){gpPick(L[0]);return}
-  gpChoicesL=L;$('#gpChoices').innerHTML=L.map((p,i)=>`<button type="button" class="frow" data-i="${i}"><span class="fph">${partImg(p.part_img_url)}</span><span style="min-width:0;text-align:left"><b>${esc(p.part_num)}</b><small>${esc(p.name)}</small></span><span></span></button>`).join('');
- }catch(e){gpErr(RB_ERR[e.message]||RB_ERR.http)}
-}
-let gpChoicesL=[];
-$('#gpFind').onclick=gpFind;$('#gpIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gpFind()}});
-$('#gpChoices').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){$('#gpChoices').innerHTML='';$('#gpMsg').textContent='';gpPick(gpChoicesL[+b.dataset.i])}});
-async function gpPick(part){
- const bl=((part.external_ids||{}).BrickLink||[])[0]||'';
- gpPart={part:part.part_num,bl,name:part.name,img:part.part_img_url||''};gpColor=null;
- $('#gpHead').innerHTML=`<div class="fph big">${partImg(gpPart.img)}</div><div style="min-width:0"><b>${esc(gpPart.part)}</b><small>${esc(gpPart.name)}</small>${bl&&bl!==gpPart.part?`<small>BrickLink: ${esc(bl)}</small>`:''}</div>`;
- $('#gpBox').classList.remove('hide');$('#gpColors').innerHTML='<p class="hint">A carregar as cores…</p>';$('#gpQtyBox').classList.add('hide');
- try{const [rows,cm]=await Promise.all([rbAll(`/lego/parts/${encodeURIComponent(gpPart.part)}/colors/?page_size=500`),gColorMap()]);
-  gpColors=rows.map(r=>{const c=cm.get(r.color_id)||{};return {id:r.color_id,name:r.color_name,rgb:c.rgb||'',bl:c.bl||'',img:r.part_img_url||'',n:r.num_sets||0}}).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
-  gpColorsRender()}
- catch(e){$('#gpColors').innerHTML='';gpErr(RB_ERR[e.message]||RB_ERR.http)}
-}
-function gpColorsRender(){const q=$('#gpCq').value.trim().toLowerCase();
- const L=q?gpColors.filter(c=>(c.name+' '+c.bl).toLowerCase().includes(q)):gpColors;
- $('#gpColors').innerHTML=L.map(c=>{const have=gav.p.find(p=>p.g===gCur.id&&p.part===gpPart.part&&p.colorId===c.id);
-  return `<button type="button" class="gcol${gpColor&&gpColor.id===c.id?' on':''}" data-cid="${c.id}"><span class="sw" style="background:#${esc(c.rgb||'ccc')}"></span>${esc(c.name)}${c.bl&&c.bl!==c.name?` <small>(BL: ${esc(c.bl)})</small>`:''}${have?` <b>✓ ${esc(qtyTxt(have.qty))}</b>`:''}</button>`}).join('')||'<p class="hint">Nenhuma cor corresponde.</p>'}
-$('#gpCq').addEventListener('input',gpColorsRender);
-$('#gpColors').addEventListener('click',e=>{const b=e.target.closest('[data-cid]');if(!b)return;gpColor=gpColors.find(c=>c.id===+b.dataset.cid);if(!gpColor)return;
- const have=gav.p.find(p=>p.g===gCur.id&&p.part===gpPart.part&&p.colorId===gpColor.id);
- $('#gpQty').value=have?+have.qty:'';$('#gpQtyL').textContent=`Quantidade de ${gpColor.name}${have?' (já registada: '+qtyTxt(have.qty)+')':''}`;
- if(gpColor.img)$('#gpHead .fph').innerHTML=partImg(gpColor.img);
- gpColorsRender();$('#gpQtyBox').classList.remove('hide');$('#gpMsg').textContent='';setTimeout(()=>{$('#gpQty').focus();$('#gpQtyBox').scrollIntoView({block:'nearest',behavior:'smooth'})},50)});
-$('#gpMany').onclick=()=>{$('#gpQty').value=MUITAS};
-function gpSave(again){
- if(!gpPart||!gpColor){gpErr('Escolhe a cor.');return}
- const raw=$('#gpQty').value.trim(),q=raw===''?0:Math.max(0,Math.min(MUITAS,parseInt(raw)||0));
- let p=gav.p.find(x=>x.g===gCur.id&&x.part===gpPart.part&&x.colorId===gpColor.id);
- if(!p){p={id:gid(),g:gCur.id};gav.p.push(p)}
- Object.assign(p,{part:gpPart.part,bl:gpPart.bl,name:gpPart.name,img:gpColor.img||gpPart.img,colorId:gpColor.id,color:gpColor.name,blColor:gpColor.bl,rgb:gpColor.rgb,qty:q,upd:Date.now()});
- saveGav();renderGavItems();render();
- const m=$('#gpMsg');m.className='msg ok';m.textContent=`Guardado: ${gpPart.part} ${gpColor.name} · ${qtyTxt(q)}.`;
- if(again){gpColor=null;$('#gpQtyBox').classList.add('hide');$('#gpCq').value='';gpColorsRender();$('#gpColors').scrollIntoView({block:'nearest',behavior:'smooth'})}
- else{hide('#ovGp');flash(`${gpPart.part} ${gpColor.name} guardada na gaveta ${gCur.no}.`,'ok')}}
-$('#gpSave').onclick=()=>gpSave(false);$('#gpSaveMore').onclick=()=>gpSave(true);
-$('#gpQty').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gpSave(true)}});
-// tocar num cartão de gaveta (separador Gavetas ou Peças em falta) abre a gaveta
-document.addEventListener('click',e=>{if(e.target.closest('.fph img'))return;const b=e.target.closest('[data-gav]');if(!b||b.closest('#ovGav'))return;if(gOf(b.dataset.gav))openGav(b.dataset.gav)});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target.closest&&e.target.closest('[role=button][data-gav]');if(b){e.preventDefault();b.click()}});
 
 /* ---------- diálogos ---------- */
 function show(s){$(s).classList.add('on');document.body.style.overflow='hidden'}
@@ -2112,10 +1899,10 @@ function ask(t,p,yes,alt,word,no){return new Promise(res=>{$('#askT').textConten
  const done=v=>{hide('#ovAsk');$('#askYes').onclick=$('#askNo').onclick=$('#askAlt').onclick=null;res(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false);$('#askAlt').onclick=()=>done('alt')})}
 
 /* ---------- eventos da lista ---------- */
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;['#q','#qf','#qm','#qg'].forEach(s=>$(s).value='');$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;['#q','#qf','#qm'].forEach(s=>$(s).value='');$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
 $('#grid').addEventListener('click',e=>{const zm=e.target.closest('.fcard .fph img');if(zm){zoomImg(zm.getAttribute('src'));return}const fc=e.target.closest('[data-fc]');if(fc){openFigCard(fc.dataset.fc);return}const ok=e.target.closest('.ok[data-ok]');if(ok){resolvePart(ok.dataset.ok,ok.dataset.k);return}const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
 ['#q','#fTheme','#sort'].forEach(s=>$(s).addEventListener('input',render));
-$('#fab').onclick=()=>{if(tab==='figs')openFigCard(null);else if(tab==='gav')openGav(null);else openSet(null)};
+$('#fab').onclick=()=>{if(tab==='figs')openFigCard(null);else openSet(null)};
 
 /* ---------- atualizações (GitHub Pages) ---------- */
 let reg=null;
