@@ -317,7 +317,7 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.6.0 – Stock de peças
 - Novo separador "Stock de peças" para as peças soltas (que não pertencem a nenhum set), arrumadas em gavetas numeradas.
-- Já vem com 152 gavetas, uma por cada categoria de peças do BrickLink, pela ordem do catálogo: 1 (Other), 2 Aircraft, 3 Animal, Accessory… Ficam de fora todas as categorias "Decorated", "Brick, Braille", "Brick, Promotional", "Cardboard Sleeve" e todas as de DUPLO, Minifigure, Micro Doll, Mini Doll, Minitalia, Fabuland, Scala e Modulex. O número e a descrição de cada gaveta podem ser mudados, e há o botão "+ Nova gaveta".
+- Já vem com 147 gavetas, uma por cada categoria de peças do BrickLink, pela ordem do catálogo: 1 (Other), 2 Aircraft, 3 Animal, Accessory… Ficam de fora todas as categorias "Decorated", "Brick, Braille", "Brick, Promotional", "Cardboard Sleeve", "Homemaker", "Track System", "Soft Bricks", "Sticker Sheet", "Stickered Assembly" e todas as de DUPLO, Minifigure, Micro Doll, Mini Doll, Minitalia, Fabuland, Scala e Modulex. O número e a descrição de cada gaveta podem ser mudados, e há o botão "+ Nova gaveta".
 - Dentro da gaveta, "+ Adicionar peça": escreve o número da peça (do Rebrickable ou do BrickLink) ou o nome, escolhe a cor e põe a quantidade. "Muitas (999)" = muitas, não contadas. "Guardar e outra cor" guarda e deixa logo escolher a cor seguinte da mesma peça.
 - Na gaveta, a quantidade de cada peça muda com − e +, ou escrevendo o número. 🗑 tira a peça da gaveta.
 - Procura no separador: por número da peça, nome, cor ou número da gaveta (ex.: 3005, 1x1 red, 23). Mostra em grande a gaveta onde está cada peça.
