@@ -60,6 +60,9 @@ EXCL = [
  ('Plastic', ['Plastic']),
  ('Primo', ['Primo']),
  ('Quatro', ['Quatro']),
+ ('Foam', ['Foam']),
+ ('Galidor', ['Galidor']),
+ ('Znap', ['Znap']),
  ('Decorated (todas as categorias decoradas)', []),
 ]
 def excl(n):

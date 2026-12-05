@@ -378,13 +378,6 @@
   "total": 13
  },
  {
-  "id": 234,
-  "name": "Foam",
-  "path": "Foam",
-  "parts": 160,
-  "total": 160
- },
- {
   "id": 175,
   "name": "Food & Drink",
   "path": "Food & Drink",
@@ -397,13 +390,6 @@
   "path": "Friends",
   "parts": 69,
   "total": 69
- },
- {
-  "id": 444,
-  "name": "Galidor",
-  "path": "Galidor",
-  "parts": 101,
-  "total": 101
  },
  {
   "id": 79,
@@ -997,12 +983,5 @@
   "path": "Wing",
   "parts": 11,
   "total": 11
- },
- {
-  "id": 152,
-  "name": "Znap",
-  "path": "Znap",
-  "parts": 21,
-  "total": 21
  }
 ]

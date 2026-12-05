@@ -1,5 +1,5 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-136 categorias, 7958 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
+133 categorias, 7676 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
 
 (Other) [143] — 5 peças
 Aircraft [93] — 54 peças
@@ -53,10 +53,8 @@ Explore [437] — 42 peças
 Felt [1078] — 7 peças
 Fence [13] — 19 peças
 Flag [76] — 13 peças
-Foam [234] — 160 peças
 Food & Drink [175] — 35 peças
 Friends [771] — 69 peças
-Galidor [444] — 101 peças
 Garage [79] — 17 peças
 Hero Factory [749] — 163 peças
 Hinge [22] — 94 peças
@@ -138,7 +136,6 @@ Window [113] — 63 peças, 117 com subcategorias
     Glass & Shutter [81] — 54 peças
 Windscreen [115] — 138 peças
 Wing [114] — 11 peças
-Znap [152] — 21 peças
 
 === EXCLUÍDAS ===
 DUPLO: 20 categorias, 5338 peças
@@ -237,6 +234,12 @@ Primo: 1 categorias, 201 peças
     Primo [294] — 201
 Quatro: 1 categorias, 8 peças
     Quatro [537] — 8
+Foam: 1 categorias, 171 peças
+    Foam [234] — 171
+Galidor: 1 categorias, 117 peças
+    Galidor [444] — 117
+Znap: 1 categorias, 21 peças
+    Znap [152] — 21
 Decorated (todas as categorias decoradas): 35 categorias, 38460 peças
     Aircraft, Decorated [1012] — 140
     Animal, Body Part, Decorated [1128] — 655
