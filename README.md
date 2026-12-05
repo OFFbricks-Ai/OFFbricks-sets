@@ -342,3 +342,7 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.7.3
 - Sai o botão "Voltou a minifigura". Ao actualizar as peças, uma minifigura que falta inteira aparece com todas as peças a 0: com o + vais somando as que encontras. Se encontrares algumas, fica incompleta; se encontrares todas, fica completa; se ficarem todas a 0, continua em falta.
 - Na ficha do set continua a dar para escolher Tem / Falta em cada minifigura.
+
+## V7.7.4
+- Actualizar peças: novo botão "Mostrar apenas as faltas", por cima de "Recomeçar contagem". Mostra só as peças que ainda faltam (as por contar também contam como faltas), também as das minifiguras.
+- Enquanto contas, as peças ficam na lista; ao tocares outra vez no botão ("Actualizar as faltas") saem as que já estão completas. "Mostrar todas" volta à lista inteira.

@@ -227,6 +227,7 @@ label.f .mpre input{border:0;border-radius:0;flex:1;min-width:0}
 .frow.prow.ok{border-color:light-dark(#9fd3b0,#2f6b45);background:light-dark(#eef8f1,#18291f)}
 .pval{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-weight:800}
 .pval .bar{flex:1 1 120px;height:8px;border-radius:99px;background:var(--g);overflow:hidden}.pval .bar i{display:block;height:100%;background:var(--r);transition:width .2s}
+.pval .pfal{flex:1 1 100%;display:flex;gap:8px}.pval .pfal .btn{flex:1;text-decoration:none;font-size:15px;padding:10px 12px;border:2px solid var(--line);background:#fff;color:var(--ink,#222)}.pval .pfal .btn.on{border-color:var(--r);color:var(--r)}
 .pval button{border:0;background:none;color:var(--b);font-weight:800;text-decoration:underline;padding:0;font-size:13px}
 .pmiss{font-weight:800;color:var(--r);white-space:nowrap}
 .ibox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
@@ -616,7 +617,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.7.3';
+const VERSION='V7.7.4';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1279,7 +1280,7 @@ const figPartsCache={};
 // peças da minifigura: nas soltas (não vendidas) contam-se peça a peça; nas que vieram num set mostra as faltas registadas no set
 $('#fcParts').onclick=async()=>{
  const id=refOf(fcId),ii=instInfo(fcId),d=figData[fcId]||{},ed=!fcNew&&!ii&&!!d.loose&&d.dest!=='vend';
- pMode='fig';pEdit=ed;pF=new Map();pMissOld=new Map();pInv=[];pRecount=false;pValMode=false;pFigs=[];pFigParts={};
+ pMode='fig';pOnlyMiss=false;pEdit=ed;pF=new Map();pMissOld=new Map();pInv=[];pRecount=false;pValMode=false;pFigs=[];pFigParts={};
  $('#partsTitle').textContent=(ed?'Actualizar peças · ':'Peças da minifigura · ')+id;
  $('#partsDone').classList.toggle('hide',!ed);$('#partsCancel').textContent=ed?'Cancelar':'Fechar';
  $('#partsTopActs').classList.toggle('hide',!ed);$('#partsEdit').classList.add('hide');$('#partsCancel2').textContent='Cancelar';$('#partsDone2').classList.toggle('hide',!ed);
@@ -1601,11 +1602,11 @@ function renderMissParts(){updCPlus();
 // Verde = tens todas (validada); vermelho = faltam algumas; o ✓ dá logo a peça como completa.
 // As peças das minifiguras aparecem numa secção por minifigura (chave F:<minifigura>:<peça|cor>);
 // a quantidade de cada uma é a da minifigura × as que o set tem (as que faltam inteiras ou foram vendidas à parte não contam).
-let pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map(),pRecount=false,pMode='set',pFigs=[],pFigParts={},pFigFail=0;
+let pOnlyMiss=false,pMissSnap=new Set(),pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map(),pRecount=false,pMode='set',pFigs=[],pFigParts={},pFigFail=0;
 const figRowsOf=(m,parts)=>{const av=Math.max(0,(+m.qty||1)-(+m.missing||0));return parts.map(p=>({...p,k:'F:'+m.id+':'+p.k,pk:p.k,fig:m.id,pq:+p.qty||1,qty:(+p.qty||1)*av}))};
 const pRowMiss=p=>pEdit?pMiss(p):(pMissOld.get(p.k)||0);
 async function openParts(){
- const n=normNum($('#iNum').value);if(!n)return;pMode='set';
+ const n=normNum($('#iNum').value);if(!n)return;pMode='set';pOnlyMiss=false;
  pEdit=!locked;pRecount=false;pMissOld=new Map();(form.missParts||[]).forEach(p=>pMissOld.set(p.k,Math.max(pMissOld.get(p.k)||0,+p.missing||0)));pInv=[];pF=new Map();
  pFigs=Array.isArray(form.minifigs)?form.minifigs.map(m=>({...m,mp:(m.mp||[]).map(p=>({...p}))})):[];pFigParts={};pFigFail=0;
  const chk=new Set(form.partsChecked||[]);pValMode=chk.size>0; // a validação só começa se já tinha começado, com um ✓ ou a contar com +
@@ -1640,7 +1641,7 @@ const pWholeParts=()=>pMode!=='set'?0:pFigs.reduce((a,f)=>a+(pFigParts[f.id]||[]
 function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!p.spare),n=main.filter(p=>pF.has(p.k)&&!p.fig).length;
  const wp=pWholeParts(),tot=main.reduce((a,p)=>a+p.qty,0)+wp,tenho=main.reduce((a,p)=>a+(pF.get(p.k)||0),0); // peças que tens (as por contar contam 0)
  const fl=tot-tenho; // ao começar faltam todas; cada peça contada sai das faltas
- el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${fl?` · <span style="color:var(--r)">faltam ${fl.toLocaleString('pt-PT')}/${tot.toLocaleString('pt-PT')}</span>`:''}</span><span class="bar" title="Vermelho: peças que faltam"><i style="width:${tot?Math.round(fl/tot*100):0}%"></i></span>${n||pMode==='set'&&pInv.some(p=>p.fig)?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
+ el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${fl?` · <span style="color:var(--r)">faltam ${fl.toLocaleString('pt-PT')}/${tot.toLocaleString('pt-PT')}</span>`:''}</span><span class="bar" title="Vermelho: peças que faltam"><i style="width:${tot?Math.round(fl/tot*100):0}%"></i></span><div class="pfal"><button type="button" class="btn${pOnlyMiss?' on':''}" id="pOnlyMiss">${pOnlyMiss?'Actualizar as faltas':'Mostrar apenas as faltas'}</button>${pOnlyMiss?'<button type="button" class="btn" id="pShowAll">Mostrar todas</button>':''}</div>${n||pMode==='set'&&pInv.some(p=>p.fig)?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
 function rowState(row,p){const f=pF.get(p.k),full=f===p.qty;
  row.classList.toggle('ok',full);row.classList.toggle('miss',f!=null&&!full);
  row.querySelector('.step span').textContent=f==null?0:f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
@@ -1663,19 +1664,20 @@ function renderParts(){
  const q=$('#qp').value.trim().toLowerCase(),fl=$('#pFilter').value;
  const filt=L=>{if(q)L=L.filter(p=>(p.name+' '+p.part+' '+p.color).toLowerCase().includes(q));
   if(fl==='miss')L=L.filter(p=>p.spare?(pEdit&&pMiss(p)>0):pRowMiss(p)>0);
-  if(fl==='todo')L=L.filter(p=>!pF.has(p.k));return L};
+  if(fl==='todo')L=L.filter(p=>!pF.has(p.k));
+  if(pOnlyMiss&&pEdit)L=L.filter(p=>pMissSnap.has(p.k));return L}; // as faltas do último toque no botão (só mudam quando se volta a tocar)
  const so=$('#pSort').value,ref=(a,b)=>String(a.part).localeCompare(String(b.part),'en',{numeric:true});
  const srt=A=>so==='cor'?[...A].sort((a,b)=>String(a.color||'').localeCompare(String(b.color||''),'en')||ref(a,b)):so==='ref'?[...A].sort((a,b)=>ref(a,b)||String(a.color||'').localeCompare(String(b.color||''),'en')):so==='qtd'?[...A].sort((a,b)=>b.qty-a.qty||ref(a,b)):A;
- const L=srt(filt(pInv.filter(p=>!p.spare&&!p.fig))),X=filt(pInv.filter(p=>p.spare));
+ const OM=pOnlyMiss&&pEdit,L=srt(filt(pInv.filter(p=>!p.spare&&!p.fig))),X=filt(pInv.filter(p=>p.spare));
  let figs='';if(pMode==='set')pFigs.forEach(f=>{const st=pFigState(f);
   if(st.av<=0){ // nenhum exemplar no set: as peças aparecem todas como em falta (ou vendidas à parte), sem contagem
    const R=fl==='todo'||fl==='miss'&&!st.whole?[]:srt(pInv.filter(p=>p.fig===f.id&&(!q||(p.name+' '+p.part+' '+p.color).toLowerCase().includes(q))));
-   if(!R.length&&(q||fl==='todo'))return;
+   if(OM||!R.length&&(q||fl==='todo'))return;
    figs+=figHeadHTML(f)+R.map(p=>{const n=p.pq*st.whole;return `<div class="frow prow miss pgone" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.pq*st.q}</small></div><span class="pmiss">${n?'falta'+(n>1?'m '+n:' 1'):'vendida'}</span></div>`}).join('');return}
   const R=srt(filt(pInv.filter(p=>p.fig===f.id)));
-  if(!R.length&&(q||fl==='todo'||fl==='miss'&&!st.whole&&!st.sold))return;
+  if(!R.length&&(OM||q||fl==='todo'||fl==='miss'&&!st.whole&&!st.sold))return;
   figs+=figHeadHTML(f)+R.map(partRow).join('')});
- $('#partsList').innerHTML=(L.length?L.map(partRow).join(''):'<p class="hint" style="margin:0">Nenhuma peça.</p>')+figs+(X.length?`<div class="psep" id="pSep">${xTxt()}</div>`+srt(X).map(partRow).join(''):'');
+ $('#partsList').innerHTML=(L.length?L.map(partRow).join(''):OM&&figs?'':`<p class="hint" style="margin:0">${OM?'Não falta nenhuma peça.':'Nenhuma peça.'}</p>`)+figs+(X.length&&!OM?`<div class="psep" id="pSep">${xTxt()}</div>`+srt(X).map(partRow).join(''):'');
  $$('#partsList .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
 }
 ['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
@@ -1692,7 +1694,9 @@ $('#partsList').addEventListener('click',e=>{
  rowState(row,p);const sm=row.querySelector('small');sm.innerHTML=`${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pMiss(p)?` · <b style="display:inline">falta${pMiss(p)>1?'m '+pMiss(p):' 1'}</b>`:''}`;
  pValTxt();const ps=$('#pSep');if(ps)ps.innerHTML=xTxt();if($('#pFilter').value==='todo'&&pF.has(k))row.remove();
 });
-$('#partsMsg').addEventListener('click',async e=>{if(!e.target.closest('#pValReset'))return;
+$('#partsMsg').addEventListener('click',async e=>{
+ if(e.target.closest('#pOnlyMiss,#pShowAll')){pOnlyMiss=!!e.target.closest('#pOnlyMiss');pMissSnap=new Set(pInv.filter(p=>!p.spare&&(pF.get(p.k)||0)<p.qty).map(p=>p.k));pValTxt();renderParts();$('#partsList').scrollTop=0;return} // cada toque volta a mostrar só as que ainda faltam
+ if(!e.target.closest('#pValReset'))return;
  if(!await ask('Recomeçar contagem?','Apaga toda a contagem deste set (também as peças das minifiguras) e todas as peças voltam a "0". No fim, as que não contares ficam em falta e o "Completo"/"Incompleto" passa a depender dessa nova contagem.','Recomeçar'))return;
  pF.clear();pValMode=true;pRecount=true;pValTxt();renderParts()});
 $('#partsEdit').onclick=()=>{setLock(false);openParts()}; // do Gestor de peças (só ver) passa logo a Actualizar peças, sem voltar à ficha
