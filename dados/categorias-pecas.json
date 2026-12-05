@@ -123,22 +123,6 @@
   ]
  },
  {
-  "id": 48,
-  "name": "Belville",
-  "path": "Belville",
-  "parts": 68,
-  "total": 140,
-  "children": [
-   {
-    "id": 412,
-    "name": "Figure Accessory",
-    "path": "Belville, Figure Accessory",
-    "parts": 72,
-    "total": 72
-   }
-  ]
- },
- {
   "id": 273,
   "name": "BIONICLE",
   "path": "BIONICLE",
@@ -173,15 +157,8 @@
   "name": "Brick",
   "path": "Brick",
   "parts": 64,
-  "total": 335,
+  "total": 279,
   "children": [
-   {
-    "id": 1253,
-    "name": "Braille",
-    "path": "Brick, Braille",
-    "parts": 56,
-    "total": 56
-   },
    {
     "id": 7,
     "name": "Modified",
@@ -450,13 +427,6 @@
   "total": 94
  },
  {
-  "id": 424,
-  "name": "HO 1:87 Vehicles",
-  "path": "HO 1:87 Vehicles",
-  "parts": 38,
-  "total": 38
- },
- {
   "id": 112,
   "name": "Hook",
   "path": "Hook",
@@ -506,27 +476,6 @@
     "total": 6
    }
   ]
- },
- {
-  "id": 1215,
-  "name": "Human Jewelry",
-  "path": "Human Jewelry",
-  "parts": 19,
-  "total": 19
- },
- {
-  "id": 990,
-  "name": "Human Tool",
-  "path": "Human Tool",
-  "parts": 26,
-  "total": 26
- },
- {
-  "id": 429,
-  "name": "Jumbo Bricks",
-  "path": "Jumbo Bricks",
-  "parts": 13,
-  "total": 13
  },
  {
   "id": 90,
@@ -580,13 +529,6 @@
   "total": 75
  },
  {
-  "id": 246,
-  "name": "Paper",
-  "path": "Paper",
-  "parts": 258,
-  "total": 258
- },
- {
   "id": 25,
   "name": "Plant",
   "path": "Plant",
@@ -601,13 +543,6 @@
     "total": 43
    }
   ]
- },
- {
-  "id": 161,
-  "name": "Plastic",
-  "path": "Plastic",
-  "parts": 435,
-  "total": 435
  },
  {
   "id": 26,
@@ -640,13 +575,6 @@
   "total": 37
  },
  {
-  "id": 294,
-  "name": "Primo",
-  "path": "Primo",
-  "parts": 122,
-  "total": 122
- },
- {
   "id": 992,
   "name": "Projectile Launcher",
   "path": "Projectile Launcher",
@@ -659,13 +587,6 @@
   "path": "Propeller",
   "parts": 30,
   "total": 30
- },
- {
-  "id": 537,
-  "name": "Quatro",
-  "path": "Quatro",
-  "parts": 6,
-  "total": 6
  },
  {
   "id": 225,

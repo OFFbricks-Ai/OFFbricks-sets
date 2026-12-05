@@ -50,6 +50,16 @@ EXCL = [
  ('Homemaker', ['Homemaker']), ('Track System', ['Track System']),
  ('Soft Bricks', ['Soft Bricks']), ('Sticker Sheet', ['Sticker Sheet']),
  ('Stickered Assembly', ['Stickered Assembly']),
+ ('Brick, Braille', ['Brick, Braille']),
+ ('Belville', ['Belville']),
+ ('HO 1:87 Vehicles', ['HO 1:87 Vehicles']),
+ ('Human Jewelry', ['Human Jewelry']),
+ ('Human Tool', ['Human Tool']),
+ ('Jumbo Bricks', ['Jumbo Bricks']),
+ ('Paper', ['Paper']),
+ ('Plastic', ['Plastic']),
+ ('Primo', ['Primo']),
+ ('Quatro', ['Quatro']),
  ('Decorated (todas as categorias decoradas)', []),
 ]
 def excl(n):

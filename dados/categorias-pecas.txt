@@ -1,5 +1,5 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-147 categorias, 9071 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
+136 categorias, 7958 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
 
 (Other) [143] — 5 peças
 Aircraft [93] — 54 peças
@@ -18,14 +18,11 @@ Bar [46] — 59 peças
 Baseplate [2] — 47 peças, 105 com subcategorias
     Raised [243] — 29 peças
     Road [130] — 29 peças
-Belville [48] — 68 peças, 140 com subcategorias
-    Figure Accessory [412] — 72 peças
 BIONICLE [273] — 370 peças, 492 com subcategorias
     Kanohi Mask [235] — 122 peças
 Boat [3] — 100 peças
 Bracket [4] — 46 peças
-Brick [5] — 64 peças, 335 com subcategorias
-    Braille [1253] — 56 peças
+Brick [5] — 64 peças, 279 com subcategorias
     Modified [7] — 121 peças
     Round [8] — 94 peças
 Chain [991] — 5 peças
@@ -63,7 +60,6 @@ Galidor [444] — 101 peças
 Garage [79] — 17 peças
 Hero Factory [749] — 163 peças
 Hinge [22] — 94 peças
-HO 1:87 Vehicles [424] — 38 peças
 Hook [112] — 15 peças
 Hose [87] — 17 peças, 64 com subcategorias
     Pneumatic 4mm D. [530] — 35 peças
@@ -71,9 +67,6 @@ Hose [87] — 17 peças, 64 com subcategorias
     Rigid 3mm D. [528] — 1 peças
     Soft 3mm D. [529] — 4 peças
     Soft Axle [527] — 6 peças
-Human Jewelry [1215] — 19 peças
-Human Tool [990] — 26 peças
-Jumbo Bricks [429] — 13 peças
 Ladder [90] — 17 peças
 Large Figure Part [569] — 244 peças
 Magnet [14] — 18 peças
@@ -81,18 +74,14 @@ Monorail [237] — 21 peças
 Motor [—] — 0 peças, 16 com subcategorias
     Non-Electric [504] — 16 peças
 Panel [91] — 75 peças
-Paper [246] — 258 peças
 Plant [25] — 53 peças, 96 com subcategorias
     Tree [95] — 43 peças
-Plastic [161] — 435 peças
 Plate [26] — 44 peças, 290 com subcategorias
     Modified [27] — 172 peças
     Round [28] — 74 peças
 Pneumatic [159] — 37 peças
-Primo [294] — 122 peças
 Projectile Launcher [992] — 42 peças
 Propeller [30] — 30 peças
-Quatro [537] — 6 peças
 Riding Cycle [225] — 60 peças
 Ring [989] — 11 peças
 Road Sign [98] — 15 peças
@@ -227,6 +216,27 @@ Sticker Sheet: 1 categorias, 5017 peças
     Sticker Sheet [160] — 5017
 Stickered Assembly: 1 categorias, 714 peças
     Stickered Assembly [582] — 714
+Brick, Braille: 1 categorias, 103 peças
+    Brick, Braille [1253] — 103
+Belville: 2 categorias, 156 peças
+    Belville [48] — 83
+    Belville, Figure Accessory [412] — 73
+HO 1:87 Vehicles: 1 categorias, 110 peças
+    HO 1:87 Vehicles [424] — 110
+Human Jewelry: 1 categorias, 19 peças
+    Human Jewelry [1215] — 19
+Human Tool: 1 categorias, 27 peças
+    Human Tool [990] — 27
+Jumbo Bricks: 1 categorias, 13 peças
+    Jumbo Bricks [429] — 13
+Paper: 1 categorias, 289 peças
+    Paper [246] — 289
+Plastic: 1 categorias, 450 peças
+    Plastic [161] — 450
+Primo: 1 categorias, 201 peças
+    Primo [294] — 201
+Quatro: 1 categorias, 8 peças
+    Quatro [537] — 8
 Decorated (todas as categorias decoradas): 35 categorias, 38460 peças
     Aircraft, Decorated [1012] — 140
     Animal, Body Part, Decorated [1128] — 655
