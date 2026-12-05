@@ -1,11 +1,5 @@
-Lista completa: 80 categorias de topo, 7677 tipos de peça
+Lista completa: 79 categorias de topo, 7672 tipos de peça
 
-# (Other) (5)
-    6626  Obscure  50,000th BrickLink Catalog Item
-    30597  Obscure 100,000th BrickLink Catalog Item
-    92550  Obscure 150,000th BrickLink Catalog Item
-    bb1001ctd  Watch Part, Band Link - Standard without Rectangular Holes, Arched Profile Sides (Cross Type Duplicate)
-    bb1007ctd  Watch Part, Band Link - Standard with Rectangular Holes (Cross Type Duplicate)
 # Aircraft (54)
     2415  Plate, Modified 2 x 2 Thin with Plane Single Wheel Holder
     3475a  Engine, Smooth Small, 1 x 2 Side Plate without Axle Holders

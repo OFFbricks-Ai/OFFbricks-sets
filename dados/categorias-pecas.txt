@@ -1,7 +1,6 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-133 categorias, 7677 tipos de peça mantidos (sem variantes c01/pb01/p01…, Undetermined nem Decorated). [—] = nó agrupador sem categoria própria no BrickLink.
+132 categorias, 7672 tipos de peça mantidos (sem variantes c01/pb01/p01…, Undetermined nem Decorated). [—] = nó agrupador sem categoria própria no BrickLink.
 
-(Other) [143] — 5 tipos de peça
 Aircraft [93] — 54 tipos de peça
 Animal [—] — 0 tipos de peça, 851 com subcategorias
     Accessory [86] — 34 tipos de peça
@@ -234,6 +233,8 @@ Primo: 1 categorias, 201 tipos de peça
     Primo [294] — 201
 Quatro: 1 categorias, 8 tipos de peça
     Quatro [537] — 8
+(Other): 1 categorias, 5 tipos de peça
+    (Other) [143] — 5
 Foam: 1 categorias, 171 tipos de peça
     Foam [234] — 171
 Galidor: 1 categorias, 117 tipos de peça

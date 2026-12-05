@@ -69,6 +69,7 @@ EXCL = [
  ('Plastic', ['Plastic']),
  ('Primo', ['Primo']),
  ('Quatro', ['Quatro']),
+ ('(Other)', ['(Other)']),
  ('Foam', ['Foam']),
  ('Galidor', ['Galidor']),
  ('Znap', ['Znap']),
