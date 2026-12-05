@@ -11,23 +11,14 @@
   "name": "Aircraft",
   "path": "Aircraft",
   "parts": 98,
-  "total": 238,
-  "children": [
-   {
-    "id": 1012,
-    "name": "Decorated",
-    "path": "Aircraft, Decorated",
-    "parts": 140,
-    "total": 140
-   }
-  ]
+  "total": 98
  },
  {
   "id": null,
   "name": "Animal",
   "path": "Animal",
   "parts": 0,
-  "total": 2191,
+  "total": 1534,
   "children": [
    {
     "id": 86,
@@ -48,16 +39,7 @@
     "name": "Body Part",
     "path": "Animal, Body Part",
     "parts": 194,
-    "total": 851,
-    "children": [
-     {
-      "id": 1128,
-      "name": "Decorated",
-      "path": "Animal, Body Part, Decorated",
-      "parts": 657,
-      "total": 657
-     }
-    ]
+    "total": 194
    },
    {
     "id": 184,
@@ -94,16 +76,7 @@
   "name": "Arch",
   "path": "Arch",
   "parts": 44,
-  "total": 149,
-  "children": [
-   {
-    "id": 966,
-    "name": "Decorated",
-    "path": "Arch, Decorated",
-    "parts": 105,
-    "total": 105
-   }
-  ]
+  "total": 44
  },
  {
   "id": 45,
@@ -200,7 +173,7 @@
   "name": "Brick",
   "path": "Brick",
   "parts": 66,
-  "total": 4839,
+  "total": 393,
   "children": [
    {
     "id": 1253,
@@ -210,43 +183,18 @@
     "total": 103
    },
    {
-    "id": 118,
-    "name": "Decorated",
-    "path": "Brick, Decorated",
-    "parts": 3692,
-    "total": 3692
-   },
-   {
     "id": 7,
     "name": "Modified",
     "path": "Brick, Modified",
     "parts": 128,
-    "total": 282,
-    "children": [
-     {
-      "id": 535,
-      "name": "Decorated",
-      "path": "Brick, Modified, Decorated",
-      "parts": 154,
-      "total": 154
-     }
-    ]
+    "total": 128
    },
    {
     "id": 8,
     "name": "Round",
     "path": "Brick, Round",
     "parts": 96,
-    "total": 696,
-    "children": [
-     {
-      "id": 736,
-      "name": "Decorated",
-      "path": "Brick, Round, Decorated",
-      "parts": 600,
-      "total": 600
-     }
-    ]
+    "total": 96
    }
   ]
  },
@@ -306,32 +254,14 @@
   "name": "Cone",
   "path": "Cone",
   "parts": 32,
-  "total": 110,
-  "children": [
-   {
-    "id": 974,
-    "name": "Decorated",
-    "path": "Cone, Decorated",
-    "parts": 78,
-    "total": 78
-   }
-  ]
+  "total": 32
  },
  {
   "id": 10,
   "name": "Container",
   "path": "Container",
   "parts": 109,
-  "total": 468,
-  "children": [
-   {
-    "id": 643,
-    "name": "Decorated",
-    "path": "Container, Decorated",
-    "parts": 359,
-    "total": 359
-   }
-  ]
+  "total": 109
  },
  {
   "id": 73,
@@ -352,47 +282,22 @@
   "name": "Cylinder",
   "path": "Cylinder",
   "parts": 39,
-  "total": 474,
-  "children": [
-   {
-    "id": 926,
-    "name": "Decorated",
-    "path": "Cylinder, Decorated",
-    "parts": 435,
-    "total": 435
-   }
-  ]
+  "total": 39
  },
  {
   "id": 116,
   "name": "Dish",
   "path": "Dish",
   "parts": 20,
-  "total": 296,
-  "children": [
-   {
-    "id": 779,
-    "name": "Decorated",
-    "path": "Dish, Decorated",
-    "parts": 276,
-    "total": 276
-   }
-  ]
+  "total": 20
  },
  {
   "id": 12,
   "name": "Door",
   "path": "Door",
   "parts": 101,
-  "total": 757,
+  "total": 157,
   "children": [
-   {
-    "id": 642,
-    "name": "Decorated",
-    "path": "Door, Decorated",
-    "parts": 600,
-    "total": 600
-   },
    {
     "id": 540,
     "name": "Frame",
@@ -493,16 +398,7 @@
   "name": "Flag",
   "path": "Flag",
   "parts": 14,
-  "total": 755,
-  "children": [
-   {
-    "id": 738,
-    "name": "Decorated",
-    "path": "Flag, Decorated",
-    "parts": 741,
-    "total": 741
-   }
-  ]
+  "total": 14
  },
  {
   "id": 234,
@@ -551,16 +447,7 @@
   "name": "Hinge",
   "path": "Hinge",
   "parts": 124,
-  "total": 259,
-  "children": [
-   {
-    "id": 83,
-    "name": "Decorated",
-    "path": "Hinge, Decorated",
-    "parts": 135,
-    "total": 135
-   }
-  ]
+  "total": 124
  },
  {
   "id": 424,
@@ -690,16 +577,7 @@
   "name": "Panel",
   "path": "Panel",
   "parts": 79,
-  "total": 2228,
-  "children": [
-   {
-    "id": 461,
-    "name": "Decorated",
-    "path": "Panel, Decorated",
-    "parts": 2149,
-    "total": 2149
-   }
-  ]
+  "total": 79
  },
  {
   "id": 246,
@@ -736,46 +614,21 @@
   "name": "Plate",
   "path": "Plate",
   "parts": 44,
-  "total": 601,
+  "total": 324,
   "children": [
-   {
-    "id": 885,
-    "name": "Decorated",
-    "path": "Plate, Decorated",
-    "parts": 102,
-    "total": 102
-   },
    {
     "id": 27,
     "name": "Modified",
     "path": "Plate, Modified",
     "parts": 196,
-    "total": 316,
-    "children": [
-     {
-      "id": 890,
-      "name": "Decorated",
-      "path": "Plate, Modified, Decorated",
-      "parts": 120,
-      "total": 120
-     }
-    ]
+    "total": 196
    },
    {
     "id": 28,
     "name": "Round",
     "path": "Plate, Round",
     "parts": 84,
-    "total": 139,
-    "children": [
-     {
-      "id": 1090,
-      "name": "Decorated",
-      "path": "Plate, Round, Decorated",
-      "parts": 55,
-      "total": 55
-     }
-    ]
+    "total": 84
    }
   ]
  },
@@ -833,16 +686,7 @@
   "name": "Road Sign",
   "path": "Road Sign",
   "parts": 15,
-  "total": 534,
-  "children": [
-   {
-    "id": 1048,
-    "name": "Decorated",
-    "path": "Road Sign, Decorated",
-    "parts": 519,
-    "total": 519
-   }
-  ]
+  "total": 15
  },
  {
   "id": 99,
@@ -877,62 +721,30 @@
   "name": "Slope",
   "path": "Slope",
   "parts": 82,
-  "total": 6370,
+  "total": 209,
   "children": [
    {
     "id": 438,
     "name": "Curved",
     "path": "Slope, Curved",
     "parts": 83,
-    "total": 3986,
+    "total": 97,
     "children": [
-     {
-      "id": 775,
-      "name": "Decorated",
-      "path": "Slope, Curved, Decorated",
-      "parts": 3817,
-      "total": 3817
-     },
      {
       "id": 1409,
       "name": "Inverted",
       "path": "Slope, Curved, Inverted",
       "parts": 14,
-      "total": 86,
-      "children": [
-       {
-        "id": 1410,
-        "name": "Decorated",
-        "path": "Slope, Curved, Inverted, Decorated",
-        "parts": 72,
-        "total": 72
-       }
-      ]
+      "total": 14
      }
     ]
-   },
-   {
-    "id": 33,
-    "name": "Decorated",
-    "path": "Slope, Decorated",
-    "parts": 2153,
-    "total": 2153
    },
    {
     "id": 32,
     "name": "Inverted",
     "path": "Slope, Inverted",
     "parts": 30,
-    "total": 149,
-    "children": [
-     {
-      "id": 776,
-      "name": "Decorated",
-      "path": "Slope, Inverted, Decorated",
-      "parts": 119,
-      "total": 119
-     }
-    ]
+    "total": 30
    }
   ]
  },
@@ -990,16 +802,7 @@
   "name": "Tail",
   "path": "Tail",
   "parts": 13,
-  "total": 425,
-  "children": [
-   {
-    "id": 741,
-    "name": "Decorated",
-    "path": "Tail, Decorated",
-    "parts": 412,
-    "total": 412
-   }
-  ]
+  "total": 13
  },
  {
   "id": 107,
@@ -1013,7 +816,7 @@
   "name": "Technic",
   "path": "Technic",
   "parts": 156,
-  "total": 4048,
+  "total": 1078,
   "children": [
    {
     "id": 134,
@@ -1035,13 +838,6 @@
     "path": "Technic, Connector",
     "parts": 132,
     "total": 132
-   },
-   {
-    "id": 1411,
-    "name": "Decorated",
-    "path": "Technic, Decorated",
-    "parts": 158,
-    "total": 158
    },
    {
     "id": 638,
@@ -1076,16 +872,7 @@
     "name": "Liftarm",
     "path": "Technic, Liftarm",
     "parts": 79,
-    "total": 1002,
-    "children": [
-     {
-      "id": 777,
-      "name": "Decorated",
-      "path": "Technic, Liftarm, Decorated",
-      "parts": 923,
-      "total": 923
-     }
-    ]
+    "total": 79
    },
    {
     "id": 138,
@@ -1099,16 +886,7 @@
     "name": "Panel",
     "path": "Technic, Panel",
     "parts": 106,
-    "total": 1995,
-    "children": [
-     {
-      "id": 740,
-      "name": "Decorated",
-      "path": "Technic, Panel, Decorated",
-      "parts": 1889,
-      "total": 1889
-     }
-    ]
+    "total": 106
    },
    {
     "id": 139,
@@ -1152,46 +930,21 @@
   "name": "Tile",
   "path": "Tile",
   "parts": 24,
-  "total": 14546,
+  "total": 108,
   "children": [
-   {
-    "id": 39,
-    "name": "Decorated",
-    "path": "Tile, Decorated",
-    "parts": 10297,
-    "total": 10297
-   },
    {
     "id": 38,
     "name": "Modified",
     "path": "Tile, Modified",
     "parts": 53,
-    "total": 1927,
-    "children": [
-     {
-      "id": 778,
-      "name": "Decorated",
-      "path": "Tile, Modified, Decorated",
-      "parts": 1874,
-      "total": 1874
-     }
-    ]
+    "total": 53
    },
    {
     "id": 117,
     "name": "Round",
     "path": "Tile, Round",
     "parts": 31,
-    "total": 2298,
-    "children": [
-     {
-      "id": 812,
-      "name": "Decorated",
-      "path": "Tile, Round, Decorated",
-      "parts": 2267,
-      "total": 2267
-     }
-    ]
+    "total": 31
    }
   ]
  },
@@ -1230,7 +983,7 @@
   "name": "Vehicle",
   "path": "Vehicle",
   "parts": 296,
-  "total": 646,
+  "total": 438,
   "children": [
    {
     "id": 131,
@@ -1244,16 +997,7 @@
     "name": "Mudguard",
     "path": "Vehicle, Mudguard",
     "parts": 30,
-    "total": 238,
-    "children": [
-     {
-      "id": 780,
-      "name": "Decorated",
-      "path": "Vehicle, Mudguard, Decorated",
-      "parts": 208,
-      "total": 208
-     }
-    ]
+    "total": 30
    }
   ]
  },
@@ -1262,30 +1006,14 @@
   "name": "Wedge",
   "path": "Wedge",
   "parts": 93,
-  "total": 2374,
+  "total": 153,
   "children": [
-   {
-    "id": 578,
-    "name": "Decorated",
-    "path": "Wedge, Decorated",
-    "parts": 2185,
-    "total": 2185
-   },
    {
     "id": 583,
     "name": "Plate",
     "path": "Wedge, Plate",
     "parts": 60,
-    "total": 96,
-    "children": [
-     {
-      "id": 1093,
-      "name": "Decorated",
-      "path": "Wedge, Plate, Decorated",
-      "parts": 36,
-      "total": 36
-     }
-    ]
+    "total": 60
    }
   ]
  },
@@ -1324,30 +1052,14 @@
   "name": "Window",
   "path": "Window",
   "parts": 135,
-  "total": 669,
+  "total": 189,
   "children": [
-   {
-    "id": 84,
-    "name": "Decorated",
-    "path": "Window, Decorated",
-    "parts": 55,
-    "total": 55
-   },
    {
     "id": 81,
     "name": "Glass & Shutter",
     "path": "Window, Glass & Shutter",
     "parts": 54,
-    "total": 479,
-    "children": [
-     {
-      "id": 132,
-      "name": "Decorated",
-      "path": "Window, Glass & Shutter, Decorated",
-      "parts": 425,
-      "total": 425
-     }
-    ]
+    "total": 54
    }
   ]
  },
@@ -1356,16 +1068,7 @@
   "name": "Windscreen",
   "path": "Windscreen",
   "parts": 148,
-  "total": 845,
-  "children": [
-   {
-    "id": 579,
-    "name": "Decorated",
-    "path": "Windscreen, Decorated",
-    "parts": 697,
-    "total": 697
-   }
-  ]
+  "total": 148
  },
  {
   "id": 114,

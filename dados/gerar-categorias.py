@@ -16,8 +16,11 @@ EXCL = [
  ('Homemaker', ['Homemaker']), ('Track System', ['Track System']),
  ('Soft Bricks', ['Soft Bricks']), ('Sticker Sheet', ['Sticker Sheet']),
  ('Stickered Assembly', ['Stickered Assembly']),
+ ('Decorated (todas as categorias decoradas)', []),
 ]
 def excl(n):
+    if any(x.strip() in ('Decorated', 'Decor.') for x in n.split(',')) and not any(n == p or n.startswith(p + ',') for _, ps in EXCL for p in ps):
+        return 'Decorated (todas as categorias decoradas)'
     for lab, ps in EXCL:
         for p in ps:
             if n == p or n.startswith(p + ','): return lab
