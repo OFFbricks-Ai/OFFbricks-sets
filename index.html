@@ -616,7 +616,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.7.1';
+const VERSION='V7.7.2';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1650,7 +1650,7 @@ function figHeadHTML(f){const st=pFigState(f),parts=pFigParts[f.id];
  const bits=[];if(!parts)bits.push('peças por carregar');
  else{if(st.ok)bits.push(st.q>1?`${st.ok} completa${st.ok>1?'s':''}`:'completa ✓');if(st.inc)bits.push(`${st.inc>1?st.inc+' incompletas':'incompleta'} · falta${st.sm>1?'m '+st.sm+' peças':' 1 peça'}`);
   if(st.whole)bits.push(st.q>1?`${st.whole} em falta inteira${st.whole>1?'s':''}`:'falta a minifigura inteira');if(st.sold)bits.push(`${st.sold>1?st.sold+' vendidas':'vendida'} à parte`)}
- const btns=pEdit&&parts?[st.av>0?`<button type="button" class="btn" data-fall="${esc(f.id)}">Tenho todas as peças</button><button type="button" class="btn" data-fnone="${esc(f.id)}">Falta a minifigura ${st.av>1?'(uma) ':''}toda</button>`:'',st.whole?`<button type="button" class="btn" data-fback="${esc(f.id)}">Voltou a minifigura${st.whole>1?' (uma)':''}</button>`:''].join(''):'';
+ const btns=pEdit&&parts?[st.whole?`<button type="button" class="btn" data-fback="${esc(f.id)}">Voltou a minifigura${st.whole>1?' (uma)':''}</button>`:''].join(''):'';
  const cls=!parts?'':st.inc||st.whole?' miss':' ok';
  return `<div class="psep pfig${cls}"><div class="pfh"><span class="fph">${figImg(f.img)}</span><span style="min-width:0">Minifigura · ${esc(f.name||f.id)}<small>${esc(f.id)}${st.q>1?' · ×'+st.q:''} · ${esc(bits.join(' · '))}</small></span></div>${btns?`<div class="pfb">${btns}</div>`:''}</div>`}
 function renderParts(){

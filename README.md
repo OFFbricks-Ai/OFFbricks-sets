@@ -335,3 +335,6 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.7.1
 - Corrigido: na V7.7.0 a app parava no arranque para quem tinha minifiguras de sets com ficha própria (não aparecia o resumo do topo nem os sets).
 - Se não for possível ir buscar as peças de uma minifigura ao Rebrickable, o separador "Peças em falta" já não fica a tentar sem parar.
+
+## V7.7.2
+- No Gestor de peças saem os botões "Tenho todas as peças" e "Falta a minifigura toda" de cada minifigura. As peças contam-se uma a uma; se faltarem todas as peças de uma minifigura, ela fica "em falta". O botão "Voltou a minifigura" continua.
