@@ -314,3 +314,13 @@ As escolhas ficam guardadas para a vez seguinte.
 ## V7.5.14
 - A cópia de segurança (Exportar JSON e Copiar dados) passa a levar também a chave do Rebrickable e o endereço do intermediário do Cloudflare. Ao importar a cópia, a app repõe-nos sozinha. As cópias antigas continuam a funcionar (só não trazem estes dois dados).
 - Aviso nas Definições: a cópia JSON tem a chave, por isso não deve ser enviada a outras pessoas.
+
+## V7.6.0 – Stock de peças
+- Novo separador "Stock de peças" para as peças soltas (que não pertencem a nenhum set), arrumadas em 100 gavetas.
+- A lista de peças vem no ficheiro `pecas.json` (lista do BrickLink já limpa: 79 categorias, 131 categorias e subcategorias, 7672 tipos de peça, cada um com número e nome). Funciona sem internet.
+- Cada categoria fica numa gaveta, e a app sabe sozinha a gaveta de cada peça. Para começar, a app pôs cada categoria principal (com as subcategorias) na sua gaveta, pela ordem da lista: 1 Aircraft, 2 Animal, 3 Antenna… (79 gavetas usadas, 21 livres).
+- Mudar: tocar numa gaveta para lhe dar um nome, juntar ou tirar categorias; ou "Distribuir categorias" para escolher a gaveta de todas de uma vez. Uma gaveta pode ter várias categorias.
+- Procurar peça pelo número ou pelo nome (ex.: 3005, brick 1 x 2): mostra a peça, a categoria e a gaveta. "Tenho" regista a peça no stock. Na ficha da peça podem juntar-se cores e quantidades (opcional; quantidade vazia = não contada, 999 = muitas).
+- "Mostrar": todas as gavetas, só as que têm categorias, ou as peças que tenho.
+- No separador "Peças em falta", as peças que tens no stock mostram "📦 Tens no stock · Gaveta 12" (e se a cor registada é a mesma). Nova escolha "Só as que tenho no stock". As peças em falta usam os números do Rebrickable; quase sempre são iguais aos do BrickLink.
+- As fotos das peças vêm do BrickLink (sem cor). O stock vai na cópia de segurança (JSON) e volta ao importar.
