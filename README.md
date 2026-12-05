@@ -324,3 +324,10 @@ As escolhas ficam guardadas para a vez seguinte.
 - "Mostrar": todas as gavetas, só as que têm categorias, ou as peças que tenho.
 - No separador "Peças em falta", as peças que tens no stock mostram "📦 Tens no stock · Gaveta 12" (e se a cor registada é a mesma). Nova escolha "Só as que tenho no stock". As peças em falta usam os números do Rebrickable; quase sempre são iguais aos do BrickLink.
 - As fotos das peças vêm do BrickLink (sem cor). O stock vai na cópia de segurança (JSON) e volta ao importar.
+
+## V7.7.0 – Peças das minifiguras
+- O Gestor de peças passa a mostrar também as peças das minifiguras do set (como a LEGO conta no total). Cada minifigura tem a sua secção, com o estado: completa, incompleta (faltam algumas peças) ou em falta (falta toda).
+- Atalhos em cada minifigura: "Tenho todas as peças", "Falta a minifigura toda" e "Voltou a minifigura". As peças extra das minifiguras contam como extras, nunca como faltas.
+- No separador "Peças em falta" aparecem as peças das minifiguras incompletas e todas as peças das minifiguras que faltam inteiras, uma a uma. Ao marcar uma peça como encontrada, a minifigura passa de "em falta" a "incompleta".
+- As minifiguras soltas também podem ser verificadas peça a peça, na ficha da minifigura.
+- Nas contagens, as minifiguras incompletas contam à parte (não entram nas que tens completas). O cartão do set mostra "N minifiguras incompletas".

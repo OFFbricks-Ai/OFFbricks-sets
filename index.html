@@ -99,6 +99,7 @@ button{cursor:pointer}
 .chip.no{color:var(--r);text-decoration:line-through;opacity:.8}
 .chip.cplus{background:var(--g);border-color:var(--g);color:#fff}legend .chip{vertical-align:middle;margin-left:6px}
 .psep{margin:14px 0 2px;padding-top:12px;border-top:2px dashed var(--line);font-weight:900}.psep small{display:block;font-weight:600;color:var(--mute);font-size:12px;margin-top:2px}
+.pfig .pfh{display:flex;gap:10px;align-items:center}.pfig .fph{width:40px;height:52px;border-radius:6px}.pfig.ok small{color:var(--g)}.pfig.miss small{color:var(--r)}.pfb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pfb .btn{min-height:36px;padding:5px 12px;font-size:13px}.finc{color:var(--r);font-weight:800}.fmp{color:var(--mute)}
 .chip.x{background:#dbe8fb;color:#0b3d82;border-color:#9dbbe8}
 .chip.u{background:#fff3c4;color:#5a4500;border-color:#e8cf6a}
 .prices{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
@@ -615,7 +616,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.6.0';
+const VERSION='V7.7.0';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -628,7 +629,8 @@ let key=store.get(KK,'');
 let bsurl=store.get(KB,'');
 let tab=null,editId=null,form={};
 const FIG='<svg viewBox="0 0 40 60"><circle cx="20" cy="9" r="8" fill="#FFCF00"/><rect x="8" y="18" width="24" height="18" rx="3" fill="#D01012"/><rect x="9" y="36" width="10" height="20" rx="2" fill="#0055BF"/><rect x="21" y="36" width="10" height="20" rx="2" fill="#0055BF"/></svg>';
-const figsOwned=s=>Array.isArray(s.minifigs)&&s.minifigs.length?s.minifigs.reduce((a,m)=>a+Math.max(0,(+m.qty||1)-(+m.missing||0)),0):(+s.figs||0);
+const figsOwned=s=>Array.isArray(s.minifigs)&&s.minifigs.length?s.minifigs.reduce((a,m)=>a+Math.max(0,(+m.qty||1)-(+m.missing||0)-figIncN(m)),0):(+s.figs||0); // só as completas
+const figLooseInc=d=>(d.mp||[]).some(p=>+p.missing>0); // minifigura solta com peças em falta
 const BRICK='<svg viewBox="0 0 64 40"><rect x="10" y="2" width="16" height="9" rx="3" fill="#D01012"/><rect x="38" y="2" width="16" height="9" rx="3" fill="#D01012"/><rect x="2" y="9" width="60" height="29" rx="5" fill="#D01012"/></svg>';
 if(TEST&&!sets.length){sets=DEMO_DATA}
 sets.forEach(s=>{if(s.int!=null&&s.int!==''){const m=/(\d+)/.exec(s.int);s.int=m?String(+m[1]):''}});
@@ -675,19 +677,20 @@ function stats(list){
   tiles=[['Valor investido',eur(paid)],['Valor atual',eur(val)],['Valorização',sgn(val-paid)],['Valor para venda',eur(forSale)]];
  }
  $('#stats').innerHTML=tiles.map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
- const looseN=d=>Object.values(figData).filter(f=>f.loose&&f.dest===d).length;
+ const looseN=d=>Object.values(figData).filter(f=>f.loose&&f.dest===d&&!figLooseInc(f)).length;
+ const incN=sets.filter(owned).reduce((a,s)=>a+setFigIncN(s),0)+Object.values(figData).filter(f=>f.loose&&f.dest!=='vend'&&figLooseInc(f)).length;
  const nf=x=>x.toLocaleString('pt-PT'),pc=l=>l.reduce((a,s)=>a+(+s.parts||0),0),fg=l=>l.reduce((a,s)=>a+figsOwned(s),0);
  const C=sets.filter(s=>s.dest==='col'||!s.dest),V=sets.filter(s=>s.dest==='ven'),O=[...C,...V],S=sets.filter(s=>s.dest==='vend');
  const lines=(t,rows)=>`<div class="stat multi"><h3 class="st-t">${t}</h3>${rows.map(([k,v,tot])=>`<div class="ln${tot===1?' tot':tot===2?' sub':''}"><i>${k}</i><b>${v}</b></div>`).join('')}</div>`;
  $('#statsC').innerHTML=(
   lines('Sets',[['Coleção particular',nf(C.length)],['Para venda',nf(V.length)],['Total',nf(O.length),1],...(S.length?[['Vendidos',nf(S.length),2]]:[])])+
   lines('Peças',[['Coleção particular',nf(pc(C))],['Para venda',nf(pc(V))],['Total',nf(pc(O)),1]])+
-  lines('Minifiguras',[['Nos sets',nf(fg(O))],['Soltas – coleção',nf(looseN('col'))],['Soltas – para venda',nf(looseN('ven'))],['Total',nf(fg(O)+looseN('col')+looseN('ven')),1]]));
+  lines('Minifiguras',[['Nos sets',nf(fg(O))],['Soltas – coleção',nf(looseN('col'))],['Soltas – para venda',nf(looseN('ven'))],['Total',nf(fg(O)+looseN('col')+looseN('ven')),1],...(incN?[['Incompletas (à parte)',nf(incN),2]]:[])]));
 }
 
 function render(){
  const c=t=>sets.filter(s=>t==='all'||s.dest===t).length;
- $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');$('#cVend').textContent=c('vend');$('#cMiss').textContent=sets.filter(owned).reduce((a,s)=>a+missTotal(s),0);$('#cStock').textContent=Object.keys(stock.p).length||'';
+ $('#cAll').textContent=c('all');$('#cCol').textContent=c('col');$('#cVen').textContent=c('ven');$('#cVend').textContent=c('vend');$('#cMiss').textContent=missAllN();$('#cStock').textContent=Object.keys(stock.p).length||'';
  $('#cFigs').textContent=sets.filter(owned).reduce((a,s)=>a+figsOwned(s),0)+Object.values(figData).filter(d=>d.loose&&d.dest!=='vend').length;
  const themes=[...new Set(sets.map(s=>s.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
  const ft=$('#fTheme'),cur=ft.value;
@@ -729,27 +732,45 @@ function flash(t,kind){const el=document.createElement('div');el.className='toas
 /* ---------- peças em falta: listagem geral ---------- */
 const figMiss=s=>(s.minifigs||[]).some(m=>+m.missing>0);
 const figMissN=s=>(s.minifigs||[]).reduce((a,m)=>a+(+m.missing||0),0); // quantas minifiguras faltam no set
+// todas as peças em falta: dos sets, das minifiguras incompletas, das minifiguras que faltam inteiras (não as vendidas à parte) e das minifiguras soltas
+let missFetchQ=new Set(),missFetching=false;
+function missAll(){const map=new Map(),need=new Set();
+ const add=(p,n,from)=>{if(!(n>0))return;let g=map.get(p.k);if(!g){g={k:p.k,part:p.part,name:p.name,img:p.img,color:p.color,rgb:p.rgb,total:0,from:[]};map.set(p.k,g)}
+  if(!g.img&&p.img)g.img=p.img;g.total+=n;g.from.push({...from,n})};
+ sets.filter(owned).forEach(s=>{const base={id:s.id,num:s.num,int:s.int,dest:s.dest,name:s.name};
+  (s.missParts||[]).forEach(p=>add(p,+p.missing,{...base,src:'set'}));
+  (s.minifigs||[]).forEach(m=>{(m.mp||[]).forEach(p=>add(p,+p.missing,{...base,src:'mp',mid:m.id,fig:m.name||m.id}));
+   const whole=Math.max(0,(+m.missing||0)-soldFromSet(s,m.id));if(!whole)return;
+   const parts=figPartsStore[m.id]||(figPartsCache[m.id]?invMerge(figPartsCache[m.id].filter(p=>!p.spare)):null);
+   if(parts)parts.forEach(p=>add(p,(+p.qty||1)*whole,{...base,src:'whole',mid:m.id,fig:m.name||m.id}));else need.add(m.id)})});
+ Object.entries(figData).forEach(([id,d])=>{if(!d.loose||d.dest==='vend')return;(d.mp||[]).forEach(p=>add(p,+p.missing,{id,num:'',int:d.int,dest:d.dest,src:'loose',fig:d.name||refOf(id)}))});
+ return {map,need}}
+// peças das minifiguras que faltam inteiras e ainda não estão guardadas: vai buscá-las ao Rebrickable (uma de cada vez)
+async function missFetch(ids){ids.forEach(i=>missFetchQ.add(i));if(missFetching||!key)return;missFetching=true;
+ while(missFetchQ.size){const id=missFetchQ.values().next().value;missFetchQ.delete(id);
+  try{keepFigParts(id,await getFigParts(id))}catch(e){if(e.message==='rate'){missFetchQ.add(id);await new Promise(z=>setTimeout(z,5000))}else if(e.message==='key')break}}
+ missFetching=false;render()}
+const missAllN=()=>{let n=0;missAll().map.forEach(g=>n+=g.total);return n};
+const fromBtn=(g,f)=>{const sn=String(f.num||'').replace(/-1$/,'');
+ const label=f.src==='loose'?(f.int?f.int+' · ':'')+f.fig:sn+(f.int?' - nº'+f.int:'')+(f.fig?' · '+f.fig:'');
+ const open=f.src==='loose'?`data-fc="${esc(f.id)}"`:`data-id="${esc(f.id)}"`;
+ return `<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}${f.fig?' ffig':''}" ${open}>${esc(label)}${f.n>1?' ×'+f.n:''}${f.src==='whole'?' <small>(falta inteira)</small>':''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" data-src="${f.src}" data-mid="${esc(f.mid||'')}" aria-label="Peça encontrada">✓</button></span>`};
 function renderMissAll(){
- const q=$('#qm').value.trim().toLowerCase(),map=new Map();
- sets.filter(s=>owned(s)&&(s.missParts||[]).length).forEach(s=>s.missParts.forEach(p=>{
-  if(!(+p.missing>0))return;
-  let g=map.get(p.k);if(!g){g={k:p.k,part:p.part,name:p.name,img:p.img,color:p.color,rgb:p.rgb,total:0,from:[]};map.set(p.k,g)}
-  if(!g.img&&p.img)g.img=p.img;g.total+=+p.missing;g.from.push({id:s.id,num:s.num,int:s.int,dest:s.dest,n:+p.missing,name:s.name});
- }));
+ const q=$('#qm').value.trim().toLowerCase(),{map,need}=missAll();if(need.size)missFetch([...need]);
+ if(!CAT&&Object.keys(stock.p).length)loadCat();
  let list=[...map.values()];
-if(!CAT&&Object.keys(stock.p).length)loadCat();
- if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')).join(' ')).toLowerCase().includes(q));
+ if(q)list=list.filter(g=>(g.part+' '+g.name+' '+g.color+' '+g.from.map(f=>f.num+' '+(f.name||'')+' '+(f.fig||'')).join(' ')).toLowerCase().includes(q));
  if($('#missStock').value==='have')list=list.filter(g=>stock.p[g.part]);
  const ref=(a,b)=>String(a.part).localeCompare(String(b.part),'pt',{numeric:true,sensitivity:'base'}),cor=(a,b)=>String(a.color||'').localeCompare(String(b.color||''),'pt'),so=$('#missSort').value;
  list.sort(so==='cor'?(a,b)=>cor(a,b)||ref(a,b):so==='qtd'?(a,b)=>b.total-a.total||ref(a,b):(a,b)=>ref(a,b)||cor(a,b));
  $('#grid').innerHTML=list.map(g=>`<div class="fcard mpc"><div class="fph">${partImg(g.img)}</div><div style="flex:1;min-width:0">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(g.part)}</h3><span class="qtyb" style="color:var(--r)">×${g.total}</span></div>
   <div class="meta">${esc(g.name||'')}</div><div class="meta">${colorTxt(g)}</div>${stockHit(g)}
-  <div class="fsets">${g.from.map(f=>`<span class="mset"><button type="button" class="fset${f.dest==='ven'?' v':''}" data-id="${esc(f.id)}">${esc(String(f.num).replace(/-1$/,''))}${f.int?' - nº'+esc(f.int):''}${f.n>1?' ×'+f.n:''}</button><button type="button" class="ok" data-ok="${esc(f.id)}" data-k="${esc(g.k)}" aria-label="Peça encontrada neste set">✓</button></span>`).join('')}</div>
+  <div class="fsets">${g.from.map(f=>fromBtn(g,f)).join('')}</div>
  </div></div>`).join('');
  $$('#grid .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  const e=$('#empty');
- if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?($('#missStock').value==='have'?'Nenhuma das peças em falta está registada no stock de peças.':'Nenhuma peça corresponde à procura.'):'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+'</p>'}
+ if(!list.length){e.classList.remove('hide');e.innerHTML='<p>'+(map.size?($('#missStock').value==='have'?'Nenhuma das peças em falta está registada no stock de peças.':'Nenhuma peça corresponde à procura.'):'Não há peças em falta. Marca-as na ficha de cada set, em <b>Peças em falta</b>.')+(need.size?' A ir buscar as peças das minifiguras em falta…':'')+'</p>'}
  else e.classList.add('hide');
 }
 $('#qm').addEventListener('input',render);$('#missStock').addEventListener('input',render);
@@ -761,13 +782,28 @@ async function autoComplete(obj,apply){if(obj.completo===1)return false;
  apply();return true}
 const setDone=s=>()=>{s.completo=1;delete s.compAuto};
 const formDone=()=>{setSeg('completo',1);delete form.compAuto};
-async function resolvePart(id,k){
- const s=sets.find(x=>x.id===id);if(!s)return;const p=(s.missParts||[]).find(x=>x.k===k);if(!p)return;
- const ok=await ask('Peça encontrada?',`${p.part} ${p.color||''} (${p.name||''}) deixa de estar em falta no set ${String(s.num).replace(/-1$/,'')}${s.int?' - nº'+s.int:''}.`,'Encontrada');
- if(!ok)return;
- s.missParts=s.missParts.filter(x=>x.k!==k);s.updated=Date.now();
+async function resolvePart(id,k,src,mid){src=src||'set';
+ if(src==='loose'){const d=figData[id];if(!d)return;const p=(d.mp||[]).find(x=>x.k===k);if(!p)return;
+  if(!await ask('Peça encontrada?',`${p.part} ${p.color||''} (${p.name||''}) deixa de estar em falta na minifigura ${d.name||refOf(id)}.`,'Encontrada'))return;
+  d.mp=d.mp.filter(x=>x.k!==k);d.updated=Date.now();saveFigs();render();flash(d.mp.length?`${p.part} retirada das peças em falta.`:`Era a última peça em falta: a minifigura ${d.name||refOf(id)} ficou completa.`,'ok');return}
+ const s=sets.find(x=>x.id===id);if(!s)return;const sn=String(s.num).replace(/-1$/,'')+(s.int?' - nº'+s.int:'');let p,where=`no set ${sn}`;
+ if(src==='set'){p=(s.missParts||[]).find(x=>x.k===k);if(!p)return}
+ else{const m=(s.minifigs||[]).find(x=>x.id===mid);if(!m)return;where=`na minifigura ${m.name||m.id} do set ${sn}`;
+  if(src==='mp'){p=(m.mp||[]).find(x=>x.k===k);if(!p)return}
+  else{const parts=figPartsStore[m.id]||[];p=parts.find(x=>x.k===k);if(!p)return}}
+ const whole=src==='whole';
+ if(!await ask('Peça encontrada?',whole?`Encontraste ${p.part} ${p.color||''} (${p.name||''}) para a minifigura ${where.replace(/^na minifigura /,'')}? A minifigura deixa de faltar inteira e passa a incompleta: ficam em falta só as outras peças dela.`:`${p.part} ${p.color||''} (${p.name||''}) deixa de estar em falta ${where}.`,'Encontrada'))return;
+ if(src==='set')s.missParts=s.missParts.filter(x=>x.k!==k);
+ else{const m=s.minifigs.find(x=>x.id===mid);
+  if(src==='mp')m.mp=m.mp.filter(x=>x.k!==k);
+  else{ // uma peça de uma minifigura que faltava inteira: passa a incompleta, com as outras peças em falta
+   m.missing=Math.max(0,(+m.missing||0)-1);const mp=new Map((m.mp||[]).map(x=>[x.k,{...x}]));
+   (figPartsStore[m.id]||[]).forEach(x=>{if(x.k===k)return;const o=mp.get(x.k);const q=+x.qty||1;
+    if(o)o.missing=(+o.missing||0)+q;else mp.set(x.k,{k:x.k,part:x.part,name:x.name,img:x.img,colorId:x.colorId,color:x.color,rgb:x.rgb,pq:q,missing:q})});
+   m.mp=[...mp.values()]}}
+ s.updated=Date.now();
  let msg=`${p.part} retirada das peças em falta.`;
- if(!s.missParts.length&&!figMiss(s)&&s.completo!==1&&await autoComplete(s,setDone(s)))msg=`Era a última peça em falta: o set ${String(s.num).replace(/-1$/,'')}${s.int?' - nº'+s.int:''} ficou completo.`;
+ if(!missTotal(s)&&!figMiss(s)&&s.completo!==1&&await autoComplete(s,setDone(s)))msg=`Era a última peça em falta: o set ${sn} ficou completo.`;
  save();render();flash(msg,'ok');
 }
 
@@ -778,17 +814,17 @@ const refOf=k=>String(k||'').replace(/[@~].*$/,''); // fig-000123~2 = solta repe
 // exemplar de um set: chave ref@setId#k (k = 1…quantidade)
 function instInfo(key){const mm=/^(.+)@([^#]+)#(\d+)$/.exec(String(key||''));if(!mm)return null;
  const s=sets.find(x=>x.id===mm[2]);if(!s)return null;const m=(s.minifigs||[]).find(x=>x.id===mm[1]);if(!m)return null;
- const k=+mm[3],q=+m.qty||1,mi=Math.min(q,+m.missing||0);
- return {ref:mm[1],s,m,k,q,miss:k>q-mi,no:String(s.num).replace(/-1$/,'')+(s.int?'-'+s.int:'')+(q>1?'/'+k:'')}}
+ const k=+mm[3],q=+m.qty||1,mi=Math.min(q,+m.missing||0),inc=figIncN(m);
+ return {ref:mm[1],s,m,k,q,miss:k>q-mi,inc:k<=q-mi&&k>q-mi-inc,no:String(s.num).replace(/-1$/,'')+(s.int?'-'+s.int:'')+(q>1?'/'+k:'')}}
 // todos os exemplares (sets que tens + soltas); cada um é uma ficha
 function figInstances(){const out=[];
  sets.filter(s=>owned(s)&&Array.isArray(s.minifigs)).forEach(s=>s.minifigs.forEach(m=>{const q=+m.qty||1,mi=Math.min(q,+m.missing||0);
-  for(let k=1;k<=q;k++){const key=`${m.id}@${s.id}#${k}`,d=figData[key]||{},miss=k>q-mi;
-   out.push({id:key,ref:m.id,name:d.name||m.name,img:d.img||m.img||'',have:miss||d.dest==='vend'?0:1,miss:miss?1:0,
+  const inc=figIncN(m);for(let k=1;k<=q;k++){const key=`${m.id}@${s.id}#${k}`,d=figData[key]||{},miss=k>q-mi,isInc=!miss&&k>q-mi-inc;
+   out.push({id:key,ref:m.id,name:d.name||m.name,img:d.img||m.img||'',have:miss||d.dest==='vend'?0:1,miss:miss?1:0,inc:isInc?1:0,
     from:[{id:s.id,num:s.num,int:s.int,dest:s.dest,q:1,mi:miss?1:0}],dest:d.dest||(s.dest==='vend'?'vend':s.dest||'col'),estado:d.estado||estOf(s),
     no:String(s.num).replace(/-1$/,'')+(s.int?'-'+s.int:'')+(q>1?'/'+k:''),theme:d.theme||s.theme||'',set:s})}}));
  Object.entries(figData).forEach(([id,d])=>{if(!d.loose)return;
-  out.push({id,ref:refOf(id),name:d.name||refOf(id),img:d.img||'',have:d.dest==='vend'?0:1,miss:0,from:[],loose:true,dest:d.dest||'ven',estado:d.estado||'usado',no:d.int||'',theme:d.theme||''})});
+  out.push({id,ref:refOf(id),name:d.name||refOf(id),img:d.img||'',have:d.dest==='vend'?0:1,miss:0,inc:d.dest!=='vend'&&figLooseInc(d)?1:0,from:[],loose:true,dest:d.dest||'ven',estado:d.estado||'usado',no:d.int||'',theme:d.theme||''})});
  return out}
 const fsetBtns=f=>f.from.map(x=>`<button type="button" class="fset${x.dest==='ven'?' v':''}${x.mi?' miss':''}" data-id="${esc(x.id)}">${esc(String(x.num).replace(/-1$/,''))}${x.int?' - nº'+esc(x.int):''}${x.q>1?' ×'+x.q:''}${x.mi?' (falta'+(x.mi>1?'m '+x.mi:'')+')':''}</button>`).join('');
 const figRefTxt=id=>{const d=figData[id]||{};id=refOf(id);if(/^fig-/i.test(id))return id+(d.bl?' · BrickLink: '+d.bl:'');if(d.bl)return 'BrickLink: '+d.bl;return 'Sem referência'};
@@ -811,7 +847,7 @@ function figCardHTML(f){
  }
  const st=fd&&(fd.dest||fd.estado)?`<div class="fstate">${[fd.dest==='vend'?'Vendida':fd.dest==='ven'?'Para venda':fd.dest==='col'?'Coleção':'',{expo:'Exposição',novo:'Nova',usado:'Usada'}[fd.estado]||'',figNoTxt(f.id)?'nº '+figNoTxt(f.id):'',fd.loc?'Local: '+fd.loc:''].filter(Boolean).map(esc).join(' · ')}${fd.cons?` · <span class="st" title="Conservação ${fd.cons}/5">${'★'.repeat(fd.cons)}${'☆'.repeat(5-fd.cons)}</span>`:''}</div>`:'';
  return `<div class="fcard" data-fid="${esc(f.id)}"><div class="fph" data-zoom="${esc(f.img||'')}">${figImg(f.img)}</div><div style="flex:1;min-width:0">
-  <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><button type="button" class="fname" data-fc="${esc(f.id)}"><h3>${esc(f.name||f.id)}</h3></button>${f.miss?'<span class="qtyb" style="color:var(--r)">em falta</span>':''}</div>
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><button type="button" class="fname" data-fc="${esc(f.id)}"><h3>${esc(f.name||f.id)}</h3></button>${f.miss?'<span class="qtyb" style="color:var(--r)">em falta</span>':f.inc?'<span class="qtyb" style="color:var(--r);font-size:15px">incompleta</span>':''}</div>
   <button type="button" class="fname meta" data-fc="${esc(f.id)}">${esc(figRefTxt(f.id))}</button>
   ${st}
   ${setsHTML}
@@ -1045,7 +1081,7 @@ const isSetFig=key=>!!instInfo(key);
 const figNoTxt=key=>isSetFig(key)?figSetNo(key):((figData[key]||{}).fromNo||(figData[key]||{}).int||'');
 // vender à parte uma minifigura que veio num set: no set fica "em falta"; a ficha passa a registo de venda (solta, vendida)
 function figSellFromSet(key,o){const ii=instInfo(key);if(!ii)return null;const {s,m,ref,k,q}=ii,mi=Math.min(q,+m.missing||0),last=q-mi;
- m.missing=Math.min(q,mi+1);
+ m.missing=Math.min(q,mi+1);if(m.missing>=q)m.mp=[];
  if(k!==last){const lk=`${ref}@${s.id}#${last}`;if(figData[lk]){figData[key]=figData[lk];delete figData[lk]}else delete figData[key]}else delete figData[key];
  let n=2;while(figData[ref+'~'+n])n++;const nk=ref+'~'+n;
  figData[nk]={...o,loose:true,dest:'vend',ref,fromSet:s.id,fromNo:ii.no,name:o.name||m.name,img:o.img||m.img||'',int:''};
@@ -1115,7 +1151,7 @@ async function openFigCard(id){
  const info=ii?{id:ref,name:ii.m.name,img:ii.m.img||''}:id?figInfo(ref):{id:'',name:'',img:''};
  const saved=id?(figData[id]||{}):{};
  fcHead(ref,saved.name||info.name,saved.img||info.img);
- $('#fcQty').textContent=ii?`Veio com o set ${String(ii.s.num).replace(/-1$/,'')}${ii.s.int?' - nº'+ii.s.int:''}${ii.miss?' · em falta':''}`:(saved.fromNo?`Vendida à parte · veio do set ${saved.fromNo}`:saved.loose?'Minifigura solta (fora de sets)':'');
+ fcStateTxt();
  const base=ii?figSetBase(ii):{dest:'ven',estado:'usado',...(id?fcAutoFromSets(ref):{})};
  fcForm={...base,...saved};
  if(!fcForm.name)fcForm.name=info.name||'';if(!fcForm.img)fcForm.img=info.img||'';
@@ -1237,20 +1273,35 @@ function fcSetsStrip(id){const b=$('#fcSetsBox'),c=id&&figSetsCache[id],L=(c&&c.
  b.innerHTML=`Aparece em ${L.length} set${L.length!==1?'s':''}${own?` · tens ${own===1?'um':own}`:''}${setThumbs(L,8)}`;b.classList.remove('hide')}
 // peças da minifigura (só para ver)
 const figPartsCache={};
+// peças da minifigura: nas soltas (não vendidas) contam-se peça a peça; nas que vieram num set mostra as faltas registadas no set
 $('#fcParts').onclick=async()=>{
- const id=refOf(fcId);pEdit=false;pF=new Map();pMissOld=new Map();pInv=[];
- $('#partsTitle').textContent='Peças da minifigura · '+id;$('#partsDone').classList.add('hide');$('#partsCancel').textContent='Fechar';$('#partsTopActs').classList.add('hide');
+ const id=refOf(fcId),ii=instInfo(fcId),d=figData[fcId]||{},ed=!fcNew&&!ii&&!!d.loose&&d.dest!=='vend';
+ pMode='fig';pEdit=ed;pF=new Map();pMissOld=new Map();pInv=[];pRecount=false;pValMode=false;pFigs=[];pFigParts={};
+ $('#partsTitle').textContent=(ed?'Actualizar peças · ':'Peças da minifigura · ')+id;
+ $('#partsDone').classList.toggle('hide',!ed);$('#partsCancel').textContent=ed?'Cancelar':'Fechar';
+ $('#partsTopActs').classList.toggle('hide',!ed);$('#partsEdit').classList.add('hide');$('#partsCancel2').textContent='Cancelar';$('#partsDone2').classList.toggle('hide',!ed);
  $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
- try{
-  if(!figPartsCache[id]){
-   if(TEST)figPartsCache[id]=[{k:'973|0',part:'973',name:'Torso',img:'',colorId:0,color:'Black',rgb:'05131D',qty:1,spare:false},{k:'970|0',part:'970',name:'Hips and Legs',img:'',colorId:0,color:'Black',rgb:'05131D',qty:1,spare:false},{k:'3626|14',part:'3626',name:'Head',img:'',colorId:14,color:'Yellow',rgb:'F2CD37',qty:1,spare:false}];
-   else{if(!key)throw new Error('key');const rows=await rbAll(`/lego/minifigs/${encodeURIComponent(id)}/parts/?page_size=1000`);
-    figPartsCache[id]=rows.map(x=>({k:x.part.part_num+'|'+x.color.id,part:x.part.part_num,name:x.part.name,img:x.part.part_img_url||'',colorId:x.color.id,color:x.color.name,rgb:x.color.rgb||'',qty:x.quantity,spare:!!x.is_spare}))}
-  }
-  pInv=figPartsCache[id];m.textContent=`${pInv.filter(p=>!p.spare).length} peças diferentes.`;renderParts();
- }catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net}
+ let parts;try{parts=await getFigParts(id)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
+ const mp=ii?(ii.m.mp||[]):(d.mp||[]),all=ii&&ii.miss; // exemplar que falta inteiro no set: faltam todas
+ pInv=parts.map(p=>({...p,pq:+p.qty||1}));
+ pInv.forEach(p=>{const ms=all?p.qty:Math.min(p.qty,+((mp.find(x=>x.k===p.k)||{}).missing)||0);pMissOld.set(p.k,ms);pF.set(p.k,p.qty-ms)});
+ const tot=pInv.reduce((a,p)=>a+p.qty,0),fl=[...pMissOld.values()].reduce((a,v)=>a+v,0);
+ m.innerHTML=esc(`${tot} peças (${pInv.length} referência${pInv.length!==1?'s':''})`+(fl?` · falta${fl>1?'m '+fl:' 1'}`:' · completa'))
+  +(ii&&mp.length&&(+ii.m.qty||1)>1?'<div class="hint">As faltas são das minifiguras iguais deste set, todas juntas.</div>':'')+(ed?'<div class="pval" id="pVal"></div>':'');
+ pValTxt();renderParts();
 };
+// gravar as peças em falta de uma minifigura solta
+function figPartsDone(){const d=figData[fcId];if(!d){hide('#ovParts');return}
+ const n0=(d.mp||[]).reduce((a,p)=>a+(+p.missing||0),0);
+ d.mp=pInv.map(p=>({k:p.k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,pq:p.pq,missing:pF.has(p.k)?pMiss(p):(pRecount?p.qty:0)})).filter(p=>p.missing>0);
+ const n=d.mp.reduce((a,p)=>a+p.missing,0);d.updated=Date.now();if(typeof fcForm==='object'&&fcForm)fcForm.mp=d.mp.map(p=>({...p}));saveFigs();hide('#ovParts');fcStateTxt();render();
+ if(n!==n0)flash(n?`Minifigura incompleta: falta${n>1?'m '+n+' peças':' 1 peça'}.`:'Minifigura completa: tem todas as peças.','ok')}
+// estado da minifigura na ficha (completa / incompleta)
+function fcStateTxt(){const ii=fcId&&instInfo(fcId),d=fcId?figData[fcId]||{}:{};const el=$('#fcQty');if(!el)return;if(!fcId){el.textContent='';return}
+ const base=ii?`Veio com o set ${String(ii.s.num).replace(/-1$/,'')}${ii.s.int?' - nº'+ii.s.int:''}${ii.miss?' · em falta':ii.inc?' · incompleta':''}`:(d.fromNo?`Vendida à parte · veio do set ${d.fromNo}`:d.loose?'Minifigura solta (fora de sets)':'');
+ const n=!ii?(d.mp||[]).reduce((a,p)=>a+(+p.missing||0),0):0;
+ el.innerHTML=esc(base)+(n?` · <span class="finc">incompleta: falta${n>1?'m '+n+' peças':' 1 peça'}</span>`:'')}
 
 /* ---------- minifiguras: na ficha ---------- */
 function renderFigList(){
@@ -1264,18 +1315,19 @@ function renderFigList(){
  const tot=L.reduce((a,m)=>a+(+m.qty||1),0),mi=L.reduce((a,m)=>a+(+m.missing||0),0);
  $('#figSecN').textContent=`(${tot}${mi?` · ${mi} em falta`:''})`;
  $('#figList').innerHTML=L.map((m,i)=>{const q=+m.qty||1,ms=+m.missing||0;
-  const opts=q===1?[[0,'Tem'],[1,'Falta']]:[[0,'Tem todas'],...Array.from({length:q},(_,k)=>[k+1,k+1===q?'Faltam todas':`Falta${k?'m':''} ${k+1}`])];
+  const opts=q===1?[[0,figIncN(m)?'Incompleta':'Tem'],[1,'Falta']]:[[0,'Tem todas'],...Array.from({length:q},(_,k)=>[k+1,k+1===q?'Faltam todas':`Falta${k?'m':''} ${k+1}`])];
   const sv=editId?Object.values(figData).filter(d=>d.loose&&d.dest==='vend'&&d.fromSet===form.id&&d.ref===m.id).length:0;
-  return `<div class="frow fx${ms?' miss':''}"><div class="fph">${figImg(m.img)}</div><div><b>${esc(m.name||m.id)}</b><small>${esc(m.id)}${q>1?' · ×'+q:''}${sv?` · <span style="color:var(--r);font-weight:800">${sv>1?sv+' vendidas':'vendida'}</span>`:''}</small></div>
+  const inc=figIncN(m),np=mpN(m);
+  return `<div class="frow fx${ms||inc?' miss':''}"><div class="fph">${figImg(m.img)}</div><div><b>${esc(m.name||m.id)}</b><small>${esc(m.id)}${q>1?' · ×'+q:''}${inc?` · <span class="finc">${q>1?inc+' incompleta'+(inc>1?'s':''):'incompleta'}: falta${np>1?'m '+np+' peças':' 1 peça'}</span>`:''}${sv?` · <span style="color:var(--r);font-weight:800">${sv>1?sv+' vendidas':'vendida'}</span>`:''}</small></div>
    <button type="button" class="figbtn" data-fig="${esc(m.id)}" aria-label="Em que sets aparece">Sets</button>
    <select class="${ms?'fko':'fok'}" data-i="${i}" aria-label="Estado da minifigura" ${locked?'disabled':''}>${opts.map(([v,t])=>`<option value="${v}"${v===ms?' selected':''}>${t}</option>`).join('')}</select></div>`}).join('');
  $$('#figList .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=FIG});
 }
-$('#figList').addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(!s||locked)return;form.minifigs[+s.dataset.i].missing=+s.value;renderFigList();updCPlus();
+$('#figList').addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(!s||locked)return;const fm=form.minifigs[+s.dataset.i];fm.missing=+s.value;if(fm.missing>=(+fm.qty||1))fm.mp=[];renderFigList();updCPlus();
  const falta=missTotal(form)>0||figMiss(form);if(falta&&form.completo===1){setSeg('completo',0);form.compAuto=true}if(!falta&&form.completo!==1)autoComplete(form,formDone);
  const vm=$('#valChkMsg');vm.textContent='As minifiguras deste set mudaram: confirma o valor atual.';vm.classList.remove('hide')});
-const figListFrom=(results,old)=>{const prev=new Map((old||[]).map(m=>[m.id,m.missing||0]));
- return (results||[]).map(x=>({id:x.set_num,name:x.set_name,qty:x.quantity||1,img:x.set_img_url||'',missing:Math.min(prev.get(x.set_num)||0,x.quantity||1)}))};
+const figListFrom=(results,old)=>{const prev=new Map((old||[]).map(m=>[m.id,m]));
+ return (results||[]).map(x=>{const o=prev.get(x.set_num)||{},r={id:x.set_num,name:x.set_name,qty:x.quantity||1,img:x.set_img_url||'',missing:Math.min(+o.missing||0,x.quantity||1)};if((o.mp||[]).length&&r.missing<r.qty)r.mp=o.mp;return r})};
 
 /* ---------- minifiguras: ir buscar para os sets antigos ---------- */
 let figBusy=false;
@@ -1314,7 +1366,7 @@ function card(s){
   <div class="ph">${img}<span class="num">${esc(s.num)}</span><span class="dest${s.dest==='ven'?' v':s.dest==='vend'?' s':''}">${destTxt(s)}</span></div>
   <div class="cb"><h3>${esc(s.name||'Sem nome')}</h3>
    <div class="meta">${[s.theme,s.year,s.parts?(+s.parts).toLocaleString('pt-PT')+' peças':''].filter(Boolean).map(esc).join(' · ')}</div>
-   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.valCheck&&s.dest!=='vend'?'<span class="chip miss">Rever valor de venda</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}${figMissN(s)?`<span class="chip miss">${figMissN(s)} minifigura${figMissN(s)>1?'s':''} em falta</span>`:''}</div>
+   <div class="chips">${s.int?`<span class="chip n">Nº ${esc(s.int)}</span>`:''}<span class="chip${used?' u':estOf(s)==='expo'?' x':''}">${EST[estOf(s)]}</span>${s.dest==='ven'&&s.cons?`<span class="chip st" title="Conservação ${s.cons}/5">${'★'.repeat(s.cons)}${'☆'.repeat(5-s.cons)}</span>`:''}${retired(s)?'<span class="chip ret">Descontinuado</span>':''}${cnt>1?`<span class="chip">${cnt} exemplares</span>`:''}${s.valCheck&&s.dest!=='vend'?'<span class="chip miss">Rever valor de venda</span>':''}${missTotal(s)?`<span class="chip miss">${missTotal(s)} peça${missTotal(s)>1?'s':''} em falta</span>`:''}${figMissN(s)?`<span class="chip miss">${figMissN(s)} minifigura${figMissN(s)>1?'s':''} em falta</span>`:''}${setFigIncN(s)?`<span class="chip miss">${setFigIncN(s)} minifigura${setFigIncN(s)>1?'s':''} incompleta${setFigIncN(s)>1?'s':''}</span>`:''}</div>
    <div class="chips">${yn(s.caixa,'Caixa')}${yn(s.instr,'Instruções')}${ynComp(s)}</div>
    ${s.loc?`<div class="meta">Local: ${esc(s.loc)}</div>`:''}
    <div class="prices"><span>${s.dest==='vend'?'Preço':'Preço no lançamento'}<br><b>${eur(s.rrp)}</b></span><span>Valor venda<br><b>${eur(s.val)}</b></span>${s.dest==='vend'&&s.sale!=null?`<span>Vendido por<br><b>${eur(s.sale)}</b></span>`:''}</div>
@@ -1393,7 +1445,7 @@ $('#iNum').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 $('#iVal').addEventListener('input',()=>{$('#iValDate').value=today()});
 $('#iSale').addEventListener('input',()=>{const v=$('#iSale').value.trim();if(v!==''&&+v>0){if(form.dest!=='vend')setSeg('dest','vend')}else if(form.dest==='vend')setSeg('dest',form.prevDest||'ven')});
 function saveForm(){
- const o={...form};if(Array.isArray(form.minifigs))o.minifigs=form.minifigs.map(m=>({...m}));o.missParts=(form.missParts||[]).map(p=>({...p}));if(form.man)o.man={...form.man};
+ const o={...form};if(Array.isArray(form.minifigs))o.minifigs=form.minifigs.map(m=>({...m,...(m.mp?{mp:m.mp.map(p=>({...p}))}:{})}));o.missParts=(form.missParts||[]).map(p=>({...p}));if(form.man)o.man={...form.man};
  for(const[k,sel]of Object.entries(F)){let v=$(sel).value.trim();o[k]=NUMS.includes(k)?(v===''?null:+v):v}
  o.num=normNum(o.num);
  if(!o.num){$('#iNum').focus();return null}
@@ -1404,7 +1456,7 @@ function saveForm(){
  if(!o.estado)o.estado=o.prevDest==='col'?'expo':'usado';
  const cm=$('#compMsg');cm.textContent='';
  if(o.completo===1&&(missTotal(o)||figMiss(o))){ // com peças ou minifiguras em falta não pode ficar completo (as peças extra não contam)
-  const np=missTotal(o),nf=(o.minifigs||[]).reduce((a,m)=>a+(+m.missing||0),0);
+  const np=missTotal(o),nf=(o.minifigs||[]).reduce((a,m)=>a+(+m.missing||0),0); // np já inclui as peças das minifiguras incompletas
   cm.textContent=`Este set não pode ficar Completo: falta${np+nf>1?'m':''} ${[np?`${np} peça${np>1?'s':''}`:'',nf?`${nf} minifigura${nf>1?'s':''}`:''].filter(Boolean).join(' e ')}. Escolhe "Não" em Completo, ou atualiza as peças e as minifiguras.`;
   cm.scrollIntoView({block:'center',behavior:'smooth'});return null}
  if(o.sale!=null&&o.sale!==''&&+o.sale>0){if(o.dest!=='vend'){o.prevDest=o.dest;o.dest='vend'}}else if(o.dest==='vend'&&(o.sale==null||o.sale===''))o.dest=o.prevDest||'ven';
@@ -1515,7 +1567,22 @@ async function getInventory(n){
 }
 // o Rebrickable às vezes lista a mesma peça e cor em mais de uma linha (códigos de elemento diferentes): junta-as numa só, somando as quantidades
 function invMerge(L){const M=new Map();L.forEach(p=>{const id=p.k+(p.spare?'#s':''),o=M.get(id);if(o){o.qty+=p.qty;if(!o.img&&p.img)o.img=p.img}else M.set(id,{...p,k:id})});return [...M.values()]} // as extras ficam com chave própria (…#s)
-const missTotal=s=>(s.missParts||[]).reduce((a,p)=>a+(+p.missing||0),0);
+// peças em falta das minifiguras de um set: m.mp = [{k,part,name,img,colorId,color,rgb,pq (por minifigura),missing}]
+const mpN=m=>(m.mp||[]).reduce((a,p)=>a+(+p.missing||0),0);
+const figIncN=m=>{const av=(+m.qty||1)-(+m.missing||0);if(av<=0)return 0;let x=0;(m.mp||[]).forEach(p=>{x=Math.max(x,Math.ceil((+p.missing||0)/(+p.pq||1)))});return Math.min(av,x)}; // exemplares incompletos
+const setFigIncN=s=>(s.minifigs||[]).reduce((a,m)=>a+figIncN(m),0);
+const missTotal=s=>(s.missParts||[]).reduce((a,p)=>a+(+p.missing||0),0)+(s.minifigs||[]).reduce((a,m)=>a+mpN(m),0); // peças do set + peças das minifiguras
+const soldFromSet=(s,mid)=>Object.values(figData).filter(d=>d.loose&&d.dest==='vend'&&d.fromSet===s.id&&d.ref===mid).length;
+// peças de cada minifigura (sem as extra): memória → guardadas neste dispositivo → Rebrickable
+const KFP='offsets.figparts';let figPartsStore=store.get(KFP,{})||{};
+const keepFigParts=(id,L)=>{figPartsStore[id]=L.map(({k,part,name,img,colorId,color,rgb,qty})=>({k,part,name,img,colorId,color,rgb,qty}));store.set(KFP,figPartsStore)};
+async function getFigParts(id){
+ if(figPartsCache[id])return invMerge(figPartsCache[id].filter(p=>!p.spare));
+ if(figPartsStore[id])return figPartsStore[id];
+ if(TEST)return [];if(!key)throw new Error('key');
+ const rows=await rbAll(`/lego/minifigs/${encodeURIComponent(id)}/parts/?page_size=1000`);
+ figPartsCache[id]=rows.map(x=>({k:x.part.part_num+'|'+x.color.id,part:x.part.part_num,name:x.part.name,img:x.part.part_img_url||'',colorId:x.color.id,color:x.color.name,rgb:x.color.rgb||'',qty:x.quantity,spare:!!x.is_spare}));
+ return invMerge(figPartsCache[id].filter(p=>!p.spare))}
 const partImg=src=>src?`<img src="${esc(src)}" alt="" loading="lazy">`:PART;
 const colorTxt=p=>`${p.rgb?`<span class="sw" style="background:#${esc(p.rgb)}"></span>`:''}${esc(p.color||'')}`;
 function renderMissParts(){updCPlus();
@@ -1524,89 +1591,145 @@ function renderMissParts(){updCPlus();
  sec.classList.remove('hide');
  const L=form.missParts||[],t=missTotal(form);
  $('#partSecN').textContent=t?`(${t})`:'';
- $('#partMiss').innerHTML=L.length?L.map(p=>`<div class="frow prow miss"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name||p.part)}</b><small>${esc(p.part)} · ${colorTxt(p)}${p.qty?' · ×'+p.qty:''}</small></div><span class="pmiss">falta${+p.missing>1?'m '+p.missing:' 1'}</span></div>`).join(''):'<p class="hint" style="margin:0">Nenhuma peça marcada em falta.</p>';
+ const FL=(form.minifigs||[]).flatMap(m=>(m.mp||[]).filter(p=>+p.missing>0).map(p=>({...p,fig:m.name||m.id})));
+ const row=p=>`<div class="frow prow miss"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name||p.part)}</b><small>${esc(p.part)} · ${colorTxt(p)}${p.qty?' · ×'+p.qty:''}${p.fig?' · <span class="fmp">da minifigura '+esc(p.fig)+'</span>':''}</small></div><span class="pmiss">falta${+p.missing>1?'m '+p.missing:' 1'}</span></div>`;
+ $('#partMiss').innerHTML=L.length||FL.length?L.map(row).join('')+FL.map(row).join(''):'<p class="hint" style="margin:0">Nenhuma peça marcada em falta.</p>';
  $$('#partMiss .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
  $('#btnParts').textContent=locked?'Gestor de peças do set':'Actualizar peças';
 }
 // Lista de peças: o número entre − e + é quantas TENS dessa peça (por omissão "–" = ainda não contada).
 // Verde = tens todas (validada); vermelho = faltam algumas; o ✓ dá logo a peça como completa.
-let pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map(),pRecount=false;
+// As peças das minifiguras aparecem numa secção por minifigura (chave F:<minifigura>:<peça|cor>);
+// a quantidade de cada uma é a da minifigura × as que o set tem (as que faltam inteiras ou foram vendidas à parte não contam).
+let pInv=[],pEdit=false,pF=new Map(),pValMode=false,pMissOld=new Map(),pRecount=false,pMode='set',pFigs=[],pFigParts={},pFigFail=0;
+const figRowsOf=(m,parts)=>{const av=Math.max(0,(+m.qty||1)-(+m.missing||0));return parts.map(p=>({...p,k:'F:'+m.id+':'+p.k,pk:p.k,fig:m.id,pq:+p.qty||1,qty:(+p.qty||1)*av}))};
+const pRowMiss=p=>pEdit?pMiss(p):(pMissOld.get(p.k)||0);
 async function openParts(){
- const n=normNum($('#iNum').value);if(!n)return;
+ const n=normNum($('#iNum').value);if(!n)return;pMode='set';
  pEdit=!locked;pRecount=false;pMissOld=new Map();(form.missParts||[]).forEach(p=>pMissOld.set(p.k,Math.max(pMissOld.get(p.k)||0,+p.missing||0)));pInv=[];pF=new Map();
+ pFigs=Array.isArray(form.minifigs)?form.minifigs.map(m=>({...m,mp:(m.mp||[]).map(p=>({...p}))})):[];pFigParts={};pFigFail=0;
  const chk=new Set(form.partsChecked||[]);pValMode=chk.size>0; // a validação só começa se já tinha começado, com um ✓ ou a contar com +
  $('#partsTitle').textContent=(pEdit?'Actualizar peças · ':'Gestor de peças do set · ')+n.replace(/-1$/,'');
  $('#partsDone').classList.toggle('hide',!pEdit);$('#partsCancel').textContent=pEdit?'Cancelar':'Fechar';$('#partsTopActs').classList.remove('hide');
  $('#partsEdit').classList.toggle('hide',pEdit);$('#partsCancel2').textContent=pEdit?'Cancelar':'Fechar';$('#partsDone2').classList.toggle('hide',!pEdit);
  $('#qp').value='';$('#pFilter').value='';$('#partsList').innerHTML='';
  const m=$('#partsMsg');m.className='msg';m.textContent='A carregar as peças…';show('#ovParts');
- try{pInv=await getInventory(n)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
- const main=pInv.filter(p=>!p.spare),sp=pInv.filter(p=>p.spare);
+ let inv;try{inv=await getInventory(n)}catch(e){m.className='msg err';m.textContent=RB_ERR[e.message]||RB_ERR.net;return}
+ for(const f of pFigs){try{pFigParts[f.id]=await getFigParts(f.id)}catch(e){pFigFail++}}
+ const main=inv.filter(p=>!p.spare),sp=inv.filter(p=>p.spare);
  if(form.partsAllOk)pValMode=true; // marcado pelo antigo botão temporário (dados antigos): tudo validado, menos as faltas já registadas
  main.forEach(p=>{const ms=pMissOld.get(p.k)||0;if(ms)pF.set(p.k,Math.max(0,p.qty-ms));else if(chk.has(p.k)||form.partsAllOk)pF.set(p.k,p.qty)});
  const xf=form.extrasF||{};sp.forEach(p=>{if(xf[p.k]!=null)pF.set(p.k,Math.min(p.qty,+xf[p.k]||0))}); // extras já contadas
- m.innerHTML=esc(`${main.reduce((a,p)=>a+p.qty,0)} peças (${main.length} referência${main.length!==1?'s':''})`+(sp.length?(n=>` + ${n} extra${n>1?'s':''}`)(sp.reduce((a,p)=>a+p.qty,0)):''))+(pEdit?'<div class="pval" id="pVal"></div>':'');
+ // minifiguras: começam com todas as peças, menos as que estão registadas em falta
+ const fr=[];pFigs.forEach(f=>{const parts=pFigParts[f.id];if(!parts)return;figRowsOf(f,parts).forEach(r=>{const ms=Math.min(r.qty,+((f.mp||[]).find(x=>x.k===r.pk)||{}).missing||0);pMissOld.set(r.k,ms);pF.set(r.k,r.qty-ms);fr.push(r)})});
+ pInv=main.concat(fr,sp);
+ const tm=main.reduce((a,p)=>a+p.qty,0),tf=pFigs.reduce((a,f)=>a+(pFigParts[f.id]||[]).reduce((b,p)=>b+(+p.qty||1),0)*(+f.qty||1),0),tx=sp.reduce((a,p)=>a+p.qty,0);
+ m.innerHTML=esc(`${(tm+tf).toLocaleString('pt-PT')} peças`+(tf?` (${tm.toLocaleString('pt-PT')} do set + ${tf.toLocaleString('pt-PT')} das minifiguras)`:` (${main.length} referência${main.length!==1?'s':''})`)+(tx?` + ${tx} extra${tx>1?'s':''}`:''))
+  +(pFigFail?`<div style="color:var(--r)">Não foi possível carregar as peças de ${pFigFail} minifigura${pFigFail>1?'s':''}. Tenta outra vez com internet.</div>`:'')+(pEdit?'<div class="pval" id="pVal"></div>':'');
  pValTxt();renderParts();
 }
 const pMiss=p=>{const f=pF.get(p.k);return f==null?0:p.qty-f};
 function xTxt(){const X=pInv.filter(p=>p.spare),t=X.reduce((a,p)=>a+p.qty,0),f=X.reduce((a,p)=>a+(pF.get(p.k)||0),0);
  return `Peças extra · ${t} peça${t!==1?'s':''}${pEdit?` · tenho ${f} de ${t}${f===t?' ✓':''}`:''}<small>Não contam para o "Completo"; com todas as extras, as peças e as minifiguras, o set fica "Completo+".</small>`}
-function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!p.spare),n=main.filter(p=>pF.has(p.k)).length,falta=main.reduce((a,p)=>a+pMiss(p),0);
- const tot=main.reduce((a,p)=>a+p.qty,0),tenho=main.reduce((a,p)=>a+(pF.get(p.k)||0),0); // peças que tens (as por contar contam 0)
+// peças das minifiguras que faltam inteiras (contam nas faltas, mas não têm linha para contar)
+const pWholeParts=()=>pMode!=='set'?0:pFigs.reduce((a,f)=>a+(pFigParts[f.id]||[]).reduce((b,p)=>b+(+p.qty||1),0)*Math.max(0,+f.missing||0),0);
+function pValTxt(){const el=$('#pVal');if(!el)return;const main=pInv.filter(p=>!p.spare),n=main.filter(p=>pF.has(p.k)&&!p.fig).length;
+ const wp=pWholeParts(),tot=main.reduce((a,p)=>a+p.qty,0)+wp,tenho=main.reduce((a,p)=>a+(pF.get(p.k)||0),0); // peças que tens (as por contar contam 0)
  const fl=tot-tenho; // ao começar faltam todas; cada peça contada sai das faltas
- el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${fl?` · <span style="color:var(--r)">faltam ${fl.toLocaleString('pt-PT')}/${tot.toLocaleString('pt-PT')}</span>`:''}</span><span class="bar" title="Vermelho: peças que faltam"><i style="width:${tot?Math.round(fl/tot*100):0}%"></i></span>${n?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
+ el.innerHTML=`<span>Tenho ${tenho.toLocaleString('pt-PT')} de ${tot.toLocaleString('pt-PT')}${fl?` · <span style="color:var(--r)">faltam ${fl.toLocaleString('pt-PT')}/${tot.toLocaleString('pt-PT')}</span>`:''}</span><span class="bar" title="Vermelho: peças que faltam"><i style="width:${tot?Math.round(fl/tot*100):0}%"></i></span>${n||pMode==='set'&&pInv.some(p=>p.fig)?'<button type="button" id="pValReset">Recomeçar contagem</button>':''}`}
 function rowState(row,p){const f=pF.get(p.k),full=f===p.qty;
  row.classList.toggle('ok',full);row.classList.toggle('miss',f!=null&&!full);
  row.querySelector('.step span').textContent=f==null?0:f;row.querySelector('[data-chk]').setAttribute('aria-pressed',String(full))}
-function partRow(p){const f=pF.get(p.k),full=f===p.qty,ms=pEdit?pMiss(p):(pMissOld.get(p.k)||0);
+function partRow(p){const f=pF.get(p.k),full=f===p.qty,ms=pRowMiss(p);
  return `<div class="frow prow${pEdit?(f==null?'':full?' ok':' miss'):(ms?' miss':'')}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pEdit&&ms?` · <b style="display:inline">falta${ms>1?'m '+ms:' 1'}</b>`:''}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span title="Quantas tens">${f==null?0:f}</span><button type="button" data-d="1" aria-label="Mais">+</button><button type="button" class="pchk" data-chk aria-pressed="${full}" aria-label="Tenho todas" title="Tenho todas (validada)">✓</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:' 1'}</span>`:'')}</div>`}
+// estado de uma minifigura no Gestor de peças: completa, incompleta (faltam peças) ou em falta inteira
+function pFigState(f){const q=+f.qty||1,sold=pMode==='set'?soldFromSet(form,f.id):0,whole=Math.max(0,(+f.missing||0)-sold),av=q-(+f.missing||0);
+ const R=pInv.filter(p=>p.fig===f.id);let mx=0,sm=0;R.forEach(p=>{const ms=pRowMiss(p);sm+=ms;mx=Math.max(mx,Math.ceil(ms/p.pq))});const inc=Math.min(Math.max(av,0),mx);
+ return {q,sold,whole,av,inc,sm,ok:Math.max(0,av-inc)}}
+function figHeadHTML(f){const st=pFigState(f),parts=pFigParts[f.id];
+ const bits=[];if(!parts)bits.push('peças por carregar');
+ else{if(st.ok)bits.push(st.q>1?`${st.ok} completa${st.ok>1?'s':''}`:'completa ✓');if(st.inc)bits.push(`${st.inc>1?st.inc+' incompletas':'incompleta'} · falta${st.sm>1?'m '+st.sm+' peças':' 1 peça'}`);
+  if(st.whole)bits.push(st.q>1?`${st.whole} em falta inteira${st.whole>1?'s':''}`:'falta a minifigura inteira');if(st.sold)bits.push(`${st.sold>1?st.sold+' vendidas':'vendida'} à parte`)}
+ const btns=pEdit&&parts?[st.av>0?`<button type="button" class="btn" data-fall="${esc(f.id)}">Tenho todas as peças</button><button type="button" class="btn" data-fnone="${esc(f.id)}">Falta a minifigura ${st.av>1?'(uma) ':''}toda</button>`:'',st.whole?`<button type="button" class="btn" data-fback="${esc(f.id)}">Voltou a minifigura${st.whole>1?' (uma)':''}</button>`:''].join(''):'';
+ const cls=!parts?'':st.inc||st.whole?' miss':' ok';
+ return `<div class="psep pfig${cls}"><div class="pfh"><span class="fph">${figImg(f.img)}</span><span style="min-width:0">Minifigura · ${esc(f.name||f.id)}<small>${esc(f.id)}${st.q>1?' · ×'+st.q:''} · ${esc(bits.join(' · '))}</small></span></div>${btns?`<div class="pfb">${btns}</div>`:''}</div>`}
 function renderParts(){
  const q=$('#qp').value.trim().toLowerCase(),fl=$('#pFilter').value;
  const filt=L=>{if(q)L=L.filter(p=>(p.name+' '+p.part+' '+p.color).toLowerCase().includes(q));
-  if(fl==='miss')L=L.filter(p=>p.spare?(pEdit&&pMiss(p)>0):pEdit?pMiss(p)>0:(pMissOld.get(p.k)||0)>0);
+  if(fl==='miss')L=L.filter(p=>p.spare?(pEdit&&pMiss(p)>0):pRowMiss(p)>0);
   if(fl==='todo')L=L.filter(p=>!pF.has(p.k));return L};
- let L=filt(pInv.filter(p=>!p.spare));const X=filt(pInv.filter(p=>p.spare));
  const so=$('#pSort').value,ref=(a,b)=>String(a.part).localeCompare(String(b.part),'en',{numeric:true});
- if(so==='cor')L=[...L].sort((a,b)=>String(a.color||'').localeCompare(String(b.color||''),'en')||ref(a,b));
- else if(so==='ref')L=[...L].sort((a,b)=>ref(a,b)||String(a.color||'').localeCompare(String(b.color||''),'en'));
- else if(so==='qtd')L=[...L].sort((a,b)=>b.qty-a.qty||ref(a,b));
  const srt=A=>so==='cor'?[...A].sort((a,b)=>String(a.color||'').localeCompare(String(b.color||''),'en')||ref(a,b)):so==='ref'?[...A].sort((a,b)=>ref(a,b)||String(a.color||'').localeCompare(String(b.color||''),'en')):so==='qtd'?[...A].sort((a,b)=>b.qty-a.qty||ref(a,b)):A;
- $('#partsList').innerHTML=(L.length?L.map(partRow).join(''):'<p class="hint" style="margin:0">Nenhuma peça.</p>')+(X.length?`<div class="psep" id="pSep">${xTxt()}</div>`+srt(X).map(partRow).join(''):'');
+ const L=srt(filt(pInv.filter(p=>!p.spare&&!p.fig))),X=filt(pInv.filter(p=>p.spare));
+ let figs='';if(pMode==='set')pFigs.forEach(f=>{const st=pFigState(f);
+  if(st.av<=0){ // nenhum exemplar no set: as peças aparecem todas como em falta (ou vendidas à parte), sem contagem
+   const R=fl==='todo'||fl==='miss'&&!st.whole?[]:srt(pInv.filter(p=>p.fig===f.id&&(!q||(p.name+' '+p.part+' '+p.color).toLowerCase().includes(q))));
+   if(!R.length&&(q||fl==='todo'))return;
+   figs+=figHeadHTML(f)+R.map(p=>{const n=p.pq*st.whole;return `<div class="frow prow miss pgone" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.pq*st.q}</small></div><span class="pmiss">${n?'falta'+(n>1?'m '+n:' 1'):'vendida'}</span></div>`}).join('');return}
+  const R=srt(filt(pInv.filter(p=>p.fig===f.id)));
+  if(!R.length&&(q||fl==='todo'||fl==='miss'&&!st.whole&&!st.sold))return;
+  figs+=figHeadHTML(f)+R.map(partRow).join('')});
+ $('#partsList').innerHTML=(L.length?L.map(partRow).join(''):'<p class="hint" style="margin:0">Nenhuma peça.</p>')+figs+(X.length?`<div class="psep" id="pSep">${xTxt()}</div>`+srt(X).map(partRow).join(''):'');
  $$('#partsList .fph img').forEach(i=>i.onerror=()=>{i.parentNode.innerHTML=PART});
 }
 ['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
 $('#pSort').value=store.get('offsets.psort','');$('#pSort').addEventListener('input',()=>{store.set('offsets.psort',$('#pSort').value);renderParts()});
+// muda quantas minifiguras inteiras faltam (as linhas das peças passam a contar menos ou mais exemplares)
+function pFigWhole(id,d){const f=pFigs.find(x=>x.id===id);if(!f)return;const q=+f.qty||1;f.missing=Math.max(0,Math.min(q,(+f.missing||0)+d));const av=q-f.missing;
+ pInv.filter(p=>p.fig===id).forEach(p=>{const old=p.qty,fv=pF.get(p.k);p.qty=p.pq*av;
+  if(d>0)pF.set(p.k,fv==null?null:Math.min(p.qty,fv)); // a que falta leva as peças em falta
+  else pF.set(p.k,fv==null?p.qty:Math.min(p.qty,fv+(p.qty-old)))}); // a que voltou vem completa
+ [...pF.entries()].forEach(([k,v])=>{if(v==null)pF.delete(k)})}
 $('#partsList').addEventListener('click',e=>{
  const zf=e.target.closest('.fph'),zi=zf&&zf.querySelector('img');if(zi){zoomImg(zi.getAttribute('src'));return} // toque em qualquer sítio da miniatura
  if(!pEdit)return;
+ const fa=e.target.closest('[data-fall],[data-fnone],[data-fback]');
+ if(fa){const id=fa.dataset.fall||fa.dataset.fnone||fa.dataset.fback;
+  if(fa.dataset.fall)pInv.filter(p=>p.fig===id).forEach(p=>pF.set(p.k,p.qty));
+  else if(fa.dataset.fnone)pFigWhole(id,1);else pFigWhole(id,-1);
+  pValTxt();renderParts();return}
  const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;
  const row=btn.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;const f=pF.get(k);
  if(btn.dataset.chk!==undefined){if(f==null)pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
  else if(+btn.dataset.d>0){if(f==null){pValMode=true;pF.set(k,1)}else pF.set(k,Math.min(p.qty,f+1))} // + : contar as que tens
  else{if(f==null)return;pF.set(k,Math.max(0,f-1))} // − : tira uma (por contar já está a 0)
+ if(p.fig){pValTxt();renderParts();return} // peça de minifigura: o estado da minifigura também muda
  rowState(row,p);const sm=row.querySelector('small');sm.innerHTML=`${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pMiss(p)?` · <b style="display:inline">falta${pMiss(p)>1?'m '+pMiss(p):' 1'}</b>`:''}`;
  pValTxt();const ps=$('#pSep');if(ps)ps.innerHTML=xTxt();if($('#pFilter').value==='todo'&&pF.has(k))row.remove();
 });
 $('#partsMsg').addEventListener('click',async e=>{if(!e.target.closest('#pValReset'))return;
- if(!await ask('Recomeçar contagem?','Apaga toda a contagem deste set e todas as peças voltam a "0". No fim, as que não contares ficam em falta e o "Completo"/"Incompleto" passa a depender dessa nova contagem.','Recomeçar'))return;
+ if(!await ask('Recomeçar contagem?','Apaga toda a contagem deste set (também as peças das minifiguras) e todas as peças voltam a "0". No fim, as que não contares ficam em falta e o "Completo"/"Incompleto" passa a depender dessa nova contagem.','Recomeçar'))return;
  pF.clear();pValMode=true;pRecount=true;pValTxt();renderParts()});
 $('#partsEdit').onclick=()=>{setLock(false);openParts()}; // do Gestor de peças (só ver) passa logo a Actualizar peças, sem voltar à ficha
+// grava as peças das minifiguras: faltas por peça (mp); se faltarem todas as peças de um exemplar, passa a minifigura inteira em falta
+function pFigsSave(list,rowsOf){list.forEach(f=>{const R=rowsOf(f);if(!R)return;
+ const av=Math.max(0,(+f.qty||1)-(+f.missing||0));let n=av&&R.length?Math.min(...R.map(p=>Math.floor(pMiss(p)/p.pq))):0;
+ if(n>0)f.missing=(+f.missing||0)+n;
+ f.mp=R.map(p=>({k:p.pk,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,pq:p.pq,missing:pMiss(p)-n*p.pq})).filter(p=>p.missing>0);
+ if(av-n<=0)f.mp=[]})}
 $('#partsDone').onclick=$('#partsDone2').onclick=async()=>{
+ if(pMode==='fig'){figPartsDone();return}
  const main=pInv.filter(p=>!p.spare),todo=main.filter(p=>!pF.has(p.k));
  const flt=main.reduce((a,p)=>a+p.qty-(pF.get(p.k)||0),0); // tudo o que está abaixo da quantidade pedida (as por contar contam 0)
  if(pEdit&&pValMode&&flt>0){ // no fim da contagem: o que ficou abaixo do pedido fica em falta
   if(!await ask('Peças em falta',`${flt===1?'Fica a faltar 1 peça.':`Ficam a faltar ${flt.toLocaleString('pt-PT')} peças.`}\n\nPodes voltar em qualquer altura se encontrares as peças em falta, para isso abre o Gestor de peças e soma com o + as que fores encontrando.`,'Gravar',null,null,'Voltar à contagem'))return; // voltar: continua a contar
   todo.forEach(p=>pF.set(p.k,0))}
+ const setRows=main.filter(p=>!p.fig);
  const sp=pInv.filter(p=>p.spare);if(pEdit){const xf={};sp.forEach(p=>{if(pF.has(p.k))xf[p.k]=pF.get(p.k)});form.extrasF=xf;form.extrasOk=sp.every(p=>pF.get(p.k)===p.qty)}
- delete form.partsAllOk;form.partsChecked=main.filter(p=>pF.get(p.k)===p.qty).map(p=>p.k);form.partsCheckedDate=form.partsChecked.length?today():'';
+ delete form.partsAllOk;form.partsChecked=setRows.filter(p=>pF.get(p.k)===p.qty).map(p=>p.k);form.partsCheckedDate=form.partsChecked.length?today():'';
+ const hadAny=missTotal(form)>0||figMiss(form);
  const out=[];
- main.forEach(p=>{const v=pMiss(p);if(v>0)out.push({k:p.k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
- (form.missParts||[]).forEach(x=>{if(!main.some(p=>p.k===x.k))out.push(x)}); // peças que já não estão na lista do Rebrickable ficam como estavam
- const had=(form.missParts||[]).length>0;form.missParts=out;
+ setRows.forEach(p=>{const v=pMiss(p);if(v>0)out.push({k:p.k,part:p.part,name:p.name,img:p.img,colorId:p.colorId,color:p.color,rgb:p.rgb,qty:p.qty,missing:v})});
+ (form.missParts||[]).forEach(x=>{if(!setRows.some(p=>p.k===x.k))out.push(x)}); // peças que já não estão na lista do Rebrickable ficam como estavam
+ form.missParts=out;
+ if(pFigs.length){pFigsSave(pFigs,f=>pFigParts[f.id]?pInv.filter(p=>p.fig===f.id):null);
+  pFigs.forEach(f=>{if(+f.missing>0&&pFigParts[f.id])keepFigParts(f.id,pFigParts[f.id])});
+  form.minifigs=pFigs;renderFigList()}
+ const anyMiss=missTotal(form)>0||figMiss(form);
  if(pRecount){ // contagem recomeçada: o "Completo" passa a depender só desta contagem
-  const ok=!out.length&&!figMiss(form);if(ok!==(form.completo===1)){setSeg('completo',ok?1:0)}if(ok)delete form.compAuto;else form.compAuto=true}
- else{if(out.length&&form.completo===1){setSeg('completo',0);form.compAuto=true}
- if(!out.length&&had&&!figMiss(form)&&form.completo!==1)autoComplete(form,formDone)}
+  const ok=!anyMiss;if(ok!==(form.completo===1)){setSeg('completo',ok?1:0)}if(ok)delete form.compAuto;else form.compAuto=true}
+ else{if(anyMiss&&form.completo===1){setSeg('completo',0);form.compAuto=true}
+ if(!anyMiss&&hadAny&&form.completo!==1)autoComplete(form,formDone)}
  hide('#ovParts');renderMissParts();
 };
 $('#btnParts').onclick=openParts;
@@ -2081,7 +2204,7 @@ function ask(t,p,yes,alt,word,no){return new Promise(res=>{$('#askT').textConten
 
 /* ---------- eventos da lista ---------- */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=tab===b.dataset.t?null:b.dataset.t;['#q','#qf','#qm','#qs'].forEach(s=>$(s).value='');$$('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===tab)));render()});
-$('#grid').addEventListener('click',e=>{const zm=e.target.closest('.fcard .fph img');if(zm){zoomImg(zm.getAttribute('src'));return}const fc=e.target.closest('[data-fc]');if(fc){openFigCard(fc.dataset.fc);return}const ok=e.target.closest('.ok[data-ok]');if(ok){resolvePart(ok.dataset.ok,ok.dataset.k);return}const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
+$('#grid').addEventListener('click',e=>{const zm=e.target.closest('.fcard .fph img');if(zm){zoomImg(zm.getAttribute('src'));return}const fc=e.target.closest('[data-fc]');if(fc){openFigCard(fc.dataset.fc);return}const ok=e.target.closest('.ok[data-ok]');if(ok){resolvePart(ok.dataset.ok,ok.dataset.k,ok.dataset.src,ok.dataset.mid);return}const fo=e.target.closest('.fother[data-fig]');if(fo){openFigSets(fo.dataset.fig);return}const f=e.target.closest('.fset[data-id]');if(f){openSet(f.dataset.id);return}const c=e.target.closest('.card');if(c)openSet(c.dataset.id)});
 ['#q','#fTheme','#sort'].forEach(s=>$(s).addEventListener('input',render));
 $('#fab').onclick=()=>{if(tab==='figs')openFigCard(null);else openSet(null)};
 
