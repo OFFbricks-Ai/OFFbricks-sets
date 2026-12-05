@@ -35,6 +35,15 @@ for i in items:
 variants = [(i, base_of(i[0])) for i in items if base_of(i[0])]
 rep_of = {i: min(ids, key=natkey) for ids in fam.values() for i in ids}
 variants += [(i, rep_of[i[0]]) for i in items if i[0] in rep_of and rep_of[i[0]] != i[0]]
+
+# Peças espelhadas não são "quase iguais": se o nome da variante, trocando Left<->Right,
+# é exatamente o nome da peça que fica, a variante também fica (ex.: 30230px1 Left / 30230px2 Right).
+name_of = {i[0]: i[1] for i in items}
+def swap(nm): return re.sub(r'\b(Left|Right)\b', lambda m: 'Right' if m.group(1) == 'Left' else 'Left', nm)
+def espelho(v):
+    nm = v[0][1]
+    return swap(nm) != nm and any(swap(nm) == name_of.get(x) for x in v[1].split('/'))
+variants = [v for v in variants if not espelho(v)]
 var_ids = {v[0][0] for v in variants}
 cnt = collections.Counter(c for iid, _, c in items)          # todas (para exclusões por categoria)
 cnt_keep = collections.Counter(c for iid, _, c in items if iid not in var_ids)

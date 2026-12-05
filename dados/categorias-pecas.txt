@@ -1,5 +1,5 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-133 categorias, 7676 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
+133 categorias, 7677 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
 
 (Other) [143] — 5 peças
 Aircraft [93] — 54 peças
@@ -135,7 +135,7 @@ Wheel & Tire Assembly [532] — 11 peças
 Window [113] — 63 peças, 117 com subcategorias
     Glass & Shutter [81] — 54 peças
 Windscreen [115] — 138 peças
-Wing [114] — 11 peças
+Wing [114] — 12 peças
 
 === EXCLUÍDAS ===
 DUPLO: 20 categorias, 5338 peças
