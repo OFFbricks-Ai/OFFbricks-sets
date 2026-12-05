@@ -338,3 +338,7 @@ As escolhas ficam guardadas para a vez seguinte.
 
 ## V7.7.2
 - No Gestor de peças saem os botões "Tenho todas as peças" e "Falta a minifigura toda" de cada minifigura. As peças contam-se uma a uma; se faltarem todas as peças de uma minifigura, ela fica "em falta". O botão "Voltou a minifigura" continua.
+
+## V7.7.3
+- Sai o botão "Voltou a minifigura". Ao actualizar as peças, uma minifigura que falta inteira aparece com todas as peças a 0: com o + vais somando as que encontras. Se encontrares algumas, fica incompleta; se encontrares todas, fica completa; se ficarem todas a 0, continua em falta.
+- Na ficha do set continua a dar para escolher Tem / Falta em cada minifigura.

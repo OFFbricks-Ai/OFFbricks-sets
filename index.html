@@ -616,7 +616,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.7.2';
+const VERSION='V7.7.3';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1620,8 +1620,12 @@ async function openParts(){
  if(form.partsAllOk)pValMode=true; // marcado pelo antigo botão temporário (dados antigos): tudo validado, menos as faltas já registadas
  main.forEach(p=>{const ms=pMissOld.get(p.k)||0;if(ms)pF.set(p.k,Math.max(0,p.qty-ms));else if(chk.has(p.k)||form.partsAllOk)pF.set(p.k,p.qty)});
  const xf=form.extrasF||{};sp.forEach(p=>{if(xf[p.k]!=null)pF.set(p.k,Math.min(p.qty,+xf[p.k]||0))}); // extras já contadas
- // minifiguras: começam com todas as peças, menos as que estão registadas em falta
- const fr=[];pFigs.forEach(f=>{const parts=pFigParts[f.id];if(!parts)return;figRowsOf(f,parts).forEach(r=>{const ms=Math.min(r.qty,+((f.mp||[]).find(x=>x.k===r.pk)||{}).missing||0);pMissOld.set(r.k,ms);pF.set(r.k,r.qty-ms);fr.push(r)})});
+ // minifiguras: começam com todas as peças, menos as que estão registadas em falta.
+ // Ao actualizar, uma minifigura que falta inteira aparece com as peças a 0: com o + somam-se as que se encontram
+ // (ao gravar, se continuarem todas a 0, volta a ficar "em falta" inteira).
+ const fr=[];pFigs.forEach(f=>{const parts=pFigParts[f.id];if(!parts)return;
+  const whole=pEdit?Math.max(0,(+f.missing||0)-soldFromSet(form,f.id)):0;if(whole)f.missing=(+f.missing||0)-whole;
+  figRowsOf(f,parts).forEach(r=>{const ms=Math.min(r.qty,(+((f.mp||[]).find(x=>x.k===r.pk)||{}).missing||0)+r.pq*whole);pMissOld.set(r.k,ms);pF.set(r.k,r.qty-ms);fr.push(r)})});
  pInv=main.concat(fr,sp);
  const tm=main.reduce((a,p)=>a+p.qty,0),tf=pFigs.reduce((a,f)=>a+(pFigParts[f.id]||[]).reduce((b,p)=>b+(+p.qty||1),0)*(+f.qty||1),0),tx=sp.reduce((a,p)=>a+p.qty,0);
  m.innerHTML=esc(`${(tm+tf).toLocaleString('pt-PT')} peças`+(tf?` (${tm.toLocaleString('pt-PT')} do set + ${tf.toLocaleString('pt-PT')} das minifiguras)`:` (${main.length} referência${main.length!==1?'s':''})`)+(tx?` + ${tx} extra${tx>1?'s':''}`:''))
@@ -1644,13 +1648,15 @@ function partRow(p){const f=pF.get(p.k),full=f===p.qty,ms=pRowMiss(p);
  return `<div class="frow prow${pEdit?(f==null?'':full?' ok':' miss'):(ms?' miss':'')}" data-k="${esc(p.k)}"><div class="fph">${partImg(p.img)}</div><div><b>${esc(p.name)}</b><small>${esc(p.part)} · ${colorTxt(p)} · ×${p.qty}${pEdit&&ms?` · <b style="display:inline">falta${ms>1?'m '+ms:' 1'}</b>`:''}</small></div>${pEdit?`<div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><span title="Quantas tens">${f==null?0:f}</span><button type="button" data-d="1" aria-label="Mais">+</button><button type="button" class="pchk" data-chk aria-pressed="${full}" aria-label="Tenho todas" title="Tenho todas (validada)">✓</button></div>`:(ms?`<span class="pmiss">falta${ms>1?'m '+ms:' 1'}</span>`:'')}</div>`}
 // estado de uma minifigura no Gestor de peças: completa, incompleta (faltam peças) ou em falta inteira
 function pFigState(f){const q=+f.qty||1,sold=pMode==='set'?soldFromSet(form,f.id):0,whole=Math.max(0,(+f.missing||0)-sold),av=q-(+f.missing||0);
- const R=pInv.filter(p=>p.fig===f.id);let mx=0,sm=0;R.forEach(p=>{const ms=pRowMiss(p);sm+=ms;mx=Math.max(mx,Math.ceil(ms/p.pq))});const inc=Math.min(Math.max(av,0),mx);
+ const R=pInv.filter(p=>p.fig===f.id);let mx=0,sm=0;R.forEach(p=>{const ms=pRowMiss(p);sm+=ms;mx=Math.max(mx,Math.ceil(ms/p.pq))});let inc=Math.min(Math.max(av,0),mx),wh=whole;
+ if(pEdit&&inc&&R.length){const n=Math.min(inc,...R.map(p=>Math.floor(pRowMiss(p)/p.pq))); // exemplares com as peças todas a 0: estão em falta inteiros
+  if(n>0){wh+=n;sm-=n*R.reduce((a,p)=>a+p.pq,0);const ok=Math.max(0,av-inc);inc-=n;return {q,sold,whole:wh,av,inc,sm,ok}}}
  return {q,sold,whole,av,inc,sm,ok:Math.max(0,av-inc)}}
 function figHeadHTML(f){const st=pFigState(f),parts=pFigParts[f.id];
  const bits=[];if(!parts)bits.push('peças por carregar');
  else{if(st.ok)bits.push(st.q>1?`${st.ok} completa${st.ok>1?'s':''}`:'completa ✓');if(st.inc)bits.push(`${st.inc>1?st.inc+' incompletas':'incompleta'} · falta${st.sm>1?'m '+st.sm+' peças':' 1 peça'}`);
   if(st.whole)bits.push(st.q>1?`${st.whole} em falta inteira${st.whole>1?'s':''}`:'falta a minifigura inteira');if(st.sold)bits.push(`${st.sold>1?st.sold+' vendidas':'vendida'} à parte`)}
- const btns=pEdit&&parts?[st.whole?`<button type="button" class="btn" data-fback="${esc(f.id)}">Voltou a minifigura${st.whole>1?' (uma)':''}</button>`:''].join(''):'';
+ const btns='';
  const cls=!parts?'':st.inc||st.whole?' miss':' ok';
  return `<div class="psep pfig${cls}"><div class="pfh"><span class="fph">${figImg(f.img)}</span><span style="min-width:0">Minifigura · ${esc(f.name||f.id)}<small>${esc(f.id)}${st.q>1?' · ×'+st.q:''} · ${esc(bits.join(' · '))}</small></span></div>${btns?`<div class="pfb">${btns}</div>`:''}</div>`}
 function renderParts(){
@@ -1674,20 +1680,9 @@ function renderParts(){
 }
 ['#qp','#pFilter'].forEach(s=>$(s).addEventListener('input',renderParts));
 $('#pSort').value=store.get('offsets.psort','');$('#pSort').addEventListener('input',()=>{store.set('offsets.psort',$('#pSort').value);renderParts()});
-// muda quantas minifiguras inteiras faltam (as linhas das peças passam a contar menos ou mais exemplares)
-function pFigWhole(id,d){const f=pFigs.find(x=>x.id===id);if(!f)return;const q=+f.qty||1;f.missing=Math.max(0,Math.min(q,(+f.missing||0)+d));const av=q-f.missing;
- pInv.filter(p=>p.fig===id).forEach(p=>{const old=p.qty,fv=pF.get(p.k);p.qty=p.pq*av;
-  if(d>0)pF.set(p.k,fv==null?null:Math.min(p.qty,fv)); // a que falta leva as peças em falta
-  else pF.set(p.k,fv==null?p.qty:Math.min(p.qty,fv+(p.qty-old)))}); // a que voltou vem completa
- [...pF.entries()].forEach(([k,v])=>{if(v==null)pF.delete(k)})}
 $('#partsList').addEventListener('click',e=>{
  const zf=e.target.closest('.fph'),zi=zf&&zf.querySelector('img');if(zi){zoomImg(zi.getAttribute('src'));return} // toque em qualquer sítio da miniatura
  if(!pEdit)return;
- const fa=e.target.closest('[data-fall],[data-fnone],[data-fback]');
- if(fa){const id=fa.dataset.fall||fa.dataset.fnone||fa.dataset.fback;
-  if(fa.dataset.fall)pInv.filter(p=>p.fig===id).forEach(p=>pF.set(p.k,p.qty));
-  else if(fa.dataset.fnone)pFigWhole(id,1);else pFigWhole(id,-1);
-  pValTxt();renderParts();return}
  const btn=e.target.closest('button[data-chk],button[data-d]');if(!btn)return;
  const row=btn.closest('.frow'),k=row.dataset.k,p=pInv.find(x=>x.k===k);if(!p)return;const f=pF.get(k);
  if(btn.dataset.chk!==undefined){if(f==null)pValMode=true;if(f===p.qty)pF.delete(k);else pF.set(k,p.qty)} // ✓: tenho todas (ou volta a "–")
