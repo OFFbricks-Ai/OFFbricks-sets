@@ -3,7 +3,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 tree = json.load(open(sys.argv[1]))
 wb = Workbook(); ws = wb.active; ws.title = 'Árvore'
-hdr = ['Nível 1', 'Nível 2', 'Nível 3', 'Nível 4', 'Nome completo BrickLink', 'ID', 'Peças', 'Total c/ subcategorias']
+hdr = ['Nível 1', 'Nível 2', 'Nível 3', 'Nível 4', 'Nome completo BrickLink', 'ID', 'Tipos de peça', 'Total c/ subcategorias']
 ws.append(hdr)
 fills = ['DDEBF7', 'F2F2F2', None, None]
 def add(n, d):
@@ -23,7 +23,7 @@ ws.cell(r, 7, f'=SUM(G2:G{r-2})').font = Font(bold=True)
 import os
 d = os.path.dirname(os.path.abspath(sys.argv[1]))
 for title, fn, cols, widths in [
-    ('Peças', 'pecas.json', ['ID', 'Nome', 'Cat. ID', 'Categoria'], [14, 90, 8, 30]),
+    ('Tipos de peça', 'pecas.json', ['ID', 'Nome', 'Cat. ID', 'Categoria'], [14, 90, 8, 30]),
     ('Variantes removidas', 'variantes-removidas.json', ['ID removido', 'Fica a peça', 'Nome', 'Categoria'], [16, 16, 90, 30]),
     ('Undetermined removidas', 'undetermined-removidas.json', ['ID removido', 'Nome', 'Categoria'], [16, 90, 30])]:
     w = wb.create_sheet(title); w.append(cols)

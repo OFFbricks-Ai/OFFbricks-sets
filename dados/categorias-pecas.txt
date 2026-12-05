@@ -1,144 +1,144 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-133 categorias, 7677 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
+133 categorias, 7677 tipos de peça mantidos (sem variantes c01/pb01/p01…, Undetermined nem Decorated). [—] = nó agrupador sem categoria própria no BrickLink.
 
-(Other) [143] — 5 peças
-Aircraft [93] — 54 peças
-Animal [—] — 0 peças, 851 com subcategorias
-    Accessory [86] — 34 peças
-    Air [146] — 93 peças
-    Body Part [148] — 184 peças
-    Dinosaur [184] — 95 peças
-    Land [147] — 371 peças
-    Water [145] — 74 peças
-Antenna [1] — 7 peças
-Arch [6] — 43 peças
-Arm [45] — 16 peças
-Ball [978] — 11 peças
-Bar [46] — 59 peças
-Baseplate [2] — 47 peças, 105 com subcategorias
-    Raised [243] — 29 peças
-    Road [130] — 29 peças
-BIONICLE [273] — 370 peças, 492 com subcategorias
-    Kanohi Mask [235] — 122 peças
-Boat [3] — 100 peças
-Bracket [4] — 46 peças
-Brick [5] — 64 peças, 279 com subcategorias
-    Modified [7] — 121 peças
-    Round [8] — 94 peças
-Chain [991] — 5 peças
-Classic [423] — 45 peças
-Clikits [490] — 146 peças, 256 com subcategorias
-    Icon [575] — 48 peças
-    Icon Accent [1059] — 62 peças
-Cloth [162] — 267 peças
-Cockpit [479] — 22 peças
-Cone [21] — 32 peças
-Container [10] — 82 peças
-Conveyor [73] — 9 peças
-Crane [74] — 24 peças
-Cylinder [11] — 39 peças
-Dish [116] — 17 peças
-Door [12] — 83 peças, 108 com subcategorias
-    Frame [540] — 25 peças
-Electric [119] — 117 peças, 431 com subcategorias
-    Battery Box [411] — 39 peças
-    Light & Sound [123] — 43 peças
-    Motor [121] — 67 peças
-    Programmable [463] — 35 peças
-    Train [122] — 52 peças
-    Wire & Connector [735] — 78 peças
-Electronics [646] — 9 peças
-Energy Effect [994] — 64 peças
-Explore [437] — 42 peças
-Felt [1078] — 7 peças
-Fence [13] — 19 peças
-Flag [76] — 13 peças
-Food & Drink [175] — 35 peças
-Friends [771] — 69 peças
-Garage [79] — 17 peças
-Hero Factory [749] — 163 peças
-Hinge [22] — 94 peças
-Hook [112] — 15 peças
-Hose [87] — 17 peças, 64 com subcategorias
-    Pneumatic 4mm D. [530] — 35 peças
-    Ribbed 7mm D. [522] — 1 peças
-    Rigid 3mm D. [528] — 1 peças
-    Soft 3mm D. [529] — 4 peças
-    Soft Axle [527] — 6 peças
-Ladder [90] — 17 peças
-Large Figure Part [569] — 244 peças
-Magnet [14] — 18 peças
-Monorail [237] — 21 peças
-Motor [—] — 0 peças, 16 com subcategorias
-    Non-Electric [504] — 16 peças
-Panel [91] — 75 peças
-Plant [25] — 53 peças, 96 com subcategorias
-    Tree [95] — 43 peças
-Plate [26] — 44 peças, 290 com subcategorias
-    Modified [27] — 172 peças
-    Round [28] — 74 peças
-Pneumatic [159] — 37 peças
-Projectile Launcher [992] — 42 peças
-Propeller [30] — 30 peças
-Riding Cycle [225] — 60 peças
-Ring [989] — 11 peças
-Road Sign [98] — 15 peças
-Rock [99] — 39 peças
-Roof [379] — 11 peças
-Rubber Band & Belt [229] — 17 peças
-Slide [999] — 4 peças
-Slope [31] — 77 peças, 203 com subcategorias
-    Curved [438] — 82 peças, 96 com subcategorias
-        Inverted [1409] — 14 peças
-    Inverted [32] — 30 peças
-Special Assembly [961] — 42 peças
-Sports [473] — 67 peças
-Spring [993] — 2 peças
-Stairs [103] — 6 peças
-String & Net [231] — 33 peças
-String Reel & Winch [88] — 15 peças
-Support [105] — 51 peças
-Tail [106] — 13 peças
-Tap [107] — 6 peças
-Technic [36] — 137 peças, 850 com subcategorias
-    Axle [134] — 40 peças
-    Brick [135] — 70 peças
-    Connector [133] — 113 peças
-    Disk [638] — 33 peças
-    Figure Accessory [242] — 12 peças
-    Flex Cable [483] — 23 peças
-    Gear [136] — 99 peças
-    Liftarm [137] — 79 peças
-    Link [138] — 23 peças
-    Panel [154] — 106 peças
-    Pin [139] — 25 peças
-    Plate [140] — 13 peças
-    Shock Absorber [542] — 17 peças
-    Steering [141] — 60 peças
-Throwing Disk [514] — 4 peças
-Tile [37] — 24 peças, 106 com subcategorias
-    Modified [38] — 51 peças
-    Round [117] — 31 peças
-Town Plan [600] — 8 peças
-Train [124] — 64 peças, 131 com subcategorias
-    Track [128] — 67 peças
-Turntable [40] — 42 peças
-Vehicle [72] — 134 peças, 247 com subcategorias
-    Base [131] — 83 peças
-    Mudguard [77] — 30 peças
-Wedge [42] — 92 peças, 152 com subcategorias
-    Plate [583] — 60 peças
-Wheel [43] — 193 peças, 362 com subcategorias
-    Accessory [1027] — 47 peças
-    Tire & Tread [111] — 122 peças
-Wheel & Tire Assembly [532] — 11 peças
-Window [113] — 63 peças, 117 com subcategorias
-    Glass & Shutter [81] — 54 peças
-Windscreen [115] — 138 peças
-Wing [114] — 12 peças
+(Other) [143] — 5 tipos de peça
+Aircraft [93] — 54 tipos de peça
+Animal [—] — 0 tipos de peça, 851 com subcategorias
+    Accessory [86] — 34 tipos de peça
+    Air [146] — 93 tipos de peça
+    Body Part [148] — 184 tipos de peça
+    Dinosaur [184] — 95 tipos de peça
+    Land [147] — 371 tipos de peça
+    Water [145] — 74 tipos de peça
+Antenna [1] — 7 tipos de peça
+Arch [6] — 43 tipos de peça
+Arm [45] — 16 tipos de peça
+Ball [978] — 11 tipos de peça
+Bar [46] — 59 tipos de peça
+Baseplate [2] — 47 tipos de peça, 105 com subcategorias
+    Raised [243] — 29 tipos de peça
+    Road [130] — 29 tipos de peça
+BIONICLE [273] — 370 tipos de peça, 492 com subcategorias
+    Kanohi Mask [235] — 122 tipos de peça
+Boat [3] — 100 tipos de peça
+Bracket [4] — 46 tipos de peça
+Brick [5] — 64 tipos de peça, 279 com subcategorias
+    Modified [7] — 121 tipos de peça
+    Round [8] — 94 tipos de peça
+Chain [991] — 5 tipos de peça
+Classic [423] — 45 tipos de peça
+Clikits [490] — 146 tipos de peça, 256 com subcategorias
+    Icon [575] — 48 tipos de peça
+    Icon Accent [1059] — 62 tipos de peça
+Cloth [162] — 267 tipos de peça
+Cockpit [479] — 22 tipos de peça
+Cone [21] — 32 tipos de peça
+Container [10] — 82 tipos de peça
+Conveyor [73] — 9 tipos de peça
+Crane [74] — 24 tipos de peça
+Cylinder [11] — 39 tipos de peça
+Dish [116] — 17 tipos de peça
+Door [12] — 83 tipos de peça, 108 com subcategorias
+    Frame [540] — 25 tipos de peça
+Electric [119] — 117 tipos de peça, 431 com subcategorias
+    Battery Box [411] — 39 tipos de peça
+    Light & Sound [123] — 43 tipos de peça
+    Motor [121] — 67 tipos de peça
+    Programmable [463] — 35 tipos de peça
+    Train [122] — 52 tipos de peça
+    Wire & Connector [735] — 78 tipos de peça
+Electronics [646] — 9 tipos de peça
+Energy Effect [994] — 64 tipos de peça
+Explore [437] — 42 tipos de peça
+Felt [1078] — 7 tipos de peça
+Fence [13] — 19 tipos de peça
+Flag [76] — 13 tipos de peça
+Food & Drink [175] — 35 tipos de peça
+Friends [771] — 69 tipos de peça
+Garage [79] — 17 tipos de peça
+Hero Factory [749] — 163 tipos de peça
+Hinge [22] — 94 tipos de peça
+Hook [112] — 15 tipos de peça
+Hose [87] — 17 tipos de peça, 64 com subcategorias
+    Pneumatic 4mm D. [530] — 35 tipos de peça
+    Ribbed 7mm D. [522] — 1 tipos de peça
+    Rigid 3mm D. [528] — 1 tipos de peça
+    Soft 3mm D. [529] — 4 tipos de peça
+    Soft Axle [527] — 6 tipos de peça
+Ladder [90] — 17 tipos de peça
+Large Figure Part [569] — 244 tipos de peça
+Magnet [14] — 18 tipos de peça
+Monorail [237] — 21 tipos de peça
+Motor [—] — 0 tipos de peça, 16 com subcategorias
+    Non-Electric [504] — 16 tipos de peça
+Panel [91] — 75 tipos de peça
+Plant [25] — 53 tipos de peça, 96 com subcategorias
+    Tree [95] — 43 tipos de peça
+Plate [26] — 44 tipos de peça, 290 com subcategorias
+    Modified [27] — 172 tipos de peça
+    Round [28] — 74 tipos de peça
+Pneumatic [159] — 37 tipos de peça
+Projectile Launcher [992] — 42 tipos de peça
+Propeller [30] — 30 tipos de peça
+Riding Cycle [225] — 60 tipos de peça
+Ring [989] — 11 tipos de peça
+Road Sign [98] — 15 tipos de peça
+Rock [99] — 39 tipos de peça
+Roof [379] — 11 tipos de peça
+Rubber Band & Belt [229] — 17 tipos de peça
+Slide [999] — 4 tipos de peça
+Slope [31] — 77 tipos de peça, 203 com subcategorias
+    Curved [438] — 82 tipos de peça, 96 com subcategorias
+        Inverted [1409] — 14 tipos de peça
+    Inverted [32] — 30 tipos de peça
+Special Assembly [961] — 42 tipos de peça
+Sports [473] — 67 tipos de peça
+Spring [993] — 2 tipos de peça
+Stairs [103] — 6 tipos de peça
+String & Net [231] — 33 tipos de peça
+String Reel & Winch [88] — 15 tipos de peça
+Support [105] — 51 tipos de peça
+Tail [106] — 13 tipos de peça
+Tap [107] — 6 tipos de peça
+Technic [36] — 137 tipos de peça, 850 com subcategorias
+    Axle [134] — 40 tipos de peça
+    Brick [135] — 70 tipos de peça
+    Connector [133] — 113 tipos de peça
+    Disk [638] — 33 tipos de peça
+    Figure Accessory [242] — 12 tipos de peça
+    Flex Cable [483] — 23 tipos de peça
+    Gear [136] — 99 tipos de peça
+    Liftarm [137] — 79 tipos de peça
+    Link [138] — 23 tipos de peça
+    Panel [154] — 106 tipos de peça
+    Pin [139] — 25 tipos de peça
+    Plate [140] — 13 tipos de peça
+    Shock Absorber [542] — 17 tipos de peça
+    Steering [141] — 60 tipos de peça
+Throwing Disk [514] — 4 tipos de peça
+Tile [37] — 24 tipos de peça, 106 com subcategorias
+    Modified [38] — 51 tipos de peça
+    Round [117] — 31 tipos de peça
+Town Plan [600] — 8 tipos de peça
+Train [124] — 64 tipos de peça, 131 com subcategorias
+    Track [128] — 67 tipos de peça
+Turntable [40] — 42 tipos de peça
+Vehicle [72] — 134 tipos de peça, 247 com subcategorias
+    Base [131] — 83 tipos de peça
+    Mudguard [77] — 30 tipos de peça
+Wedge [42] — 92 tipos de peça, 152 com subcategorias
+    Plate [583] — 60 tipos de peça
+Wheel [43] — 193 tipos de peça, 362 com subcategorias
+    Accessory [1027] — 47 tipos de peça
+    Tire & Tread [111] — 122 tipos de peça
+Wheel & Tire Assembly [532] — 11 tipos de peça
+Window [113] — 63 tipos de peça, 117 com subcategorias
+    Glass & Shutter [81] — 54 tipos de peça
+Windscreen [115] — 138 tipos de peça
+Wing [114] — 12 tipos de peça
 
 === EXCLUÍDAS ===
-DUPLO: 20 categorias, 5338 peças
+DUPLO: 20 categorias, 5338 tipos de peça
     DUPLO [167] — 473
     DUPLO, Aircraft [640] — 115
     DUPLO, Animal [420] — 335
@@ -159,7 +159,7 @@ DUPLO: 20 categorias, 5338 peças
     DUPLO, Toolo [524] — 85
     DUPLO, Train [441] — 195
     DUPLO, Vehicle [488] — 577
-Minifigures: 18 categorias, 29130 peças
+Minifigures: 18 categorias, 29130 tipos de peça
     Minifigure, Body Part [20] — 1685
     Minifigure, Body Wear [142] — 724
     Minifigure, Hair [847] — 644
@@ -178,7 +178,7 @@ Minifigures: 18 categorias, 29130 peças
     Minifigure, Utensil [18] — 333
     Minifigure, Utensil, Decorated [943] — 603
     Minifigure, Weapon [19] — 315
-Micro Doll e Mini Doll: 10 categorias, 2101 peças
+Micro Doll e Mini Doll: 10 categorias, 2101 tipos de peça
     Micro Doll, Body Part [1082] — 83
     Mini Doll, Body Part [911] — 34
     Mini Doll, Body Wear [912] — 75
@@ -189,7 +189,7 @@ Micro Doll e Mini Doll: 10 categorias, 2101 peças
     Mini Doll, Legs [916] — 498
     Mini Doll, Torso [917] — 801
     Mini Doll, Utensil [1252] — 4
-Minitalia, Fabuland, Scala e Modulex: 8 categorias, 1931 peças
+Minitalia, Fabuland, Scala e Modulex: 8 categorias, 1931 tipos de peça
     Fabuland [153] — 240
     Minitalia [394] — 20
     Modulex [727] — 107
@@ -198,49 +198,49 @@ Minitalia, Fabuland, Scala e Modulex: 8 categorias, 1931 peças
     Modulex, Window [730] — 57
     Scala [102] — 345
     Scala, Figure Accessory [413] — 133
-Cardboard Sleeve(s): 1 categorias, 388 peças
+Cardboard Sleeve(s): 1 categorias, 388 tipos de peça
     Cardboard Sleeve [1060] — 388
-Promotional Bricks: 2 categorias, 684 peças
+Promotional Bricks: 2 categorias, 684 tipos de peça
     Brick, Promotional [534] — 606
     Tile, Promotional [1039] — 78
-Homemaker: 1 categorias, 51 peças
+Homemaker: 1 categorias, 51 tipos de peça
     Homemaker [85] — 51
-Track System: 1 categorias, 6 peças
+Track System: 1 categorias, 6 tipos de peça
     Track System [450] — 6
-Soft Bricks: 1 categorias, 6 peças
+Soft Bricks: 1 categorias, 6 tipos de peça
     Soft Bricks [439] — 6
-Sticker Sheet: 1 categorias, 5017 peças
+Sticker Sheet: 1 categorias, 5017 tipos de peça
     Sticker Sheet [160] — 5017
-Stickered Assembly: 1 categorias, 714 peças
+Stickered Assembly: 1 categorias, 714 tipos de peça
     Stickered Assembly [582] — 714
-Brick, Braille: 1 categorias, 103 peças
+Brick, Braille: 1 categorias, 103 tipos de peça
     Brick, Braille [1253] — 103
-Belville: 2 categorias, 156 peças
+Belville: 2 categorias, 156 tipos de peça
     Belville [48] — 83
     Belville, Figure Accessory [412] — 73
-HO 1:87 Vehicles: 1 categorias, 110 peças
+HO 1:87 Vehicles: 1 categorias, 110 tipos de peça
     HO 1:87 Vehicles [424] — 110
-Human Jewelry: 1 categorias, 19 peças
+Human Jewelry: 1 categorias, 19 tipos de peça
     Human Jewelry [1215] — 19
-Human Tool: 1 categorias, 27 peças
+Human Tool: 1 categorias, 27 tipos de peça
     Human Tool [990] — 27
-Jumbo Bricks: 1 categorias, 13 peças
+Jumbo Bricks: 1 categorias, 13 tipos de peça
     Jumbo Bricks [429] — 13
-Paper: 1 categorias, 289 peças
+Paper: 1 categorias, 289 tipos de peça
     Paper [246] — 289
-Plastic: 1 categorias, 450 peças
+Plastic: 1 categorias, 450 tipos de peça
     Plastic [161] — 450
-Primo: 1 categorias, 201 peças
+Primo: 1 categorias, 201 tipos de peça
     Primo [294] — 201
-Quatro: 1 categorias, 8 peças
+Quatro: 1 categorias, 8 tipos de peça
     Quatro [537] — 8
-Foam: 1 categorias, 171 peças
+Foam: 1 categorias, 171 tipos de peça
     Foam [234] — 171
-Galidor: 1 categorias, 117 peças
+Galidor: 1 categorias, 117 tipos de peça
     Galidor [444] — 117
-Znap: 1 categorias, 21 peças
+Znap: 1 categorias, 21 tipos de peça
     Znap [152] — 21
-Decorated (todas as categorias decoradas): 35 categorias, 38460 peças
+Decorated (todas as categorias decoradas): 35 categorias, 38460 tipos de peça
     Aircraft, Decorated [1012] — 140
     Animal, Body Part, Decorated [1128] — 655
     Arch, Decorated [966] — 105

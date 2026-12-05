@@ -106,7 +106,7 @@ json.dump(tree, open(f'{outdir}/categorias-pecas.json', 'w'), ensure_ascii=False
 L = []
 def show(n, d):
     tag = f"[{n['id']}]" if n['id'] else '[—]'
-    tot = f"{n['parts']} peças" + (f", {n['total']} com subcategorias" if 'children' in n else '')
+    tot = f"{n['parts']} tipos de peça" + (f", {n['total']} com subcategorias" if 'children' in n else '')
     L.append(f"{'    '*d}{n['name']} {tag} — {tot}")
     for k in n.get('children', []): show(k, d+1)
 for n in tree: show(n, 0)
@@ -121,11 +121,11 @@ und = sorted(([iid, nm, names[c]] for iid, nm, c in undetermined if c in keep_id
 json.dump(und, open(f'{outdir}/undetermined-removidas.json', 'w'), ensure_ascii=False)
 print('undetermined removidas nas categorias mantidas:', len(und))
 hdr = [f"Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)",
-       f"{kc} categorias, {kp} peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.", '']
+       f"{kc} categorias, {kp} tipos de peça mantidos (sem variantes c01/pb01/p01…, Undetermined nem Decorated). [—] = nó agrupador sem categoria própria no BrickLink.", '']
 L.append(''); L.append('=== EXCLUÍDAS ===')
 for lab, _ in EXCL:
     items = sorted(excluded.get(lab, []))
-    L.append(f"{lab}: {len(items)} categorias, {sum(i[2] for i in items)} peças")
+    L.append(f"{lab}: {len(items)} categorias, {sum(i[2] for i in items)} tipos de peça")
     for n, c, p in items: L.append(f"    {n} [{c}] — {p}")
 open(f'{outdir}/categorias-pecas.txt', 'w').write('\n'.join(hdr + L) + '\n')
 print(kc, kp, len(tree), sum(len(v) for v in excluded.values()), sum(i[2] for v in excluded.values() for i in v))
