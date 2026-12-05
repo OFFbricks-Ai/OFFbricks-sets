@@ -331,3 +331,7 @@ As escolhas ficam guardadas para a vez seguinte.
 - No separador "Peças em falta" aparecem as peças das minifiguras incompletas e todas as peças das minifiguras que faltam inteiras, uma a uma. Ao marcar uma peça como encontrada, a minifigura passa de "em falta" a "incompleta".
 - As minifiguras soltas também podem ser verificadas peça a peça, na ficha da minifigura.
 - Nas contagens, as minifiguras incompletas contam à parte (não entram nas que tens completas). O cartão do set mostra "N minifiguras incompletas".
+
+## V7.7.1
+- Corrigido: na V7.7.0 a app parava no arranque para quem tinha minifiguras de sets com ficha própria (não aparecia o resumo do topo nem os sets).
+- Se não for possível ir buscar as peças de uma minifigura ao Rebrickable, o separador "Peças em falta" já não fica a tentar sem parar.

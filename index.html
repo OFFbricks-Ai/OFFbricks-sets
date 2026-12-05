@@ -616,7 +616,7 @@ textarea.bk{width:100%;min-height:120px;font-size:12px;border-radius:10px;border
 
 <script>
 {
-const VERSION='V7.7.0';
+const VERSION='V7.7.1';
 const KS='offsets.sets',KK='offsets.key',KB='offsets.bsurl';
 const TEST=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -630,6 +630,9 @@ let bsurl=store.get(KB,'');
 let tab=null,editId=null,form={};
 const FIG='<svg viewBox="0 0 40 60"><circle cx="20" cy="9" r="8" fill="#FFCF00"/><rect x="8" y="18" width="24" height="18" rx="3" fill="#D01012"/><rect x="9" y="36" width="10" height="20" rx="2" fill="#0055BF"/><rect x="21" y="36" width="10" height="20" rx="2" fill="#0055BF"/></svg>';
 const figsOwned=s=>Array.isArray(s.minifigs)&&s.minifigs.length?s.minifigs.reduce((a,m)=>a+Math.max(0,(+m.qty||1)-(+m.missing||0)-figIncN(m)),0):(+s.figs||0); // só as completas
+const mpN=m=>(m.mp||[]).reduce((a,p)=>a+(+p.missing||0),0);
+const figIncN=m=>{const av=(+m.qty||1)-(+m.missing||0);if(av<=0)return 0;let x=0;(m.mp||[]).forEach(p=>{x=Math.max(x,Math.ceil((+p.missing||0)/(+p.pq||1)))});return Math.min(av,x)}; // exemplares incompletos
+const setFigIncN=s=>(s.minifigs||[]).reduce((a,m)=>a+figIncN(m),0);
 const figLooseInc=d=>(d.mp||[]).some(p=>+p.missing>0); // minifigura solta com peças em falta
 const BRICK='<svg viewBox="0 0 64 40"><rect x="10" y="2" width="16" height="9" rx="3" fill="#D01012"/><rect x="38" y="2" width="16" height="9" rx="3" fill="#D01012"/><rect x="2" y="9" width="60" height="29" rx="5" fill="#D01012"/></svg>';
 if(TEST&&!sets.length){sets=DEMO_DATA}
@@ -733,7 +736,7 @@ function flash(t,kind){const el=document.createElement('div');el.className='toas
 const figMiss=s=>(s.minifigs||[]).some(m=>+m.missing>0);
 const figMissN=s=>(s.minifigs||[]).reduce((a,m)=>a+(+m.missing||0),0); // quantas minifiguras faltam no set
 // todas as peças em falta: dos sets, das minifiguras incompletas, das minifiguras que faltam inteiras (não as vendidas à parte) e das minifiguras soltas
-let missFetchQ=new Set(),missFetching=false;
+let missFetchQ=new Set(),missFetching=false,missFetchBad=new Set();
 function missAll(){const map=new Map(),need=new Set();
  const add=(p,n,from)=>{if(!(n>0))return;let g=map.get(p.k);if(!g){g={k:p.k,part:p.part,name:p.name,img:p.img,color:p.color,rgb:p.rgb,total:0,from:[]};map.set(p.k,g)}
   if(!g.img&&p.img)g.img=p.img;g.total+=n;g.from.push({...from,n})};
@@ -746,9 +749,9 @@ function missAll(){const map=new Map(),need=new Set();
  Object.entries(figData).forEach(([id,d])=>{if(!d.loose||d.dest==='vend')return;(d.mp||[]).forEach(p=>add(p,+p.missing,{id,num:'',int:d.int,dest:d.dest,src:'loose',fig:d.name||refOf(id)}))});
  return {map,need}}
 // peças das minifiguras que faltam inteiras e ainda não estão guardadas: vai buscá-las ao Rebrickable (uma de cada vez)
-async function missFetch(ids){ids.forEach(i=>missFetchQ.add(i));if(missFetching||!key)return;missFetching=true;
+async function missFetch(ids){ids=ids.filter(i=>!missFetchBad.has(i));if(!ids.length)return;ids.forEach(i=>missFetchQ.add(i));if(missFetching||!key)return;missFetching=true;
  while(missFetchQ.size){const id=missFetchQ.values().next().value;missFetchQ.delete(id);
-  try{keepFigParts(id,await getFigParts(id))}catch(e){if(e.message==='rate'){missFetchQ.add(id);await new Promise(z=>setTimeout(z,5000))}else if(e.message==='key')break}}
+  try{keepFigParts(id,await getFigParts(id))}catch(e){if(e.message==='rate'){missFetchQ.add(id);await new Promise(z=>setTimeout(z,5000))}else{missFetchBad.add(id);if(e.message==='key'){missFetchQ.forEach(x=>missFetchBad.add(x));missFetchQ.clear()}}}}
  missFetching=false;render()}
 const missAllN=()=>{let n=0;missAll().map.forEach(g=>n+=g.total);return n};
 const fromBtn=(g,f)=>{const sn=String(f.num||'').replace(/-1$/,'');
@@ -1568,9 +1571,6 @@ async function getInventory(n){
 // o Rebrickable às vezes lista a mesma peça e cor em mais de uma linha (códigos de elemento diferentes): junta-as numa só, somando as quantidades
 function invMerge(L){const M=new Map();L.forEach(p=>{const id=p.k+(p.spare?'#s':''),o=M.get(id);if(o){o.qty+=p.qty;if(!o.img&&p.img)o.img=p.img}else M.set(id,{...p,k:id})});return [...M.values()]} // as extras ficam com chave própria (…#s)
 // peças em falta das minifiguras de um set: m.mp = [{k,part,name,img,colorId,color,rgb,pq (por minifigura),missing}]
-const mpN=m=>(m.mp||[]).reduce((a,p)=>a+(+p.missing||0),0);
-const figIncN=m=>{const av=(+m.qty||1)-(+m.missing||0);if(av<=0)return 0;let x=0;(m.mp||[]).forEach(p=>{x=Math.max(x,Math.ceil((+p.missing||0)/(+p.pq||1)))});return Math.min(av,x)}; // exemplares incompletos
-const setFigIncN=s=>(s.minifigs||[]).reduce((a,m)=>a+figIncN(m),0);
 const missTotal=s=>(s.missParts||[]).reduce((a,p)=>a+(+p.missing||0),0)+(s.minifigs||[]).reduce((a,m)=>a+mpN(m),0); // peças do set + peças das minifiguras
 const soldFromSet=(s,mid)=>Object.values(figData).filter(d=>d.loose&&d.dest==='vend'&&d.fromSet===s.id&&d.ref===mid).length;
 // peças de cada minifigura (sem as extra): memória → guardadas neste dispositivo → Rebrickable
