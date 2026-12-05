@@ -1,9 +1,39 @@
-import sys, json, html, collections, xml.etree.ElementTree as ET
+import sys, re, json, html, collections, xml.etree.ElementTree as ET
 cats_f, parts_f, outdir = sys.argv[1:4]
 names = {int(e.findtext('CATEGORY')): html.unescape(e.findtext('CATEGORYNAME')) for e in ET.parse(cats_f).iter('ITEM')}
-cnt = collections.Counter()
+items = []
 for _, el in ET.iterparse(parts_f):
-    if el.tag == 'ITEM': cnt[int(el.findtext('CATEGORY'))] += 1; el.clear()
+    if el.tag == 'ITEM':
+        items.append((el.findtext('ITEMID'), html.unescape(html.unescape(el.findtext('ITEMNAME') or '')), int(el.findtext('CATEGORY'))))
+        el.clear()
+all_ids = {i[0] for i in items}
+
+# Variantes "quase iguais": ID = ID base existente + sufixo de variante
+#   c01.. = montagem (ex.: 4592c01 = 4592 com alavanca), pb/p/px/pr.. = com padrão/autocolante
+VARIANTE = re.compile(r'^(.+?)(?:c|pb|p|px|pr)\d+$')
+# a base também conta se só existir com letra de molde (ex.: 3957pb01 -> 3957a / 3957b)
+molde = collections.defaultdict(list)
+for i in all_ids:
+    if re.match(r'^.*\d[a-z]$', i): molde[i[:-1]].append(i)
+def base_of(iid):
+    m = VARIANTE.match(iid)
+    if not m: return None
+    b = m.group(1)
+    if b in all_ids: return b
+    if b in molde: return '/'.join(sorted(molde[b]))
+    return None
+# Sem peça base no catálogo (ex.: 54701c01..c06): fica só a primeira da família
+def natkey(i): return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', i)]
+fam = collections.defaultdict(list)
+for i in items:
+    m = VARIANTE.match(i[0])
+    if m and not base_of(i[0]): fam[m.group(1)].append(i[0])
+variants = [(i, base_of(i[0])) for i in items if base_of(i[0])]
+rep_of = {i: min(ids, key=natkey) for ids in fam.values() for i in ids}
+variants += [(i, rep_of[i[0]]) for i in items if i[0] in rep_of and rep_of[i[0]] != i[0]]
+var_ids = {v[0][0] for v in variants}
+cnt = collections.Counter(c for iid, _, c in items)          # todas (para exclusões por categoria)
+cnt_keep = collections.Counter(c for iid, _, c in items if iid not in var_ids)
 
 # Exclusões: (rótulo pedido, prefixos de nome; um prefixo apanha a categoria e tudo o que está por baixo)
 EXCL = [
@@ -37,7 +67,7 @@ for n, c in keep.items():
     for s in segs(n):
         path.append(s)
         node = node['children'].setdefault(s, {'name': s, 'path': ', '.join(path), 'id': None, 'parts': 0, 'children': {}})
-    node['id'], node['parts'] = c, cnt[c]
+    node['id'], node['parts'] = c, cnt_keep[c]
 def fin(node):
     kids = [fin(k) for k in sorted(node['children'].values(), key=lambda k: k['name'].lower())]
     out = {'id': node['id'], 'name': node['name'], 'path': node['path'], 'parts': node['parts'],
@@ -54,9 +84,15 @@ def show(n, d):
     L.append(f"{'    '*d}{n['name']} {tag} — {tot}")
     for k in n.get('children', []): show(k, d+1)
 for n in tree: show(n, 0)
-kc = len(keep); kp = sum(cnt[c] for c in keep.values())
+kc = len(keep); kp = sum(cnt_keep[c] for c in keep.values())
+keep_ids = set(keep.values())
+pecas = sorted(([iid, nm, c, names[c]] for iid, nm, c in items if c in keep_ids and iid not in var_ids), key=lambda r: (r[3].lower(), r[0]))
+json.dump(pecas, open(f'{outdir}/pecas.json', 'w'), ensure_ascii=False)
+rem = sorted(([v[0][0], v[1], v[0][1], names[v[0][2]]] for v in variants if v[0][2] in keep_ids), key=lambda r: (r[3].lower(), r[0]))
+json.dump(rem, open(f'{outdir}/variantes-removidas.json', 'w'), ensure_ascii=False)
+print('variantes removidas nas categorias mantidas:', len(rem))
 hdr = [f"Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)",
-       f"{kc} categorias, {kp} peças mantidas. [—] = nó agrupador sem categoria própria no BrickLink.", '']
+       f"{kc} categorias, {kp} peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.", '']
 L.append(''); L.append('=== EXCLUÍDAS ===')
 for lab, _ in EXCL:
     items = sorted(excluded.get(lab, []))

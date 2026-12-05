@@ -1,103 +1,103 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-147 categorias, 13551 peças mantidas. [—] = nó agrupador sem categoria própria no BrickLink.
+147 categorias, 9193 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
 
 (Other) [143] — 5 peças
-Aircraft [93] — 98 peças
-Animal [—] — 0 peças, 1534 com subcategorias
-    Accessory [86] — 56 peças
-    Air [146] — 178 peças
-    Body Part [148] — 194 peças
-    Dinosaur [184] — 117 peças
-    Land [147] — 855 peças
-    Water [145] — 134 peças
-Antenna [1] — 17 peças
+Aircraft [93] — 55 peças
+Animal [—] — 0 peças, 858 com subcategorias
+    Accessory [86] — 35 peças
+    Air [146] — 94 peças
+    Body Part [148] — 184 peças
+    Dinosaur [184] — 95 peças
+    Land [147] — 375 peças
+    Water [145] — 75 peças
+Antenna [1] — 7 peças
 Arch [6] — 44 peças
-Arm [45] — 23 peças
-Ball [978] — 28 peças
-Bar [46] — 69 peças
-Baseplate [2] — 84 peças, 240 com subcategorias
-    Raised [243] — 68 peças
-    Road [130] — 88 peças
-Belville [48] — 83 peças, 157 com subcategorias
-    Figure Accessory [412] — 74 peças
-BIONICLE [273] — 442 peças, 598 com subcategorias
-    Kanohi Mask [235] — 156 peças
-Boat [3] — 268 peças
-Bracket [4] — 50 peças
-Brick [5] — 66 peças, 393 com subcategorias
-    Braille [1253] — 103 peças
-    Modified [7] — 128 peças
-    Round [8] — 96 peças
+Arm [45] — 17 peças
+Ball [978] — 11 peças
+Bar [46] — 61 peças
+Baseplate [2] — 47 peças, 105 com subcategorias
+    Raised [243] — 29 peças
+    Road [130] — 29 peças
+Belville [48] — 68 peças, 141 com subcategorias
+    Figure Accessory [412] — 73 peças
+BIONICLE [273] — 372 peças, 494 com subcategorias
+    Kanohi Mask [235] — 122 peças
+Boat [3] — 103 peças
+Bracket [4] — 46 peças
+Brick [5] — 66 peças, 341 com subcategorias
+    Braille [1253] — 56 peças
+    Modified [7] — 124 peças
+    Round [8] — 95 peças
 Chain [991] — 5 peças
 Classic [423] — 45 peças
-Clikits [490] — 210 peças, 430 com subcategorias
-    Icon [575] — 153 peças
-    Icon Accent [1059] — 67 peças
-Cloth [162] — 274 peças
-Cockpit [479] — 42 peças
+Clikits [490] — 149 peças, 270 com subcategorias
+    Icon [575] — 57 peças
+    Icon Accent [1059] — 64 peças
+Cloth [162] — 267 peças
+Cockpit [479] — 22 peças
 Cone [21] — 32 peças
-Container [10] — 109 peças
-Conveyor [73] — 10 peças
-Crane [74] — 59 peças
+Container [10] — 86 peças
+Conveyor [73] — 9 peças
+Crane [74] — 24 peças
 Cylinder [11] — 39 peças
 Dish [116] — 20 peças
-Door [12] — 101 peças, 157 com subcategorias
-    Frame [540] — 56 peças
-Electric [119] — 136 peças, 649 com subcategorias
-    Battery Box [411] — 88 peças
-    Light & Sound [123] — 85 peças
-    Motor [121] — 82 peças
-    Programmable [463] — 42 peças
-    Train [122] — 77 peças
-    Wire & Connector [735] — 139 peças
-Electronics [646] — 137 peças
-Energy Effect [994] — 110 peças
-Explore [437] — 82 peças
+Door [12] — 83 peças, 108 com subcategorias
+    Frame [540] — 25 peças
+Electric [119] — 117 peças, 435 com subcategorias
+    Battery Box [411] — 39 peças
+    Light & Sound [123] — 44 peças
+    Motor [121] — 69 peças
+    Programmable [463] — 35 peças
+    Train [122] — 53 peças
+    Wire & Connector [735] — 78 peças
+Electronics [646] — 9 peças
+Energy Effect [994] — 65 peças
+Explore [437] — 42 peças
 Felt [1078] — 7 peças
-Fence [13] — 28 peças
+Fence [13] — 19 peças
 Flag [76] — 14 peças
-Foam [234] — 171 peças
-Food & Drink [175] — 56 peças
-Friends [771] — 96 peças
-Galidor [444] — 117 peças
-Garage [79] — 25 peças
-Hero Factory [749] — 256 peças
-Hinge [22] — 124 peças
-HO 1:87 Vehicles [424] — 110 peças
-Hook [112] — 21 peças
-Hose [87] — 26 peças, 218 com subcategorias
-    Pneumatic 4mm D. [530] — 104 peças
-    Ribbed 7mm D. [522] — 32 peças
-    Rigid 3mm D. [528] — 46 peças
+Foam [234] — 160 peças
+Food & Drink [175] — 36 peças
+Friends [771] — 69 peças
+Galidor [444] — 101 peças
+Garage [79] — 17 peças
+Hero Factory [749] — 163 peças
+Hinge [22] — 99 peças
+HO 1:87 Vehicles [424] — 38 peças
+Hook [112] — 15 peças
+Hose [87] — 17 peças, 64 com subcategorias
+    Pneumatic 4mm D. [530] — 35 peças
+    Ribbed 7mm D. [522] — 1 peças
+    Rigid 3mm D. [528] — 1 peças
     Soft 3mm D. [529] — 4 peças
     Soft Axle [527] — 6 peças
 Human Jewelry [1215] — 20 peças
-Human Tool [990] — 27 peças
+Human Tool [990] — 26 peças
 Jumbo Bricks [429] — 14 peças
-Ladder [90] — 21 peças
-Large Figure Part [569] — 403 peças
-Magnet [14] — 24 peças
-Monorail [237] — 23 peças
-Motor [—] — 0 peças, 37 com subcategorias
-    Non-Electric [504] — 37 peças
-Panel [91] — 79 peças
-Paper [246] — 289 peças
-Plant [25] — 60 peças, 105 com subcategorias
-    Tree [95] — 45 peças
-Plastic [161] — 456 peças
-Plate [26] — 44 peças, 324 com subcategorias
-    Modified [27] — 196 peças
-    Round [28] — 84 peças
-Pneumatic [159] — 46 peças
-Primo [294] — 201 peças
-Projectile Launcher [992] — 78 peças
-Propeller [30] — 40 peças
-Quatro [537] — 8 peças
-Riding Cycle [225] — 301 peças
-Ring [989] — 35 peças
+Ladder [90] — 17 peças
+Large Figure Part [569] — 244 peças
+Magnet [14] — 20 peças
+Monorail [237] — 21 peças
+Motor [—] — 0 peças, 16 com subcategorias
+    Non-Electric [504] — 16 peças
+Panel [91] — 78 peças
+Paper [246] — 258 peças
+Plant [25] — 53 peças, 97 com subcategorias
+    Tree [95] — 44 peças
+Plastic [161] — 441 peças
+Plate [26] — 44 peças, 298 com subcategorias
+    Modified [27] — 179 peças
+    Round [28] — 75 peças
+Pneumatic [159] — 37 peças
+Primo [294] — 122 peças
+Projectile Launcher [992] — 42 peças
+Propeller [30] — 30 peças
+Quatro [537] — 6 peças
+Riding Cycle [225] — 60 peças
+Ring [989] — 11 peças
 Road Sign [98] — 15 peças
-Rock [99] — 90 peças
-Roof [379] — 17 peças
+Rock [99] — 39 peças
+Roof [379] — 11 peças
 Rubber Band & Belt [229] — 17 peças
 Slide [999] — 4 peças
 Slope [31] — 82 peças, 209 com subcategorias
@@ -105,20 +105,20 @@ Slope [31] — 82 peças, 209 com subcategorias
         Inverted [1409] — 14 peças
     Inverted [32] — 30 peças
 Special Assembly [961] — 42 peças
-Sports [473] — 126 peças
+Sports [473] — 67 peças
 Spring [993] — 2 peças
-Stairs [103] — 11 peças
-String & Net [231] — 76 peças
-String Reel & Winch [88] — 59 peças
-Support [105] — 75 peças
+Stairs [103] — 6 peças
+String & Net [231] — 35 peças
+String Reel & Winch [88] — 15 peças
+Support [105] — 53 peças
 Tail [106] — 13 peças
-Tap [107] — 10 peças
-Technic [36] — 156 peças, 1078 com subcategorias
+Tap [107] — 7 peças
+Technic [36] — 139 peças, 861 com subcategorias
     Axle [134] — 40 peças
-    Brick [135] — 89 peças
-    Connector [133] — 132 peças
-    Disk [638] — 152 peças
-    Figure Accessory [242] — 20 peças
+    Brick [135] — 71 peças
+    Connector [133] — 115 peças
+    Disk [638] — 33 peças
+    Figure Accessory [242] — 12 peças
     Flex Cable [483] — 23 peças
     Gear [136] — 101 peças
     Liftarm [137] — 79 peças
@@ -126,29 +126,29 @@ Technic [36] — 156 peças, 1078 com subcategorias
     Panel [154] — 106 peças
     Pin [139] — 26 peças
     Plate [140] — 13 peças
-    Shock Absorber [542] — 37 peças
-    Steering [141] — 80 peças
-Throwing Disk [514] — 119 peças
+    Shock Absorber [542] — 18 peças
+    Steering [141] — 61 peças
+Throwing Disk [514] — 4 peças
 Tile [37] — 24 peças, 108 com subcategorias
     Modified [38] — 53 peças
     Round [117] — 31 peças
 Town Plan [600] — 8 peças
-Train [124] — 135 peças, 206 com subcategorias
-    Track [128] — 71 peças
-Turntable [40] — 77 peças
-Vehicle [72] — 296 peças, 438 com subcategorias
-    Base [131] — 112 peças
+Train [124] — 70 peças, 139 com subcategorias
+    Track [128] — 69 peças
+Turntable [40] — 42 peças
+Vehicle [72] — 135 peças, 249 com subcategorias
+    Base [131] — 84 peças
     Mudguard [77] — 30 peças
 Wedge [42] — 93 peças, 153 com subcategorias
     Plate [583] — 60 peças
-Wheel [43] — 274 peças, 457 com subcategorias
-    Accessory [1027] — 54 peças
-    Tire & Tread [111] — 129 peças
-Wheel & Tire Assembly [532] — 261 peças
-Window [113] — 135 peças, 189 com subcategorias
+Wheel [43] — 197 peças, 367 com subcategorias
+    Accessory [1027] — 47 peças
+    Tire & Tread [111] — 123 peças
+Wheel & Tire Assembly [532] — 11 peças
+Window [113] — 64 peças, 118 com subcategorias
     Glass & Shutter [81] — 54 peças
-Windscreen [115] — 148 peças
-Wing [114] — 24 peças
+Windscreen [115] — 140 peças
+Wing [114] — 11 peças
 Znap [152] — 21 peças
 
 === EXCLUÍDAS ===
