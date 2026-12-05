@@ -1,68 +1,68 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-147 categorias, 9193 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
+147 categorias, 9071 peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.
 
 (Other) [143] — 5 peças
-Aircraft [93] — 55 peças
-Animal [—] — 0 peças, 858 com subcategorias
-    Accessory [86] — 35 peças
-    Air [146] — 94 peças
+Aircraft [93] — 54 peças
+Animal [—] — 0 peças, 851 com subcategorias
+    Accessory [86] — 34 peças
+    Air [146] — 93 peças
     Body Part [148] — 184 peças
     Dinosaur [184] — 95 peças
-    Land [147] — 375 peças
-    Water [145] — 75 peças
+    Land [147] — 371 peças
+    Water [145] — 74 peças
 Antenna [1] — 7 peças
-Arch [6] — 44 peças
-Arm [45] — 17 peças
+Arch [6] — 43 peças
+Arm [45] — 16 peças
 Ball [978] — 11 peças
-Bar [46] — 61 peças
+Bar [46] — 59 peças
 Baseplate [2] — 47 peças, 105 com subcategorias
     Raised [243] — 29 peças
     Road [130] — 29 peças
-Belville [48] — 68 peças, 141 com subcategorias
-    Figure Accessory [412] — 73 peças
-BIONICLE [273] — 372 peças, 494 com subcategorias
+Belville [48] — 68 peças, 140 com subcategorias
+    Figure Accessory [412] — 72 peças
+BIONICLE [273] — 370 peças, 492 com subcategorias
     Kanohi Mask [235] — 122 peças
-Boat [3] — 103 peças
+Boat [3] — 100 peças
 Bracket [4] — 46 peças
-Brick [5] — 66 peças, 341 com subcategorias
+Brick [5] — 64 peças, 335 com subcategorias
     Braille [1253] — 56 peças
-    Modified [7] — 124 peças
-    Round [8] — 95 peças
+    Modified [7] — 121 peças
+    Round [8] — 94 peças
 Chain [991] — 5 peças
 Classic [423] — 45 peças
-Clikits [490] — 149 peças, 270 com subcategorias
-    Icon [575] — 57 peças
-    Icon Accent [1059] — 64 peças
+Clikits [490] — 146 peças, 256 com subcategorias
+    Icon [575] — 48 peças
+    Icon Accent [1059] — 62 peças
 Cloth [162] — 267 peças
 Cockpit [479] — 22 peças
 Cone [21] — 32 peças
-Container [10] — 86 peças
+Container [10] — 82 peças
 Conveyor [73] — 9 peças
 Crane [74] — 24 peças
 Cylinder [11] — 39 peças
-Dish [116] — 20 peças
+Dish [116] — 17 peças
 Door [12] — 83 peças, 108 com subcategorias
     Frame [540] — 25 peças
-Electric [119] — 117 peças, 435 com subcategorias
+Electric [119] — 117 peças, 431 com subcategorias
     Battery Box [411] — 39 peças
-    Light & Sound [123] — 44 peças
-    Motor [121] — 69 peças
+    Light & Sound [123] — 43 peças
+    Motor [121] — 67 peças
     Programmable [463] — 35 peças
-    Train [122] — 53 peças
+    Train [122] — 52 peças
     Wire & Connector [735] — 78 peças
 Electronics [646] — 9 peças
-Energy Effect [994] — 65 peças
+Energy Effect [994] — 64 peças
 Explore [437] — 42 peças
 Felt [1078] — 7 peças
 Fence [13] — 19 peças
-Flag [76] — 14 peças
+Flag [76] — 13 peças
 Foam [234] — 160 peças
-Food & Drink [175] — 36 peças
+Food & Drink [175] — 35 peças
 Friends [771] — 69 peças
 Galidor [444] — 101 peças
 Garage [79] — 17 peças
 Hero Factory [749] — 163 peças
-Hinge [22] — 99 peças
+Hinge [22] — 94 peças
 HO 1:87 Vehicles [424] — 38 peças
 Hook [112] — 15 peças
 Hose [87] — 17 peças, 64 com subcategorias
@@ -71,23 +71,23 @@ Hose [87] — 17 peças, 64 com subcategorias
     Rigid 3mm D. [528] — 1 peças
     Soft 3mm D. [529] — 4 peças
     Soft Axle [527] — 6 peças
-Human Jewelry [1215] — 20 peças
+Human Jewelry [1215] — 19 peças
 Human Tool [990] — 26 peças
-Jumbo Bricks [429] — 14 peças
+Jumbo Bricks [429] — 13 peças
 Ladder [90] — 17 peças
 Large Figure Part [569] — 244 peças
-Magnet [14] — 20 peças
+Magnet [14] — 18 peças
 Monorail [237] — 21 peças
 Motor [—] — 0 peças, 16 com subcategorias
     Non-Electric [504] — 16 peças
-Panel [91] — 78 peças
+Panel [91] — 75 peças
 Paper [246] — 258 peças
-Plant [25] — 53 peças, 97 com subcategorias
-    Tree [95] — 44 peças
-Plastic [161] — 441 peças
-Plate [26] — 44 peças, 298 com subcategorias
-    Modified [27] — 179 peças
-    Round [28] — 75 peças
+Plant [25] — 53 peças, 96 com subcategorias
+    Tree [95] — 43 peças
+Plastic [161] — 435 peças
+Plate [26] — 44 peças, 290 com subcategorias
+    Modified [27] — 172 peças
+    Round [28] — 74 peças
 Pneumatic [159] — 37 peças
 Primo [294] — 122 peças
 Projectile Launcher [992] — 42 peças
@@ -100,118 +100,118 @@ Rock [99] — 39 peças
 Roof [379] — 11 peças
 Rubber Band & Belt [229] — 17 peças
 Slide [999] — 4 peças
-Slope [31] — 82 peças, 209 com subcategorias
-    Curved [438] — 83 peças, 97 com subcategorias
+Slope [31] — 77 peças, 203 com subcategorias
+    Curved [438] — 82 peças, 96 com subcategorias
         Inverted [1409] — 14 peças
     Inverted [32] — 30 peças
 Special Assembly [961] — 42 peças
 Sports [473] — 67 peças
 Spring [993] — 2 peças
 Stairs [103] — 6 peças
-String & Net [231] — 35 peças
+String & Net [231] — 33 peças
 String Reel & Winch [88] — 15 peças
-Support [105] — 53 peças
+Support [105] — 51 peças
 Tail [106] — 13 peças
-Tap [107] — 7 peças
-Technic [36] — 139 peças, 861 com subcategorias
+Tap [107] — 6 peças
+Technic [36] — 137 peças, 850 com subcategorias
     Axle [134] — 40 peças
-    Brick [135] — 71 peças
-    Connector [133] — 115 peças
+    Brick [135] — 70 peças
+    Connector [133] — 113 peças
     Disk [638] — 33 peças
     Figure Accessory [242] — 12 peças
     Flex Cable [483] — 23 peças
-    Gear [136] — 101 peças
+    Gear [136] — 99 peças
     Liftarm [137] — 79 peças
-    Link [138] — 24 peças
+    Link [138] — 23 peças
     Panel [154] — 106 peças
-    Pin [139] — 26 peças
+    Pin [139] — 25 peças
     Plate [140] — 13 peças
-    Shock Absorber [542] — 18 peças
-    Steering [141] — 61 peças
+    Shock Absorber [542] — 17 peças
+    Steering [141] — 60 peças
 Throwing Disk [514] — 4 peças
-Tile [37] — 24 peças, 108 com subcategorias
-    Modified [38] — 53 peças
+Tile [37] — 24 peças, 106 com subcategorias
+    Modified [38] — 51 peças
     Round [117] — 31 peças
 Town Plan [600] — 8 peças
-Train [124] — 70 peças, 139 com subcategorias
-    Track [128] — 69 peças
+Train [124] — 64 peças, 131 com subcategorias
+    Track [128] — 67 peças
 Turntable [40] — 42 peças
-Vehicle [72] — 135 peças, 249 com subcategorias
-    Base [131] — 84 peças
+Vehicle [72] — 134 peças, 247 com subcategorias
+    Base [131] — 83 peças
     Mudguard [77] — 30 peças
-Wedge [42] — 93 peças, 153 com subcategorias
+Wedge [42] — 92 peças, 152 com subcategorias
     Plate [583] — 60 peças
-Wheel [43] — 197 peças, 367 com subcategorias
+Wheel [43] — 193 peças, 362 com subcategorias
     Accessory [1027] — 47 peças
-    Tire & Tread [111] — 123 peças
+    Tire & Tread [111] — 122 peças
 Wheel & Tire Assembly [532] — 11 peças
-Window [113] — 64 peças, 118 com subcategorias
+Window [113] — 63 peças, 117 com subcategorias
     Glass & Shutter [81] — 54 peças
-Windscreen [115] — 140 peças
+Windscreen [115] — 138 peças
 Wing [114] — 11 peças
 Znap [152] — 21 peças
 
 === EXCLUÍDAS ===
-DUPLO: 20 categorias, 5361 peças
-    DUPLO [167] — 477
-    DUPLO, Aircraft [640] — 117
-    DUPLO, Animal [420] — 340
+DUPLO: 20 categorias, 5338 peças
+    DUPLO [167] — 473
+    DUPLO, Aircraft [640] — 115
+    DUPLO, Animal [420] — 335
     DUPLO, Baseplate [846] — 20
     DUPLO, Boat [639] — 66
     DUPLO, Brick [417] — 95
-    DUPLO, Brick, Decorated [440] — 1466
+    DUPLO, Brick, Decorated [440] — 1465
     DUPLO, Brick, Promotional [506] — 517
-    DUPLO, Building [1121] — 201
+    DUPLO, Building [1121] — 199
     DUPLO, Cloth [845] — 82
     DUPLO, Doll [707] — 61
-    DUPLO, Figure Wear & Utensil [585] — 242
-    DUPLO, Food [1038] — 34
+    DUPLO, Figure Wear & Utensil [585] — 241
+    DUPLO, Food [1038] — 31
     DUPLO, Furniture [641] — 76
     DUPLO, Plant [1037] — 33
     DUPLO, Plate [487] — 40
     DUPLO, Tile, Decorated [538] — 632
     DUPLO, Toolo [524] — 85
     DUPLO, Train [441] — 195
-    DUPLO, Vehicle [488] — 582
-Minifigures: 18 categorias, 29176 peças
+    DUPLO, Vehicle [488] — 577
+Minifigures: 18 categorias, 29130 peças
     Minifigure, Body Part [20] — 1685
-    Minifigure, Body Wear [142] — 728
-    Minifigure, Hair [847] — 646
-    Minifigure, Head [238] — 4409
-    Minifigure, Head, Modified [606] — 812
-    Minifigure, Headgear [16] — 1478
-    Minifigure, Headgear Accessory [636] — 167
+    Minifigure, Body Wear [142] — 724
+    Minifigure, Hair [847] — 644
+    Minifigure, Head [238] — 4402
+    Minifigure, Head, Modified [606] — 808
+    Minifigure, Headgear [16] — 1471
+    Minifigure, Headgear Accessory [636] — 166
     Minifigure, Legs [484] — 45
-    Minifigure, Legs, Decorated [1098] — 2680
+    Minifigure, Legs, Decorated [1098] — 2677
     Minifigure, Legs, Modified [1116] — 56
     Minifigure, Legs, Modified, Decorated [1118] — 274
-    Minifigure, Shield [418] — 239
-    Minifigure, Torso [150] — 7179
+    Minifigure, Shield [418] — 237
+    Minifigure, Torso [150] — 7174
     Minifigure, Torso Assembly [485] — 91
-    Minifigure, Torso Assembly, Decor. [1097] — 7429
-    Minifigure, Utensil [18] — 339
+    Minifigure, Torso Assembly, Decor. [1097] — 7425
+    Minifigure, Utensil [18] — 333
     Minifigure, Utensil, Decorated [943] — 603
-    Minifigure, Weapon [19] — 316
-Micro Doll e Mini Doll: 10 categorias, 2103 peças
+    Minifigure, Weapon [19] — 315
+Micro Doll e Mini Doll: 10 categorias, 2101 peças
     Micro Doll, Body Part [1082] — 83
     Mini Doll, Body Part [911] — 34
-    Mini Doll, Body Wear [912] — 76
+    Mini Doll, Body Wear [912] — 75
     Mini Doll, Hair [913] — 127
     Mini Doll, Head [914] — 463
     Mini Doll, Head, Modified [1283] — 7
     Mini Doll, Headgear [915] — 9
-    Mini Doll, Legs [916] — 499
+    Mini Doll, Legs [916] — 498
     Mini Doll, Torso [917] — 801
     Mini Doll, Utensil [1252] — 4
-Minitalia, Fabuland, Scala e Modulex: 8 categorias, 1935 peças
-    Fabuland [153] — 242
+Minitalia, Fabuland, Scala e Modulex: 8 categorias, 1931 peças
+    Fabuland [153] — 240
     Minitalia [394] — 20
-    Modulex [727] — 108
+    Modulex [727] — 107
     Modulex, Brick [729] — 39
     Modulex, Tile, Decorated [728] — 990
     Modulex, Window [730] — 57
     Scala [102] — 345
-    Scala, Figure Accessory [413] — 134
+    Scala, Figure Accessory [413] — 133
 Cardboard Sleeve(s): 1 categorias, 388 peças
     Cardboard Sleeve [1060] — 388
 Promotional Bricks: 2 categorias, 684 peças
@@ -223,43 +223,43 @@ Track System: 1 categorias, 6 peças
     Track System [450] — 6
 Soft Bricks: 1 categorias, 6 peças
     Soft Bricks [439] — 6
-Sticker Sheet: 1 categorias, 5024 peças
-    Sticker Sheet [160] — 5024
-Stickered Assembly: 1 categorias, 715 peças
-    Stickered Assembly [582] — 715
-Decorated (todas as categorias decoradas): 35 categorias, 38504 peças
+Sticker Sheet: 1 categorias, 5017 peças
+    Sticker Sheet [160] — 5017
+Stickered Assembly: 1 categorias, 714 peças
+    Stickered Assembly [582] — 714
+Decorated (todas as categorias decoradas): 35 categorias, 38460 peças
     Aircraft, Decorated [1012] — 140
-    Animal, Body Part, Decorated [1128] — 657
+    Animal, Body Part, Decorated [1128] — 655
     Arch, Decorated [966] — 105
-    Brick, Decorated [118] — 3692
-    Brick, Modified, Decorated [535] — 154
+    Brick, Decorated [118] — 3679
+    Brick, Modified, Decorated [535] — 152
     Brick, Round, Decorated [736] — 600
     Cone, Decorated [974] — 78
     Container, Decorated [643] — 359
-    Cylinder, Decorated [926] — 435
-    Dish, Decorated [779] — 276
-    Door, Decorated [642] — 600
+    Cylinder, Decorated [926] — 434
+    Dish, Decorated [779] — 274
+    Door, Decorated [642] — 598
     Flag, Decorated [738] — 741
     Hinge, Decorated [83] — 135
-    Panel, Decorated [461] — 2149
+    Panel, Decorated [461] — 2145
     Plate, Decorated [885] — 102
     Plate, Modified, Decorated [890] — 120
     Plate, Round, Decorated [1090] — 55
-    Road Sign, Decorated [1048] — 519
-    Slope, Curved, Decorated [775] — 3817
+    Road Sign, Decorated [1048] — 518
+    Slope, Curved, Decorated [775] — 3816
     Slope, Curved, Inverted, Decorated [1410] — 72
-    Slope, Decorated [33] — 2153
+    Slope, Decorated [33] — 2151
     Slope, Inverted, Decorated [776] — 119
     Tail, Decorated [741] — 412
     Technic, Decorated [1411] — 158
     Technic, Liftarm, Decorated [777] — 923
     Technic, Panel, Decorated [740] — 1889
-    Tile, Decorated [39] — 10297
-    Tile, Modified, Decorated [778] — 1874
-    Tile, Round, Decorated [812] — 2267
+    Tile, Decorated [39] — 10292
+    Tile, Modified, Decorated [778] — 1873
+    Tile, Round, Decorated [812] — 2263
     Vehicle, Mudguard, Decorated [780] — 208
-    Wedge, Decorated [578] — 2185
+    Wedge, Decorated [578] — 2183
     Wedge, Plate, Decorated [1093] — 36
     Window, Decorated [84] — 55
-    Window, Glass & Shutter, Decorated [132] — 425
-    Windscreen, Decorated [579] — 697
+    Window, Glass & Shutter, Decorated [132] — 424
+    Windscreen, Decorated [579] — 696

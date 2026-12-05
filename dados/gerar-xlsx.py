@@ -24,7 +24,8 @@ import os
 d = os.path.dirname(os.path.abspath(sys.argv[1]))
 for title, fn, cols, widths in [
     ('Peças', 'pecas.json', ['ID', 'Nome', 'Cat. ID', 'Categoria'], [14, 90, 8, 30]),
-    ('Variantes removidas', 'variantes-removidas.json', ['ID removido', 'Fica a peça', 'Nome', 'Categoria'], [16, 16, 90, 30])]:
+    ('Variantes removidas', 'variantes-removidas.json', ['ID removido', 'Fica a peça', 'Nome', 'Categoria'], [16, 16, 90, 30]),
+    ('Undetermined removidas', 'undetermined-removidas.json', ['ID removido', 'Nome', 'Categoria'], [16, 90, 30])]:
     w = wb.create_sheet(title); w.append(cols)
     for r in json.load(open(os.path.join(d, fn))): w.append(r)
     for c in w[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='1F4E78')

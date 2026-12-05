@@ -10,29 +10,29 @@
   "id": 93,
   "name": "Aircraft",
   "path": "Aircraft",
-  "parts": 55,
-  "total": 55
+  "parts": 54,
+  "total": 54
  },
  {
   "id": null,
   "name": "Animal",
   "path": "Animal",
   "parts": 0,
-  "total": 858,
+  "total": 851,
   "children": [
    {
     "id": 86,
     "name": "Accessory",
     "path": "Animal, Accessory",
-    "parts": 35,
-    "total": 35
+    "parts": 34,
+    "total": 34
    },
    {
     "id": 146,
     "name": "Air",
     "path": "Animal, Air",
-    "parts": 94,
-    "total": 94
+    "parts": 93,
+    "total": 93
    },
    {
     "id": 148,
@@ -52,15 +52,15 @@
     "id": 147,
     "name": "Land",
     "path": "Animal, Land",
-    "parts": 375,
-    "total": 375
+    "parts": 371,
+    "total": 371
    },
    {
     "id": 145,
     "name": "Water",
     "path": "Animal, Water",
-    "parts": 75,
-    "total": 75
+    "parts": 74,
+    "total": 74
    }
   ]
  },
@@ -75,15 +75,15 @@
   "id": 6,
   "name": "Arch",
   "path": "Arch",
-  "parts": 44,
-  "total": 44
+  "parts": 43,
+  "total": 43
  },
  {
   "id": 45,
   "name": "Arm",
   "path": "Arm",
-  "parts": 17,
-  "total": 17
+  "parts": 16,
+  "total": 16
  },
  {
   "id": 978,
@@ -96,8 +96,8 @@
   "id": 46,
   "name": "Bar",
   "path": "Bar",
-  "parts": 61,
-  "total": 61
+  "parts": 59,
+  "total": 59
  },
  {
   "id": 2,
@@ -127,14 +127,14 @@
   "name": "Belville",
   "path": "Belville",
   "parts": 68,
-  "total": 141,
+  "total": 140,
   "children": [
    {
     "id": 412,
     "name": "Figure Accessory",
     "path": "Belville, Figure Accessory",
-    "parts": 73,
-    "total": 73
+    "parts": 72,
+    "total": 72
    }
   ]
  },
@@ -142,8 +142,8 @@
   "id": 273,
   "name": "BIONICLE",
   "path": "BIONICLE",
-  "parts": 372,
-  "total": 494,
+  "parts": 370,
+  "total": 492,
   "children": [
    {
     "id": 235,
@@ -158,8 +158,8 @@
   "id": 3,
   "name": "Boat",
   "path": "Boat",
-  "parts": 103,
-  "total": 103
+  "parts": 100,
+  "total": 100
  },
  {
   "id": 4,
@@ -172,8 +172,8 @@
   "id": 5,
   "name": "Brick",
   "path": "Brick",
-  "parts": 66,
-  "total": 341,
+  "parts": 64,
+  "total": 335,
   "children": [
    {
     "id": 1253,
@@ -186,15 +186,15 @@
     "id": 7,
     "name": "Modified",
     "path": "Brick, Modified",
-    "parts": 124,
-    "total": 124
+    "parts": 121,
+    "total": 121
    },
    {
     "id": 8,
     "name": "Round",
     "path": "Brick, Round",
-    "parts": 95,
-    "total": 95
+    "parts": 94,
+    "total": 94
    }
   ]
  },
@@ -216,22 +216,22 @@
   "id": 490,
   "name": "Clikits",
   "path": "Clikits",
-  "parts": 149,
-  "total": 270,
+  "parts": 146,
+  "total": 256,
   "children": [
    {
     "id": 575,
     "name": "Icon",
     "path": "Clikits, Icon",
-    "parts": 57,
-    "total": 57
+    "parts": 48,
+    "total": 48
    },
    {
     "id": 1059,
     "name": "Icon Accent",
     "path": "Clikits, Icon Accent",
-    "parts": 64,
-    "total": 64
+    "parts": 62,
+    "total": 62
    }
   ]
  },
@@ -260,8 +260,8 @@
   "id": 10,
   "name": "Container",
   "path": "Container",
-  "parts": 86,
-  "total": 86
+  "parts": 82,
+  "total": 82
  },
  {
   "id": 73,
@@ -288,8 +288,8 @@
   "id": 116,
   "name": "Dish",
   "path": "Dish",
-  "parts": 20,
-  "total": 20
+  "parts": 17,
+  "total": 17
  },
  {
   "id": 12,
@@ -312,7 +312,7 @@
   "name": "Electric",
   "path": "Electric",
   "parts": 117,
-  "total": 435,
+  "total": 431,
   "children": [
    {
     "id": 411,
@@ -325,15 +325,15 @@
     "id": 123,
     "name": "Light & Sound",
     "path": "Electric, Light & Sound",
-    "parts": 44,
-    "total": 44
+    "parts": 43,
+    "total": 43
    },
    {
     "id": 121,
     "name": "Motor",
     "path": "Electric, Motor",
-    "parts": 69,
-    "total": 69
+    "parts": 67,
+    "total": 67
    },
    {
     "id": 463,
@@ -346,8 +346,8 @@
     "id": 122,
     "name": "Train",
     "path": "Electric, Train",
-    "parts": 53,
-    "total": 53
+    "parts": 52,
+    "total": 52
    },
    {
     "id": 735,
@@ -369,8 +369,8 @@
   "id": 994,
   "name": "Energy Effect",
   "path": "Energy Effect",
-  "parts": 65,
-  "total": 65
+  "parts": 64,
+  "total": 64
  },
  {
   "id": 437,
@@ -397,8 +397,8 @@
   "id": 76,
   "name": "Flag",
   "path": "Flag",
-  "parts": 14,
-  "total": 14
+  "parts": 13,
+  "total": 13
  },
  {
   "id": 234,
@@ -411,8 +411,8 @@
   "id": 175,
   "name": "Food & Drink",
   "path": "Food & Drink",
-  "parts": 36,
-  "total": 36
+  "parts": 35,
+  "total": 35
  },
  {
   "id": 771,
@@ -446,8 +446,8 @@
   "id": 22,
   "name": "Hinge",
   "path": "Hinge",
-  "parts": 99,
-  "total": 99
+  "parts": 94,
+  "total": 94
  },
  {
   "id": 424,
@@ -511,8 +511,8 @@
   "id": 1215,
   "name": "Human Jewelry",
   "path": "Human Jewelry",
-  "parts": 20,
-  "total": 20
+  "parts": 19,
+  "total": 19
  },
  {
   "id": 990,
@@ -525,8 +525,8 @@
   "id": 429,
   "name": "Jumbo Bricks",
   "path": "Jumbo Bricks",
-  "parts": 14,
-  "total": 14
+  "parts": 13,
+  "total": 13
  },
  {
   "id": 90,
@@ -546,8 +546,8 @@
   "id": 14,
   "name": "Magnet",
   "path": "Magnet",
-  "parts": 20,
-  "total": 20
+  "parts": 18,
+  "total": 18
  },
  {
   "id": 237,
@@ -576,8 +576,8 @@
   "id": 91,
   "name": "Panel",
   "path": "Panel",
-  "parts": 78,
-  "total": 78
+  "parts": 75,
+  "total": 75
  },
  {
   "id": 246,
@@ -591,14 +591,14 @@
   "name": "Plant",
   "path": "Plant",
   "parts": 53,
-  "total": 97,
+  "total": 96,
   "children": [
    {
     "id": 95,
     "name": "Tree",
     "path": "Plant, Tree",
-    "parts": 44,
-    "total": 44
+    "parts": 43,
+    "total": 43
    }
   ]
  },
@@ -606,29 +606,29 @@
   "id": 161,
   "name": "Plastic",
   "path": "Plastic",
-  "parts": 441,
-  "total": 441
+  "parts": 435,
+  "total": 435
  },
  {
   "id": 26,
   "name": "Plate",
   "path": "Plate",
   "parts": 44,
-  "total": 298,
+  "total": 290,
   "children": [
    {
     "id": 27,
     "name": "Modified",
     "path": "Plate, Modified",
-    "parts": 179,
-    "total": 179
+    "parts": 172,
+    "total": 172
    },
    {
     "id": 28,
     "name": "Round",
     "path": "Plate, Round",
-    "parts": 75,
-    "total": 75
+    "parts": 74,
+    "total": 74
    }
   ]
  },
@@ -720,15 +720,15 @@
   "id": 31,
   "name": "Slope",
   "path": "Slope",
-  "parts": 82,
-  "total": 209,
+  "parts": 77,
+  "total": 203,
   "children": [
    {
     "id": 438,
     "name": "Curved",
     "path": "Slope, Curved",
-    "parts": 83,
-    "total": 97,
+    "parts": 82,
+    "total": 96,
     "children": [
      {
       "id": 1409,
@@ -780,8 +780,8 @@
   "id": 231,
   "name": "String & Net",
   "path": "String & Net",
-  "parts": 35,
-  "total": 35
+  "parts": 33,
+  "total": 33
  },
  {
   "id": 88,
@@ -794,8 +794,8 @@
   "id": 105,
   "name": "Support",
   "path": "Support",
-  "parts": 53,
-  "total": 53
+  "parts": 51,
+  "total": 51
  },
  {
   "id": 106,
@@ -808,15 +808,15 @@
   "id": 107,
   "name": "Tap",
   "path": "Tap",
-  "parts": 7,
-  "total": 7
+  "parts": 6,
+  "total": 6
  },
  {
   "id": 36,
   "name": "Technic",
   "path": "Technic",
-  "parts": 139,
-  "total": 861,
+  "parts": 137,
+  "total": 850,
   "children": [
    {
     "id": 134,
@@ -829,15 +829,15 @@
     "id": 135,
     "name": "Brick",
     "path": "Technic, Brick",
-    "parts": 71,
-    "total": 71
+    "parts": 70,
+    "total": 70
    },
    {
     "id": 133,
     "name": "Connector",
     "path": "Technic, Connector",
-    "parts": 115,
-    "total": 115
+    "parts": 113,
+    "total": 113
    },
    {
     "id": 638,
@@ -864,8 +864,8 @@
     "id": 136,
     "name": "Gear",
     "path": "Technic, Gear",
-    "parts": 101,
-    "total": 101
+    "parts": 99,
+    "total": 99
    },
    {
     "id": 137,
@@ -878,8 +878,8 @@
     "id": 138,
     "name": "Link",
     "path": "Technic, Link",
-    "parts": 24,
-    "total": 24
+    "parts": 23,
+    "total": 23
    },
    {
     "id": 154,
@@ -892,8 +892,8 @@
     "id": 139,
     "name": "Pin",
     "path": "Technic, Pin",
-    "parts": 26,
-    "total": 26
+    "parts": 25,
+    "total": 25
    },
    {
     "id": 140,
@@ -906,15 +906,15 @@
     "id": 542,
     "name": "Shock Absorber",
     "path": "Technic, Shock Absorber",
-    "parts": 18,
-    "total": 18
+    "parts": 17,
+    "total": 17
    },
    {
     "id": 141,
     "name": "Steering",
     "path": "Technic, Steering",
-    "parts": 61,
-    "total": 61
+    "parts": 60,
+    "total": 60
    }
   ]
  },
@@ -930,14 +930,14 @@
   "name": "Tile",
   "path": "Tile",
   "parts": 24,
-  "total": 108,
+  "total": 106,
   "children": [
    {
     "id": 38,
     "name": "Modified",
     "path": "Tile, Modified",
-    "parts": 53,
-    "total": 53
+    "parts": 51,
+    "total": 51
    },
    {
     "id": 117,
@@ -959,15 +959,15 @@
   "id": 124,
   "name": "Train",
   "path": "Train",
-  "parts": 70,
-  "total": 139,
+  "parts": 64,
+  "total": 131,
   "children": [
    {
     "id": 128,
     "name": "Track",
     "path": "Train, Track",
-    "parts": 69,
-    "total": 69
+    "parts": 67,
+    "total": 67
    }
   ]
  },
@@ -982,15 +982,15 @@
   "id": 72,
   "name": "Vehicle",
   "path": "Vehicle",
-  "parts": 135,
-  "total": 249,
+  "parts": 134,
+  "total": 247,
   "children": [
    {
     "id": 131,
     "name": "Base",
     "path": "Vehicle, Base",
-    "parts": 84,
-    "total": 84
+    "parts": 83,
+    "total": 83
    },
    {
     "id": 77,
@@ -1005,8 +1005,8 @@
   "id": 42,
   "name": "Wedge",
   "path": "Wedge",
-  "parts": 93,
-  "total": 153,
+  "parts": 92,
+  "total": 152,
   "children": [
    {
     "id": 583,
@@ -1021,8 +1021,8 @@
   "id": 43,
   "name": "Wheel",
   "path": "Wheel",
-  "parts": 197,
-  "total": 367,
+  "parts": 193,
+  "total": 362,
   "children": [
    {
     "id": 1027,
@@ -1035,8 +1035,8 @@
     "id": 111,
     "name": "Tire & Tread",
     "path": "Wheel, Tire & Tread",
-    "parts": 123,
-    "total": 123
+    "parts": 122,
+    "total": 122
    }
   ]
  },
@@ -1051,8 +1051,8 @@
   "id": 113,
   "name": "Window",
   "path": "Window",
-  "parts": 64,
-  "total": 118,
+  "parts": 63,
+  "total": 117,
   "children": [
    {
     "id": 81,
@@ -1067,8 +1067,8 @@
   "id": 115,
   "name": "Windscreen",
   "path": "Windscreen",
-  "parts": 140,
-  "total": 140
+  "parts": 138,
+  "total": 138
  },
  {
   "id": 114,

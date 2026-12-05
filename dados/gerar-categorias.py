@@ -6,6 +6,10 @@ for _, el in ET.iterparse(parts_f):
     if el.tag == 'ITEM':
         items.append((el.findtext('ITEMID'), html.unescape(html.unescape(el.findtext('ITEMNAME') or '')), int(el.findtext('CATEGORY'))))
         el.clear()
+# Entradas genéricas "Undetermined Type/Length/Version…" saem logo (antes de agrupar variantes)
+UND = re.compile(r'undetermined', re.I)
+undetermined = [i for i in items if UND.search(i[1])]
+items = [i for i in items if not UND.search(i[1])]
 all_ids = {i[0] for i in items}
 
 # Variantes "quase iguais": ID = ID base existente + sufixo de variante
@@ -91,6 +95,9 @@ json.dump(pecas, open(f'{outdir}/pecas.json', 'w'), ensure_ascii=False)
 rem = sorted(([v[0][0], v[1], v[0][1], names[v[0][2]]] for v in variants if v[0][2] in keep_ids), key=lambda r: (r[3].lower(), r[0]))
 json.dump(rem, open(f'{outdir}/variantes-removidas.json', 'w'), ensure_ascii=False)
 print('variantes removidas nas categorias mantidas:', len(rem))
+und = sorted(([iid, nm, names[c]] for iid, nm, c in undetermined if c in keep_ids), key=lambda r: (r[2].lower(), r[0]))
+json.dump(und, open(f'{outdir}/undetermined-removidas.json', 'w'), ensure_ascii=False)
+print('undetermined removidas nas categorias mantidas:', len(und))
 hdr = [f"Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)",
        f"{kc} categorias, {kp} peças mantidas (sem variantes c01/pb01/p01… cuja peça base existe). [—] = nó agrupador sem categoria própria no BrickLink.", '']
 L.append(''); L.append('=== EXCLUÍDAS ===')
