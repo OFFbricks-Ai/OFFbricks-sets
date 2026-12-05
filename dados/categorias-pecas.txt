@@ -1,5 +1,5 @@
 Árvore de categorias de peças BrickLink (Parts_1.xml + categories.xml)
-183 categorias, 52133 peças mantidas. [—] = nó agrupador sem categoria própria no BrickLink.
+182 categorias, 52055 peças mantidas. [—] = nó agrupador sem categoria própria no BrickLink.
 
 (Other) [143] — 5 peças
 Aircraft [93] — 98 peças, 238 com subcategorias
@@ -155,11 +155,10 @@ Technic [36] — 156 peças, 4048 com subcategorias
     Shock Absorber [542] — 37 peças
     Steering [141] — 80 peças
 Throwing Disk [514] — 119 peças
-Tile [37] — 24 peças, 14624 com subcategorias
+Tile [37] — 24 peças, 14546 com subcategorias
     Decorated [39] — 10297 peças
     Modified [38] — 53 peças, 1927 com subcategorias
         Decorated [778] — 1874 peças
-    Promotional [1039] — 78 peças
     Round [117] — 31 peças, 2298 com subcategorias
         Decorated [812] — 2267 peças
 Town Plan [600] — 8 peças
@@ -250,8 +249,9 @@ Minitalia, Fabuland, Scala e Modulex: 8 categorias, 1935 peças
     Scala, Figure Accessory [413] — 134
 Cardboard Sleeve(s): 1 categorias, 388 peças
     Cardboard Sleeve [1060] — 388
-Promotional Bricks: 1 categorias, 606 peças
+Promotional Bricks: 2 categorias, 684 peças
     Brick, Promotional [534] — 606
+    Tile, Promotional [1039] — 78
 Homemaker: 1 categorias, 51 peças
     Homemaker [85] — 51
 Track System: 1 categorias, 6 peças

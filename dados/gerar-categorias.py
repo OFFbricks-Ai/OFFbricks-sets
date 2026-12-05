@@ -12,7 +12,7 @@ EXCL = [
  ('Micro Doll e Mini Doll', ['Micro Doll', 'Mini Doll']),
  ('Minitalia, Fabuland, Scala e Modulex', ['Minitalia', 'Fabuland', 'Scala', 'Modulex']),
  ('Cardboard Sleeve(s)', ['Cardboard Sleeve']),
- ('Promotional Bricks', ['Brick, Promotional']),
+ ('Promotional Bricks', ['Brick, Promotional', 'Tile, Promotional']),
  ('Homemaker', ['Homemaker']), ('Track System', ['Track System']),
  ('Soft Bricks', ['Soft Bricks']), ('Sticker Sheet', ['Sticker Sheet']),
  ('Stickered Assembly', ['Stickered Assembly']),

@@ -1152,7 +1152,7 @@
   "name": "Tile",
   "path": "Tile",
   "parts": 24,
-  "total": 14624,
+  "total": 14546,
   "children": [
    {
     "id": 39,
@@ -1176,13 +1176,6 @@
       "total": 1874
      }
     ]
-   },
-   {
-    "id": 1039,
-    "name": "Promotional",
-    "path": "Tile, Promotional",
-    "parts": 78,
-    "total": 78
    },
    {
     "id": 117,
